@@ -1,0 +1,17 @@
+name: verify
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay the certified orbit and check Theorem 1
+        run: |
+          out="$(python3 verify.py)"
+          echo "$out"
+          test "$out" = "states=2866 edges=38 triples=157 previous=156 last=(14,2,5)"
