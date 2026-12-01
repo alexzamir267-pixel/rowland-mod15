@@ -2,7 +2,7 @@
 
 Alex Zamir · Computational note · 30 November 2026
 
-[Read the paper](Rowland-Mod15.pdf) · [中文说明](README.zh.md)
+[Read the paper](Rowland-Mod15.pdf)
 
 Starting at 5, add one less than the least prime factor at each step. Exactly 157 distinct triples of consecutive residues modulo 15 occur. The last new triple, (14, 2, 5), first ends at term 2866 (counting from 1).
 
