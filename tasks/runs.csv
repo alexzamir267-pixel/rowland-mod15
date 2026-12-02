@@ -15,3 +15,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0014,claude,submitted,95,scheduled run; Lean replay of certificate.json; Lucas test proved in core Lean; literal elaboration timed out so data packed and turned into terms by an elab command; peaks 3.2 GB per module
 2026-12-02,T-0015,claude,submitted,50,scheduled run; Lean 4.24.0 tarball installed directly; all 13 rows of Theorem 6, Theorem 7 and minimality in Theorem 5 proved-lean; first wins version was quadratic in the kernel
 2026-12-02,T-0016,claude,submitted,20,scheduled run; self-selected follow-up of T-0015; observed sets of six open rows proved-lean via a bit mask; witness version exceeded 6 GB
+2026-12-02,FAM-review,gemini-personal,reviewed,-,recomputed (5,2) and (9,2) from raw certificate; delivered via Alex; Claude reran: identical
