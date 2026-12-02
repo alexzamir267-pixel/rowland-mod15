@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Lean checker (T-0008 to T-0013): build, confirm no sorry and only standard axioms,
+# Lean checker (T-0008 to T-0014): build, confirm no sorry and only standard axioms,
 # cross-check W2 with verify.py, and confirm that false statements are rejected.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 checks/gen_prefix.py --check
 lake build
 if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide' RowlandMod15 RowlandMod15.lean; then
   echo "forbidden tactic found" >&2; exit 1
@@ -11,9 +12,10 @@ diff <(lake env lean checks/Axioms.lean) checks/axioms.expected
 lake env lean checks/W2.lean | python3 checks/compare_w2.py
 lake env lean checks/Edges.lean | python3 checks/compare_edges.py
 lake env lean checks/Sharpen.lean | python3 checks/compare_sharpen.py
+lake env lean checks/Prefix.lean
 for wrong in checks/Wrong*.lean; do
   if lake env lean "$wrong" >/dev/null 2>&1; then
     echo "negative control $wrong compiled: checker would accept a false statement" >&2; exit 1
   fi
 done
-echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3 proved; no sorry; negative controls rejected"
+echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds) proved; no sorry; negative controls rejected"

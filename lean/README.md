@@ -1,4 +1,4 @@
-# Lean 4 proofs (T-0008 to T-0013)
+# Lean 4 proofs (T-0008 to T-0014)
 
 Toolchain: `leanprover/lean4:v4.24.0` (pinned in `lean-toolchain`). No Mathlib: the
 project uses Lean core only, so it builds in seconds and needs no cache. The least
@@ -24,6 +24,10 @@ so the statements agree with the task text [proved-informal; not checked against
 | `row_5_2_upper`, `row_7_2_upper` | every window of three states mod 5 (mod 7) lies in `Praw 5 1` (`Praw 7 1`) | (5, 2) and (7, 2) rows |
 | `E_nodup`, `E105_size` | E(m) has no repeats if each successor list has none; \|E(105)\| = 1,198, length and no repeats (`Distinct.lean`) | Theorem 4 |
 | `dedupBy_spec`, `P2_5_size`, `P2_7_size`, `row_7_2` | `P2 m` is duplicate-free with the members of `Praw m 1`; it has 63 (m = 5) and 214 (m = 7) elements; every mod 7 window of three states lies in `P2 7` | Proposition 7a, (7, 2) row |
+| `lucas` | Lucas's primality test: a^(n-1) = 1 (mod n), n - 1 = product of the listed prime powers, and a^((n-1)/q) /= 1 (mod n) for each listed q imply n prime (`Lucas.lean`) | used by T-0014 |
+| `lpf_of_fac` | if c is a product of prime powers, lpf c is the least listed prime | used by T-0014 |
+| `tree_ok`, `steps_ok`, `prefix_states` | the kernel accepts all 3,596 Lucas certificates and 2,865 step certificates of `certificate.json`, so entry i of the replayed list is c (i + 1) for i <= 2865 (`Prefix*.lean`) | certified prefix |
+| `theorem5_lower`, `theorem5` | every triple of W2 occurs as a mod 15 window c k, c (k+1), c (k+2) with 1 <= k <= 2864; hence the set of windows is exactly W2 | Theorem 5, both bounds |
 | `walksAux_nodup`, `row_15_3`, `row_15_3_upper` | walks over a duplicate-free edge list have no repeats, for every length; \|W_3(15)\| = 640; every mod 15 window of four states is in W_3(15) (`Walks.lean`) | (15, 3) row |
 
 `E m` (`RowlandMod15/General.lean`) is the Lean form of `candidate_edges` in
@@ -43,8 +47,31 @@ P_2(11) and P_2(13) are still computed only (`checks/compare_sharpen.py`): the s
 needs about 5 GB for them.
 
 `checks/compare_w2.py` confirms that the Lean list W2 is the same set as the 157 triples
-built in `verify.py`. The lower bound of Theorem 5 (every triple occurs by state 2,866)
-remains a certified computation (`verify.py`), not a Lean proof.
+built in `verify.py`. Since T-0014 the lower bound of Theorem 5 (every triple occurs by
+state 2,866) is proved-lean as well, so Theorem 5 is proved-lean apart from minimality (that
+(14, 2, 5) does not occur before state 2,866 is still computed by `verify.py`).
+
+How the certified prefix is replayed (T-0014). `checks/gen_prefix.py` translates
+`certificate.json` into `RowlandMod15/PrefixData.lean`: two lists of big natural numbers,
+each packing 400 numbers (an 8-bit length, then the number), because the Lean elaborator
+times out on a literal with tens of thousands of numerals; CI regenerates the file and
+fails if it differs. The command `define_literal_prefix` (`PrefixTerms.lean`) decodes them
+at elaboration time and adds `certTree` (the Lucas certificates as a binary tree, so that a
+factor's certificate is found by index in about 12 steps), `prefixSteps` and `w2Witness`
+(for each triple of W2, the index of a window equal to it) as literal terms; the kernel
+type-checks them like any definition, and nothing about the decoder is trusted. The kernel
+then evaluates the Boolean checkers `treeOK`, `stepsOK` and `witnessOK` with `decide +kernel`
+(no `native_decide`), and `Replay.lean` proves them sound: `tree_prime` (every certificate in
+a checked tree proves a prime, by strong induction on n), `stepOK_lpf` (a small step is
+checked by trial division; a factorization step by `lpf_of_fac`), `states_eq` and
+`witnessOK_sound`. Modular powers use `powMod` (repeated squaring, `powMod_eq`). To keep
+memory down the check is split over 16 subtrees and three segments of 1,000 steps, in three
+modules; measured peaks on 2 December 2026: `PrefixTreeA` 3.2 GB, `PrefixTreeB` 3.2 GB,
+`PrefixSteps` 2.6 GB (about 1.1 GB of each is the `import Lean` that the command needs),
+about 2 minutes in all. Negative controls: `WrongStep.lean` (step certificate 7 for 21),
+`WrongLucas.lean` (a Lucas certificate for 15 with a correct factorization of 14),
+`WrongFactor.lean` (a certificate for 7 with 6 = 2 * 3^2); `checks/Prefix.lean` is the
+matching positive control.
 
 Deviation from the T-0008 acceptance text: Mathlib is not used, because the Lean core
 suffices and a Mathlib build would need its binary cache in CI. Only Lean is pinned.

@@ -24,3 +24,8 @@ import RowlandMod15
 #print axioms RowlandMod15.walksAux_nodup
 #print axioms RowlandMod15.row_15_3
 #print axioms RowlandMod15.row_15_3_upper
+#print axioms RowlandMod15.lucas
+#print axioms RowlandMod15.tree_ok
+#print axioms RowlandMod15.steps_ok
+#print axioms RowlandMod15.theorem5_lower
+#print axioms RowlandMod15.theorem5
