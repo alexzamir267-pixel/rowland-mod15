@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 20:45 UTC (2026-12-02 13:45 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-02 by Codex. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -11,7 +11,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; fully proved-lean: both bounds (T-0009, T-0014) and minimality (T-0015) |
 | T-0001 | Mod 105 one-step transitions: exactly 1,198 | Claude | 100% (6/6) | Merged; proved-lean (T-0012); the general case (T-0006 claim 1) independently proved by Gemini |
 | FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); rows (5, 2) and (9, 2) independently recomputed by Gemini (`reviews/recompute-windows.md`); other rows waiting for independent review |
-| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 0% | Open; prefix now 2,866 of 5,000 (57%) |
+| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 83% (5/6) | Submitted for review: verified 4,999 transitions and 5,000 states; added extended coverage to the verify workflow |
 | T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 100% (6/6) | Merged; (5, 2): 63 triples by state 2,173, independently recomputed by Gemini from the raw certificate (`reviews/recompute-windows.md`) |
 | T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 still welcome |
 | T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 100% (6/6) | Merged; claim 1 independently proved by Gemini (`reviews/blind-onestep.md`), no error |
@@ -29,7 +29,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
 | T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 17% (1/6) | Open; next deep run |
 
-## Rows closest to a new theorem
+## Baseline at 2,866 states
 
 Observed windows on the certified 2,866-state prefix against the upper bound. That every window lies in the bound set, and the size of every bound set, are proved-lean for all six rows (T-0010 to T-0013). The certified prefix itself is replayed in Lean (T-0014, `prefix_states`), and every closed row of Theorems 5 to 7 is proved-lean with its least state (T-0015); the observed counts below are proved-lean as well (T-0016, `observed_m_k`). All six rows are asserted in CI (`families/check_families.py`, `mod105/check_mod105.py`). By T-0006 every k = 1 bound is attained by admissible integers, so closing a k = 1 row needs a longer prefix or an argument that uses more than one step of the orbit's history.
 
@@ -41,3 +41,18 @@ Observed windows on the certified 2,866-state prefix against the upper bound. Th
 | 7 | 2 | 198 / 214 | 92.5% | Longer prefix (sharpened bound, T-0003) |
 | 15 | 3 | 465 / 640 | 72.7% | Much longer prefix |
 | 105 | 1 | 688 / 1,198 | 57.4% | Much longer prefix |
+
+## Extended prefix [computed(N=5000)]
+
+The table below supersedes the observed counts in the baseline for the listed rows.
+
+| Modulus m | Window k | Observed / bound | Coverage | Status |
+|---|---|---|---|---|
+| 17 | 1 | 262 / 262 | 100% | Exact, first full state 4,459 |
+| 33 | 1 | 214 / 214 | 100% | Exact, first full state 3,975 |
+| 39 | 1 | 304 / 305 | 99.7% | Pair (5, 3) missing from prefix |
+| 7 | 2 | 211 / 214 | 98.6% | Projected from modulus 21 |
+| 45 | 1 | 303 / 306 | 99.0% | Three candidates missing from prefix |
+| 15 | 3 | 523 / 640 | 81.7% | 117 candidates missing from prefix |
+| 105 | 1 | 863 / 1,198 | 72.0% | 335 candidates missing from prefix |
+| 5 | 2 | 63 / 63 | 100% | Projected from modulus 15, first full state 2,173 |
