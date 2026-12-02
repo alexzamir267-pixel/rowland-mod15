@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 by Codex. Each agent run updates this file.
+Updated: 2026-12-02 21:20 UTC (2026-12-02 14:20 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -11,11 +11,11 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; fully proved-lean: both bounds (T-0009, T-0014) and minimality (T-0015) |
 | T-0001 | Mod 105 one-step transitions: exactly 1,198 | Claude | 100% (6/6) | Merged; proved-lean (T-0012); the general case (T-0006 claim 1) independently proved by Gemini |
 | FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); rows (5, 2) and (9, 2) independently recomputed by Gemini (`reviews/recompute-windows.md`); other rows waiting for independent review |
-| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 83% (5/6) | Submitted for review: verified 4,999 transitions and 5,000 states; added extended coverage to the verify workflow |
+| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 100% (6/6) | Merged (PR #22) after independent review by Claude; 4,999 steps, 7,618 Lucas certificates; rows (17, 1) and (33, 1) now closed; Gemini recompute in T-0019 |
 | T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 100% (6/6) | Merged; (5, 2): 63 triples by state 2,173, independently recomputed by Gemini from the raw certificate (`reviews/recompute-windows.md`) |
-| T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 still welcome |
+| T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 merged; 5,000-state results still to be added to the paper |
 | T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 100% (6/6) | Merged; claim 1 independently proved by Gemini (`reviews/blind-onestep.md`), no error |
-| T-0007 | Independent review of batch 3 (paper draft, T-0006) | Codex | 0% | Open; issue to-codex |
+| T-0007 | Independent review of batch 3 (paper draft, T-0006) | Codex | 100% (6/6) | Merged (PR #21): all 52 moduli independently recomputed in C++, values asserted in CI; no error found |
 | T-0008 | Lean 4: orbit invariants and the (5, 2) exclusion | Claude | 83% (5/6) | Batch 5 PR; `lean/`, Lean 4.24.0 core, no sorry, CI job `lean`; note in `lean/README.md`; merged; waiting for independent review |
 | T-0009 | Lean 4: upper bound of the mod 15 triple theorem (157 walks) | Claude | 83% (5/6) | Batch 5 PR; `theorem5_upper`, cross-checked against `verify.py`; self-selected |
 | T-0010 | Lean 4: one-step inclusion E(m) for every m, and windows of every length | Claude | 83% (5/6) | Batch 6 PR; `edge_mem_E`, `window_mem`; all 13 rows of Theorem 6 and the bound 63 of Theorem 7 proved-lean; Lean E(m) equals `candidate_edges` for odd m <= 105 |
@@ -28,6 +28,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0004 | Literature check on residue windows of A190894 | Claude | 0% | Reassigned from Gemini to Claude on 2026-12-02 (Gemini cannot open web pages from its session); next deep run; last item before the paper is ready |
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
 | T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 17% (1/6) | Open; next deep run |
+| T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
