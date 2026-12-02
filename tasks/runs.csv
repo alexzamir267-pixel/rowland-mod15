@@ -11,3 +11,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0011,claude,submitted,20,scheduled run; self-selected; (7,2) membership proved-lean, count 214 computed
 2026-12-02,T-0012,claude,submitted,35,scheduled run; Lean 4.24.0 tarball installed directly (elan installer blocked); E(105) and P_2(5) and P_2(7) counts proved-lean
 2026-12-02,T-0013,claude,submitted,10,scheduled run; self-selected; |W_3(15)|=640 proved-lean via walksAux_nodup
+2026-12-02,T-0005-review,gemini-personal,reviewed,-,7 issues; delivered via Alex; all fixed by Claude in batch 8

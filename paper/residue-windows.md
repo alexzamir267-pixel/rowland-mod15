@@ -12,7 +12,7 @@ Write lpf(n) for the least prime factor of an integer n ≥ 2. The *Rowland shor
 
 the least-prime-factor form [2] of Rowland's prime-generating recurrence [1]; it is OEIS A190894 [3]. Its first terms are 5, 9, 11, 21, 23, 45, 47. We call c_k the k-th *state*; the first 2,866 states are certified (Section 3).
 
-For an odd modulus m and k ≥ 1, a *window* of length k is a (k+1)-tuple (c_i mod m, …, c_{i+k} mod m) of consecutive residues. Let T_k(m) be the set of windows that ever occur on the orbit. The questions are: what is T_k(m), and at which state has every element of T_k(m) appeared?
+For an odd modulus m ≥ 3 and k ≥ 1, a *window* of length k is a (k+1)-tuple (c_i mod m, …, c_{i+k} mod m) of consecutive residues. Let T_k(m) be the set of windows that ever occur on the orbit. The questions are: what is T_k(m), and at which state has every element of T_k(m) appeared?
 
 **Lemma 1 (invariants)** [proved-lean; `lean/RowlandMod15/Basic.lean`, `lemma1`; first in `Rowland-Mod15.pdf`, Section 2]. Every state is odd, and every state is 0 or 2 modulo 3.
 
@@ -22,25 +22,27 @@ An integer c ≥ 5 that is odd with c mod 3 ∈ {0, 2} is called *admissible*.
 
 ## 2. The candidate graph E(m)
 
-For a residue r mod m (with r mod 3 ≠ 1 when 3 | m), let g = gcd(r, m).
+Residues mod m are represented by integers r with 0 ≤ r < m. For such r (with r mod 3 ≠ 1 when 3 | m), let g = gcd(r, m).
 
 - If g = 1, the successors of r are r + u − 1 for every unit u mod m.
 - If g > 1 and q₀ is the least prime dividing g, the successors are r + p − 1 for p = q₀ and every prime 3 ≤ p < q₀ with p ∤ m.
 
-All sums are reduced mod m. Let E(m) be the resulting set of directed edges and W_k(m) the set of k-edge walks in E(m).
+All sums are reduced mod m. Let E(m) be the resulting set of directed edges, and let W_k(m) be the set of k-edge walks in E(m), each written as its tuple of vertices:
 
-**Theorem 2 (exactness of one step)** [proved-informal; `onestep/NOTE.md`; the inclusion A(m) ⊆ E(m) and its consequence T_k(m) ⊆ W_k(m) are proved-lean for every m ≥ 1: `edge_mem_E` and `window_mem` in `lean/RowlandMod15/General.lean`]. For every odd m ≥ 3, the pairs (c mod m, (c + lpf(c) − 1) mod m) over all admissible c are exactly E(m). Hence T_k(m) ⊆ W_k(m) for all k, and no bound built from single-step facts about one admissible term can be smaller than E(m).
+W_k(m) = {(r₀, …, r_k) : (r_j, r_{j+1}) ∈ E(m) for 0 ≤ j < k}.
+
+**Theorem 2 (exactness of one step)** [proved-informal; `onestep/NOTE.md`; the inclusion A(m) ⊆ E(m) and its consequence T_k(m) ⊆ W_k(m) are proved-lean for every m ≥ 1: `edge_mem_E` and `window_mem` in `lean/RowlandMod15/General.lean`]. For every odd m ≥ 3, the pairs (c mod m, (c + lpf(c) − 1) mod m) over all admissible c are exactly E(m). By Lemma 1 every orbit state is admissible, so each consecutive pair (c_i mod m, c_{i+1} mod m) lies in E(m); hence T_k(m) ⊆ W_k(m) for all k, and no bound built from single-step facts about one admissible term can be smaller than E(m).
 
 The inclusion uses only Lemma 1 and divisibility; the converse uses the Chinese remainder theorem and Dirichlet's theorem on primes in progressions.
 
-**Computation 3** [computed(N=16,543,607); `onestep/check_onestep.py`]. For each odd m ≤ 105, admissible c ≤ N_m realise every edge of E(m), with N_m least; for example |E(15)| = 38 with N₁₅ = 2,291, |E(105)| = 1,198 with N₁₀₅ = 508,247, and the largest bound is N₁₀₁ = 16,543,607 (|E(101)| = 10,025). The full table of 52 moduli is in `onestep/NOTE.md`.
+**Computation 3** [computed(N=16,543,607); `onestep/check_onestep.py`]. For each odd m with 3 ≤ m ≤ 105, admissible c ≤ N_m realise every edge of E(m), with N_m least; for example |E(15)| = 38 with N₁₅ = 2,291, |E(105)| = 1,198 with N₁₀₅ = 508,247, and the largest bound is N₁₀₁ = 16,543,607 (|E(101)| = 10,025). The full table of 52 moduli is in `onestep/NOTE.md`.
 
-**Theorem 4 (count modulo 105)** [proved-informal; `mod105/NOTE.md`; proved-lean for the Lean list E(105): 1,198 entries, no repeats (`E105_size` in `lean/RowlandMod15/Distinct.lean`)]. |E(105)| = 46 + 24 × 48 = 1,198: each of the 46 admissible residues sharing a factor with 105 has one successor, and each of the 24 admissible units has 48.
+**Theorem 4 (count modulo 105)** [proved-informal; `mod105/NOTE.md`; proved-lean for the Lean list E(105): 1,198 entries, no repeats (`E105_size` in `lean/RowlandMod15/Distinct.lean`)]. |E(105)| = 46 + 24 × 48 = 1,198: each of the 46 admissible residues sharing a factor with 105 has one successor, and each of the 24 admissible units has 48. Here 70 residues satisfy r mod 3 ≠ 1; of the φ(105) = 48 units, half are ≡ 2 (mod 3), giving 24 admissible units and 70 − 24 = 46 admissible non-units; lpf of an odd c is not 2, so a non-unit's successor is fixed by the first of 3, 5, 7 dividing r; and for a unit r the map u ↦ r + u − 1 is injective, so its 48 successors are distinct.
 
 ## 3. Method
 
 1. *Upper bound.* By Theorem 2, every orbit window lies in W_k(m). For 3 ∤ m a sharper bound P_k(m) is obtained by forming walks in E(3m), where the mod 3 invariant is visible, and reducing them mod m (Section 5).
-2. *Lower bound.* The least prime factors of the first 2,865 states are certified in `certificate.json`: small factors by trial division, large prime factors by Lucas primality certificates (a full factorisation of n − 1 and a witness). `verify.py` replays them and rebuilds the orbit up to state 2,866.
+2. *Lower bound.* The least prime factors of the first 2,865 states are certified in `certificate.json`: small factors by trial division, large prime factors by recursive Lucas primality certificates (a full factorisation of n − 1 whose prime factors are themselves certified, and a witness a with a^(n−1) ≡ 1 and a^((n−1)/q) ≢ 1 (mod n) for each prime q | n − 1). `verify.py` replays them and rebuilds the orbit up to state 2,866.
 3. *Equality and first coverage.* When every element of the upper bound appears in the certified prefix, the window set is determined. The first-coverage index is the least n such that the windows within states 1…n already exhaust the bound; it is minimal by construction since the checker scans states in order.
 
 ## 4. Window theorems
@@ -69,9 +71,15 @@ The row (15, 2) is Theorem 5 recomputed by an independent program.
 
 ## 5. Sharpening for moduli prime to 3
 
-**Theorem 7** [proved-lean upper bound (`theorem7_upper`, `T25_size` in `lean/RowlandMod15/General.lean`); computed(N=2,866 states); `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. Of the 66 walks in W₂(5), the three excluded are (0, 4, 0), (0, 4, 2), (0, 4, 4).
+When 3 ∤ m, a residue mod m cannot see the mod 3 invariant of Lemma 1. Define the projected bound
 
-*Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. If c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
+P_k(m) = {(r₀ mod m, …, r_k mod m) : (r₀, …, r_k) ∈ W_k(3m)}.
+
+Every orbit window mod 3m lies in W_k(3m) (Theorem 2 for the modulus 3m), so T_k(m) ⊆ P_k(m) ⊆ W_k(m) [proved-informal; proved-lean as Proposition 7a].
+
+**Theorem 7** [proved-lean upper bound (`theorem7_upper`, `T25_size` in `lean/RowlandMod15/General.lean`); computed(N=2,866 states); `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. |W₂(5)| = 66 and P₂(5) = W₂(5) \ {(0, 4, 0), (0, 4, 2), (0, 4, 4)}, so |P₂(5)| = 63 [computed: `families/sharpen_mod3.py`; proved-lean: `P2_5_size`]. The triple (0, 4, 3) is not in W₂(5) at all, because 4 is a unit mod 5 and its successors are 4 + u − 1 ∈ {4, 0, 1, 2}.
+
+*Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. Let c ≡ 0 (mod 5) step to c' ≡ 4. Since c is odd and 5 | c, lpf(c) ∈ {3, 5}; if lpf(c) = 3 then c' = c + 2 ≡ 2 (mod 5), so lpf(c) = 5. Hence 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
 
 Theorem 2 shows that this kind of sharpening must use two consecutive steps: one step alone cannot exclude any edge.
 
@@ -111,11 +119,11 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 | Result | Command | Expected output |
 |---|---|---|
 | Theorem 5 | `python3 verify.py` | `states=2866 edges=38 triples=157 previous=156 last=(14,2,5)` |
-| Theorem 4, Computation 8 | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
-| Theorems 6, 7; Section 7 | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
+| Theorem 4, Computation 8, Section 7 row (105, 1) | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
+| Theorems 6, 7; Section 7 rows (33, 1), (39, 1), (45, 1), (7, 2), (15, 3) | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
 | Lemma 1; inclusion half of Theorem 2; upper bounds in Theorems 5, 6, 7 and Proposition 7a | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper proved; no sorry; negative controls rejected` |
 
 ## 10. AI declaration
 
-The mod 15 theorem and the certificate were produced with OpenAI Codex (see `Rowland-Mod15.pdf`). Codex first computed the mod 105 count; Claude recomputed it, chose and computed the window-coverage table, the mod 3m sharpening and the exactness result, and wrote this draft. Nothing here has yet been independently reviewed.
+The mod 15 theorem and the certificate were produced with OpenAI Codex (see `Rowland-Mod15.pdf`). Codex first computed the mod 105 count; Claude recomputed it, chose and computed the window-coverage table, the mod 3m sharpening and the exactness result, and wrote this draft. Gemini independently reviewed Theorem 2 by a blind proof (`reviews/blind-onestep.md`) and reviewed this draft (`reviews/paper-draft.md`); every issue it raised has been addressed. Codex's independent review (task T-0007) is still open.
