@@ -20,8 +20,8 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0009 | Lean 4: upper bound of the mod 15 triple theorem (157 walks) | Claude | 83% (5/6) | Batch 5 PR; `theorem5_upper`, cross-checked against `verify.py`; self-selected |
 | T-0010 | Lean 4: one-step inclusion E(m) for every m, and windows of every length | Claude | 83% (5/6) | Batch 6 PR; `edge_mem_E`, `window_mem`; all 13 rows of Theorem 6 and the bound 63 of Theorem 7 proved-lean; Lean E(m) equals `candidate_edges` for odd m <= 105 |
 | T-0011 | Lean 4: projected bound mod 3m (T-0003), (7, 2) row | Claude | 83% (5/6) | Batch 6 PR; membership proved-lean (`row_7_2_upper`); the count 214 is proved-lean in T-0012; self-selected |
-| T-0012 | Lean 4: distinctness for E(105) and for P_2(7) within 2 GB | Claude | 83% (5/6) | Batch 7 PR; `E105_size` (Theorem 4 fully proved-lean), `P2_7_size` = 214, `P2_5_size` = 63, `row_7_2`; new file peaks at 1.4 GB; counts for m = 11, 13 still computed |
-| T-0013 | Lean 4: walks inherit distinctness; \|W_3(15)\| = 640 | Claude | 83% (5/6) | Batch 7 PR; `walksAux_nodup`, `row_15_3`, `row_15_3_upper`; self-selected |
+| T-0012 | Lean 4: distinctness for E(105) and for P_2(7) within 2 GB | Claude | 83% (5/6) | Batch 7 PR #13; `E105_size` (Theorem 4 fully proved-lean), `P2_7_size` = 214, `P2_5_size` = 63, `row_7_2`; new file peaks at 1.4 GB; counts for m = 11, 13 still computed |
+| T-0013 | Lean 4: walks inherit distinctness; \|W_3(15)\| = 640 | Claude | 83% (5/6) | Batch 7 PR #13; `walksAux_nodup`, `row_15_3`, `row_15_3_upper`; self-selected |
 | T-0014 | Lean 4: replay the certified prefix; lower bound of Theorem 5 | Claude | 17% (1/6) | Open; statement fixed; next Claude run |
 | T-0004 | Literature check on residue windows of A190894 | Gemini | 0% | Open |
 
