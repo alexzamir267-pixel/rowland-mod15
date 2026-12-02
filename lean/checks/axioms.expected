@@ -22,3 +22,8 @@
 'RowlandMod15.walksAux_nodup' depends on axioms: [propext, Quot.sound]
 'RowlandMod15.row_15_3' depends on axioms: [propext, Quot.sound]
 'RowlandMod15.row_15_3_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.tree_ok' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.steps_ok' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.theorem5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]

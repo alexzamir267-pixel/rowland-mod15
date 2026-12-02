@@ -47,7 +47,7 @@ The inclusion uses only Lemma 1 and divisibility; the converse uses the Chinese 
 
 ## 4. Window theorems
 
-**Theorem 5 (mod 15 triples)** [computed(N=2,866 states) with proved-lean upper bound; `Rowland-Mod15.pdf`, `verify.py`; upper bound `theorem5_upper` in `lean/RowlandMod15/Mod15.lean`]. T₂(15) has 157 elements, all present by state 2,866 and not before; the last triple to appear is (14, 2, 5).
+**Theorem 5 (mod 15 triples)** [proved-lean except minimality: `theorem5` in `lean/RowlandMod15/Prefix.lean` (upper bound `theorem5_upper`; lower bound `theorem5_lower`, which replays the 2,866-state certificate in the Lean kernel, with Lucas's primality test `lucas` proved in `lean/RowlandMod15/Lucas.lean`); that (14, 2, 5) does not occur earlier is computed(N=2,866 states); `Rowland-Mod15.pdf`, `verify.py`]. T₂(15) has 157 elements, all present by state 2,866 and not before; the last triple to appear is (14, 2, 5).
 
 **Theorem 6 (window coverage)** [computed(N=2,866 states) with proved-lean upper bound; `families/check_families.py`; for every row, `window_mem` and the size theorem `row_m_k` in `lean/RowlandMod15/General.lean`]. For each row, T_k(m) = W_k(m), and every window has appeared by the listed state, which is minimal.
 
@@ -122,7 +122,7 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 | Theorem 4, Computation 8, Section 7 row (105, 1) | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
 | Theorems 6, 7; Section 7 rows (33, 1), (39, 1), (45, 1), (7, 2), (15, 3) | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
-| Lemma 1; inclusion half of Theorem 2; upper bounds in Theorems 5, 6, 7 and Proposition 7a | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper proved; no sorry; negative controls rejected` |
+| Lemma 1; inclusion half of Theorem 2; Theorem 5 (both bounds); upper bounds in Theorems 6, 7 and Proposition 7a | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds) proved; no sorry; negative controls rejected` |
 
 ## 10. AI declaration
 

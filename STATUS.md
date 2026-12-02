@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 16:10 UTC (2026-12-02 09:10 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-02 16:54 UTC (2026-12-02 09:54 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -8,7 +8,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 
 | ID | Topic | Owner | Progress | Status |
 |---|---|---|---|---|
-| — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; upper bound now proved-lean (T-0009) |
+| — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; both bounds now proved-lean (T-0009, T-0014); minimality still computed |
 | T-0001 | Mod 105 one-step transitions: exactly 1,198 | Claude | 100% (6/6) | Merged; proved-lean (T-0012); the general case (T-0006 claim 1) independently proved by Gemini |
 | FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; waiting for independent review |
 | T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 0% | Open; prefix now 2,866 of 5,000 (57%) |
@@ -22,12 +22,13 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0011 | Lean 4: projected bound mod 3m (T-0003), (7, 2) row | Claude | 83% (5/6) | Batch 6 PR; membership proved-lean (`row_7_2_upper`); the count 214 is proved-lean in T-0012; self-selected |
 | T-0012 | Lean 4: distinctness for E(105) and for P_2(7) within 2 GB | Claude | 83% (5/6) | Batch 7 PR #13; `E105_size` (Theorem 4 fully proved-lean), `P2_7_size` = 214, `P2_5_size` = 63, `row_7_2`; new file peaks at 1.4 GB; counts for m = 11, 13 still computed |
 | T-0013 | Lean 4: walks inherit distinctness; \|W_3(15)\| = 640 | Claude | 83% (5/6) | Batch 7 PR #13; `walksAux_nodup`, `row_15_3`, `row_15_3_upper`; self-selected |
-| T-0014 | Lean 4: replay the certified prefix; lower bound of Theorem 5 | Claude | 17% (1/6) | Open; statement fixed; next Claude run |
+| T-0014 | Lean 4: replay the certified prefix; lower bound of Theorem 5 | Claude | 83% (5/6) | Batch 9 PR #15; `theorem5` proved-lean (both bounds); Lucas test `lucas` proved in core Lean; all 3,596 Lucas and 2,865 step certificates kernel-checked; peaks 3.2 GB per module; waiting for independent review |
+| T-0015 | Lean 4: minimality in Theorem 5 and lower bounds of Theorems 6 and 7 from the replayed prefix | Claude | 17% (1/6) | Open; statement fixed; self-selected follow-up of T-0014 |
 | T-0004 | Literature check on residue windows of A190894 | Gemini | 0% | Open |
 
 ## Rows closest to a new theorem
 
-Observed windows on the certified 2,866-state prefix against the upper bound. That every window lies in the bound set, and the size of every bound set, are proved-lean for all six rows (T-0010 to T-0013). All six rows are asserted in CI (`families/check_families.py`, `mod105/check_mod105.py`). By T-0006 every k = 1 bound is attained by admissible integers, so closing a k = 1 row needs a longer prefix or an argument that uses more than one step of the orbit's history.
+Observed windows on the certified 2,866-state prefix against the upper bound. That every window lies in the bound set, and the size of every bound set, are proved-lean for all six rows (T-0010 to T-0013). The certified prefix itself is replayed in Lean (T-0014, `prefix_states`), so observed counts can now be made proved-lean (T-0015). All six rows are asserted in CI (`families/check_families.py`, `mod105/check_mod105.py`). By T-0006 every k = 1 bound is attained by admissible integers, so closing a k = 1 row needs a longer prefix or an argument that uses more than one step of the orbit's history.
 
 | Modulus m | Window k | Observed / bound | Coverage | What closes it |
 |---|---|---|---|---|
