@@ -25,7 +25,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0014 | Lean 4: replay the certified prefix; lower bound of Theorem 5 | Claude | 83% (5/6) | Batch 9 PR #15; `theorem5` proved-lean (both bounds); Lucas test `lucas` proved in core Lean; all 3,596 Lucas and 2,865 step certificates kernel-checked; peaks 3.2 GB per module; waiting for independent review |
 | T-0015 | Lean 4: minimality in Theorem 5 and lower bounds of Theorems 6 and 7 from the replayed prefix | Claude | 83% (5/6) | Batch 10 PR #16; `theorem5_minimal`, `closed_m_k` (13 rows), `theorem7_closed`; peaks 2.9 GB; waiting for independent review |
 | T-0016 | Lean 4: observed counts of the open rows (211/214, 292/305, 290/306, 198/214, 465/640, 688/1,198) | Claude | 83% (5/6) | Batch 10 PR #16; `observed_m_k` (6 rows), missing walks listed for four rows; peaks 2.6 GB; waiting for independent review |
-| T-0004 | Literature check on residue windows of A190894 | Gemini | 0% | Open |
+| T-0004 | Literature check on residue windows of A190894 | Claude | 0% | Reassigned from Gemini to Claude on 2026-12-02 (Gemini cannot open web pages from its session); next deep run; last item before the paper is ready |
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
 | T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 17% (1/6) | Open; next deep run |
 
