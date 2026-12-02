@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 19:37 UTC (2026-12-02 12:37 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-02 20:20 UTC (2026-12-02 13:20 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -10,9 +10,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 |---|---|---|---|---|
 | — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; fully proved-lean: both bounds (T-0009, T-0014) and minimality (T-0015) |
 | T-0001 | Mod 105 one-step transitions: exactly 1,198 | Claude | 100% (6/6) | Merged; proved-lean (T-0012); the general case (T-0006 claim 1) independently proved by Gemini |
-| FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); waiting for independent review |
+| FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); rows (5, 2) and (9, 2) independently recomputed by Gemini (`reviews/recompute-windows.md`); other rows waiting for independent review |
 | T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 0% | Open; prefix now 2,866 of 5,000 (57%) |
-| T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 83% (5/6) | Batch 2 PR #4 (included in batch 3); closed (5, 2): 63 triples by state 2,173 |
+| T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 100% (6/6) | Merged; (5, 2): 63 triples by state 2,173, independently recomputed by Gemini from the raw certificate (`reviews/recompute-windows.md`) |
 | T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 still welcome |
 | T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 100% (6/6) | Merged; claim 1 independently proved by Gemini (`reviews/blind-onestep.md`), no error |
 | T-0007 | Independent review of batch 3 (paper draft, T-0006) | Codex | 0% | Open; issue to-codex |
