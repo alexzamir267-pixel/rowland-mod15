@@ -31,4 +31,14 @@ for (m, k), (size, first) in EXPECTED.items():
     obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
     assert obs <= W and len(W) == size and obs == W, (m, k)
     assert first_coverage(residues, W, k) == first, (m, k)
-print(f"window theorems verified: {len(EXPECTED)}")
+# T-0003: for 3 not dividing m, the bound projected from modulus 3m (see sharpen_mod3.py)
+from sharpen_mod3 import projected  # noqa: E402
+
+SHARPENED = {(5, 2): (63, 2173)}
+for (m, k), (size, first) in SHARPENED.items():
+    P = projected(m, k)
+    residues = [x % m for x in cs]
+    obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
+    assert len(P) == size and obs == P, (m, k)
+    assert first_coverage(residues, P, k) == first, (m, k)
+print(f"window theorems verified: {len(EXPECTED) + len(SHARPENED)}")

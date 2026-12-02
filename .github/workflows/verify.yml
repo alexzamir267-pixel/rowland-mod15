@@ -17,5 +17,5 @@ jobs:
           test "$out" = "states=2866 edges=38 triples=157 previous=156 last=(14,2,5)"
       - name: Check the mod 105 one-step count (T-0001)
         run: python3 mod105/check_mod105.py
-      - name: Check the window-coverage table
+      - name: Check the window-coverage table (includes T-0003)
         run: python3 families/check_families.py
