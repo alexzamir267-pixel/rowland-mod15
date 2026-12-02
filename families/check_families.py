@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Assert the window-coverage theorems listed in families/NOTE.md. Run with assertions on."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from window_coverage import candidate_edges, first_coverage, lpf_sequence, walks  # noqa: E402
+
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
+
+# (m, k): (number of candidate windows, first state index at which all appear)
+EXPECTED = {
+    (3, 1): (3, 14), (3, 2): (5, 54), (3, 3): (8, 135),
+    (5, 1): (18, 127), (7, 1): (39, 518),
+    (9, 1): (21, 183), (9, 2): (81, 1417),
+    (11, 1): (104, 1229), (13, 1): (149, 1729),
+    (15, 1): (38, 504), (15, 2): (157, 2866),
+    (21, 1): (81, 1229), (27, 1): (171, 2215),
+}
+
+c, cs = 5, [5]
+for p in lpf_sequence():
+    assert c % p == 0
+    c += p - 1
+    cs.append(c)
+
+for (m, k), (size, first) in EXPECTED.items():
+    W = walks(candidate_edges(m), k)
+    residues = [x % m for x in cs]
+    obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
+    assert obs <= W and len(W) == size and obs == W, (m, k)
+    assert first_coverage(residues, W, k) == first, (m, k)
+print(f"window theorems verified: {len(EXPECTED)}")

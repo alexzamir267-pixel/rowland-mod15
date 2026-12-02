@@ -1,0 +1,3 @@
+date,task,agent,outcome,minutes,usage
+2026-12-02,T-0001,claude,submitted,25,interactive session
+2026-12-02,families,claude,submitted,20,interactive session; self-selected
