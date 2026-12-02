@@ -75,9 +75,9 @@ When 3 ∤ m, a residue mod m cannot see the mod 3 invariant of Lemma 1. Define 
 
 P_k(m) = {(r₀ mod m, …, r_k mod m) : (r₀, …, r_k) ∈ W_k(3m)}.
 
-Every orbit window mod 3m lies in W_k(3m) (Theorem 2 for the modulus 3m), so T_k(m) ⊆ P_k(m) ⊆ W_k(m) [proved-informal; the first inclusion T_k(m) ⊆ P_k(m) is proved-lean as Proposition 7a; P_k(m) ⊆ W_k(m) is not yet formalized (task T-0018)].
+Every orbit window mod 3m lies in W_k(3m) (Theorem 2 for the modulus 3m), so T_k(m) ⊆ P_k(m) ⊆ W_k(m) [proved-informal; the first inclusion T_k(m) ⊆ P_k(m) is proved-lean as Proposition 7a; the second, P_k(m) ⊆ W_k(m), is proved-lean for m = 5 and m = 7 and every k (`Praw_sub_walks_5`, `Praw_sub_walks_7` in `lean/RowlandMod15/Gaps.lean`, through `walks_proj`: walks of E(3m) reduce to walks of E(m) once every edge does) and proved-informal for the other m].
 
-**Theorem 7** [proved-lean: `theorem7_closed` in `lean/RowlandMod15/CoverageC.lean` (equality with the 63 walks of `T25`, coverage by state 2,173 and minimality), with the upper bound `theorem7_upper` and size `T25_size` in `lean/RowlandMod15/General.lean`; also computed(N=2,866 states) by `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. |W₂(5)| = 66 and P₂(5) = W₂(5) \ {(0, 4, 0), (0, 4, 2), (0, 4, 4)}, so |P₂(5)| = 63 [computed: `families/sharpen_mod3.py`; proved-lean: |P₂(5)| = 63 (`P2_5_size`) and |T25| = 63 with |walksAux (E 5) 1| = 66 (`T25_size`); the set equalities P₂(5) = T25 and W₂(5) \ T25 = the three triples are not yet formalized (task T-0018)]. The triple (0, 4, 3) is not in W₂(5) at all, because 4 is a unit mod 5 and its successors are 4 + u − 1 ∈ {4, 0, 1, 2}.
+**Theorem 7** [proved-lean: `theorem7_closed` in `lean/RowlandMod15/CoverageC.lean` (equality with the 63 walks of `T25`, coverage by state 2,173 and minimality), with the upper bound `theorem7_upper` and size `T25_size` in `lean/RowlandMod15/General.lean`; also computed(N=2,866 states) by `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. |W₂(5)| = 66 and P₂(5) = W₂(5) \ {(0, 4, 0), (0, 4, 2), (0, 4, 4)}, so |P₂(5)| = 63 [computed: `families/sharpen_mod3.py`; proved-lean: |P₂(5)| = 63 (`P2_5_size`), |T25| = 63 and |W₂(5)| = 66 (`T25_size`), W₂(5) without repeats and W₂(5) \ T25 = {(0, 4, 0), (0, 4, 2), (0, 4, 4)} (`W2_5_diff_T25`), P₂(5) = T25 as sets (`P2_5_eq_T25`), both in `lean/RowlandMod15/Gaps.lean`]. The triple (0, 4, 3) is not in W₂(5) at all [proved-lean: `not_mem_W2_5_043`], because 4 is a unit mod 5 and its successors are 4 + u − 1 ∈ {4, 0, 1, 2}.
 
 *Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. Let c ≡ 0 (mod 5) step to c' ≡ 4. Since c is odd and 5 | c, lpf(c) ∈ {3, 5}; if lpf(c) = 3 then c' = c + 2 ≡ 2 (mod 5), so lpf(c) = 5. Hence 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
 
@@ -91,7 +91,7 @@ Theorem 2 shows that each candidate edge occurs for some admissible integer. The
 
 ## 7. Open rows and next steps
 
-Within the certified prefix the following rows are not yet closed [proved-lean: the observed sets and their sizes, `observed_m_k` in `lean/RowlandMod15/ObsA.lean`, `ObsB.lean`, `ObsC.lean`; also computed(N=2,866 states) in `families/check_families.py` and `mod105/check_mod105.py`]. The edges never seen are (23, 15), (32, 24), (32, 26) mod 33; 13 edges mod 39 and 16 mod 45; and 16 triples of P₂(7) (listed in `observed_39_1`, `observed_45_1`, `observed_7_2`) [proved-lean]. That windows lie in each bound set is proved-lean (`window_mem`, `row_7_2_upper`). All six bound sizes are proved-lean: 214, 305 and 306 (`E33_size`, `E39_size`, `E45_size`), 1,198 (`E105_size`), 214 for (7, 2) (`P2_7_size`, `row_7_2`) and 640 for (15, 3) (`row_15_3`, `row_15_3_upper`).
+Within the certified prefix the following rows are not yet closed [proved-lean: the observed sets and their sizes, `observed_m_k` in `lean/RowlandMod15/ObsA.lean`, `ObsB.lean`, `ObsC.lean`; also computed(N=2,866 states) in `families/check_families.py` and `mod105/check_mod105.py`]. The edges never seen are (23, 15), (32, 24), (32, 26) mod 33; 13 edges mod 39 and 16 mod 45; and 16 triples of P₂(7) (listed in `observed_39_1`, `observed_45_1`, `observed_7_2`) [proved-lean: for each of these four rows the walks of the bound not seen in the prefix are exactly the listed ones, `∀ w, (w ∈ B ∧ w not observed) ↔ w ∈ L`]. That windows lie in each bound set is proved-lean (`window_mem`, `row_7_2_upper`). All six bound sizes are proved-lean: 214, 305 and 306 (`E33_size`, `E39_size`, `E45_size`), 1,198 (`E105_size`), 214 for (7, 2) (`P2_7_size`, `row_7_2`) and 640 for (15, 3) (`row_15_3`, `row_15_3_upper`).
 
 | m | k | bound | observed |
 |---|---|---|---|
@@ -102,15 +102,17 @@ Within the certified prefix the following rows are not yet closed [proved-lean: 
 | 15 | 3 | 640 (W) | 465 |
 | 105 | 1 | 1,198 (W) | 688 |
 
-W is the bound of Section 2 and P the projected bound of Section 5. By Theorem 2, for k = 1 the bound W₁(m) = E(m) is attained by admissible integers, so each open k = 1 row closes as soon as the orbit realises the missing edges; whether it ever does is not known [conjecture: every k = 1 row above closes]. A longer certified prefix (task T-0002, Codex) is the direct route. Task T-0004 (Gemini) checks the literature for prior statements of such residue patterns.
+W is the bound of Section 2 and P the projected bound of Section 5. By Theorem 2, for k = 1 the bound W₁(m) = E(m) is attained by admissible integers, so each open k = 1 row closes as soon as the orbit realises the missing edges; whether it ever does is not known [conjecture: every k = 1 row above closes]. A longer certified prefix (task T-0002, Codex) is the direct route. The literature check T-0004 (`lit/T-0004.md`) found no prior statement of such residue patterns.
 
 ## 8. Related work and novelty
 
-The recurrence is Rowland's [1] in the shortcut form of Chamizo, Raboso and Ruiz-Cabello [2]; the orbit from 5 is OEIS A190894 [3]. No source stating these window counts or coverage indices was found on 2 December 2026, but the literature check (T-0004) is still open. All arguments are elementary; no novelty is claimed.
+The recurrence is Rowland's [1] in the shortcut form of Chamizo, Raboso and Ruiz-Cabello [2]; the orbit from 5 is OEIS A190894 [3]. A literature check on 2 December 2026 (`lit/T-0004.md`: the papers [1], [2], [4], [5], OEIS A106108, A137613, A190894, A190895 and related arXiv preprints) found no source stating these window counts or coverage indices. Related residue facts are known: Rowland shows that a(n) is eventually congruent to n mod 6 apart from stated exceptions [1, Section 5], and Chamizo, Raboso and Ruiz-Cabello characterise chains of least prime factors by conditions on partial sums modulo primes [2, Prop. 3.3]. All arguments here are elementary; no novelty is claimed.
 
 1. E. S. Rowland, A natural prime-generating recurrence (2008), arXiv:0710.3217.
 2. F. Chamizo, D. Raboso, S. Ruiz-Cabello, On Rowland's sequence, Electron. J. Combin. 18(2) (2011), P10.
 3. OEIS Foundation, A190894.
+4. V. Shevelev, Generalizations of the Rowland theorem, arXiv:0911.3491.
+5. B. Cloitre, 10 conjectures in additive number theory, arXiv:1101.4274.
 
 ## 9. Reproduce
 
@@ -122,7 +124,7 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 | Theorem 4, Computation 8, Section 7 row (105, 1) | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
 | Theorems 6, 7; Section 7 rows (33, 1), (39, 1), (45, 1), (7, 2), (15, 3) | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
-| Lemma 1; inclusion half of Theorem 2; Theorems 5, 6 and 7 in full (bounds and least states); upper bound in Proposition 7a; Computation 8 and the observed counts of Section 7 | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; no sorry; negative controls rejected` |
+| Lemma 1; inclusion half of Theorem 2; Theorems 5, 6 and 7 in full (bounds and least states); upper bound in Proposition 7a; P_k(m) ⊆ W_k(m) for m = 5, 7; Computation 8 and the observed counts of Section 7 | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; T-0018 gaps closed (P2_5_eq_T25, W2_5_diff_T25, not_mem_W2_5_043, Praw_sub_walks_5, Praw_sub_walks_7, strengthened missing_sound); no sorry; negative controls rejected` |
 
 ## 10. AI declaration
 

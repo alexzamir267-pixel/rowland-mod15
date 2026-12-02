@@ -139,16 +139,16 @@ theorem observed_iff (m k : Nat) (hm : 1 ≤ m) (R : List Nat)
     exact ⟨i + 1, by omega, by omega, encR_inj m _ _ (by rw [hl, hwp.1]) hlt hwp.2 hvw⟩
 
 /-- The missing walks of B are exactly the walks of L, if L is the set of walks of B whose
-bit is clear. -/
+bit is clear. The conclusion includes L ⊆ B (strengthened in T-0018). -/
 theorem missing_sound (m : Nat) (V B : List (List Nat)) (Obs : List Nat → Prop)
     (hiff : ∀ w, Obs w ↔ w ∈ obsList m V B) (L : List (List Nat))
     (hL : ∀ w, w ∈ B.filter (fun w => !(maskOf m V).testBit (encR m w)) ↔ w ∈ L) :
-    ∀ w ∈ B, (¬ Obs w ↔ w ∈ L) := by
-  intro w hB
+    ∀ w, (w ∈ B ∧ ¬ Obs w) ↔ w ∈ L := by
+  intro w
   rw [← hL, List.mem_filter, hiff]
   unfold obsList
   rw [List.mem_filter]
-  cases (maskOf m V).testBit (encR m w) <;> simp [hB]
+  cases (maskOf m V).testBit (encR m w) <;> simp
 
 theorem mem_iff_of_all (F L : List (List Nat)) (h1 : F.all (fun w => L.contains w) = true)
     (h2 : L.all (fun w => F.contains w) = true) : ∀ w, w ∈ F ↔ w ∈ L := by

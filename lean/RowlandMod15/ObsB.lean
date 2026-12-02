@@ -21,7 +21,7 @@ theorem miss_7_2 : ∀ w, w ∈ (P2 7).filter
 bound occur as windows, and the walks of the bound that do not are exactly the ones listed. -/
 theorem observed_7_2 : (∀ w, (∃ j, 1 ≤ j ∧ j + 2 ≤ 2866 ∧ win 7 (c j) 2 = w) ↔ w ∈ obsL_7_2) ∧
     obsL_7_2.length = 198 ∧ obsL_7_2.Nodup ∧
-    ∀ w ∈ P2 7, (¬ (∃ j, 1 ≤ j ∧ j + 2 ≤ 2866 ∧ win 7 (c j) 2 = w) ↔ w ∈ ([[1, 1, 1], [1, 4, 2], [1, 6, 2], [1, 6, 4], [2, 2, 2], [2, 2, 3], [2, 3, 1], [2, 5, 5], [2, 5, 6], [3, 1, 6], [3, 4, 5], [4, 4, 5], [4, 5, 6], [5, 5, 5], [6, 2, 2], [6, 2, 5]] : List (List Nat))) := by
+    ∀ w, (w ∈ P2 7 ∧ ¬ (∃ j, 1 ≤ j ∧ j + 2 ≤ 2866 ∧ win 7 (c j) 2 = w)) ↔ w ∈ ([[1, 1, 1], [1, 4, 2], [1, 6, 2], [1, 6, 4], [2, 2, 2], [2, 2, 3], [2, 3, 1], [2, 5, 5], [2, 5, 6], [3, 1, 6], [3, 4, 5], [4, 4, 5], [4, 5, 6], [5, 5, 5], [6, 2, 2], [6, 2, 5]] : List (List Nat)) := by
   have hiff := obs_row 7 2 (by decide) (by decide) _ (row_7_2) obs_B_7_2
   refine ⟨fun w => obs_eq_7_2 ▸ hiff w, by decide +kernel,
     obs_eq_7_2 ▸ obsList_nodup _ _ _ (P2_7_size.2.1), missing_sound 7 _ _ _ hiff _ miss_7_2⟩

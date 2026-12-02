@@ -21,7 +21,7 @@ theorem miss_33_1 : ∀ w, w ∈ (walksAux (E 33) 0).filter
 bound occur as windows, and the walks of the bound that do not are exactly the ones listed. -/
 theorem observed_33_1 : (∀ w, (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 33 (c j) 1 = w) ↔ w ∈ obsL_33_1) ∧
     obsL_33_1.length = 211 ∧ obsL_33_1.Nodup ∧
-    ∀ w ∈ walksAux (E 33) 0, (¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 33 (c j) 1 = w) ↔ w ∈ ([[23, 15], [32, 24], [32, 26]] : List (List Nat))) := by
+    ∀ w, (w ∈ walksAux (E 33) 0 ∧ ¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 33 (c j) 1 = w)) ↔ w ∈ ([[23, 15], [32, 24], [32, 26]] : List (List Nat)) := by
   have hiff := obs_row 33 1 (by decide) (by decide) _ (fun j hj => window_mem (by decide) 0 j hj) obs_B_33_1
   refine ⟨fun w => obs_eq_33_1 ▸ hiff w, by decide +kernel,
     obs_eq_33_1 ▸ obsList_nodup _ _ _ (walksAux_nodup E33_size.2 0), missing_sound 33 _ _ _ hiff _ miss_33_1⟩
@@ -42,7 +42,7 @@ theorem miss_39_1 : ∀ w, w ∈ (walksAux (E 39) 0).filter
 bound occur as windows, and the walks of the bound that do not are exactly the ones listed. -/
 theorem observed_39_1 : (∀ w, (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 39 (c j) 1 = w) ↔ w ∈ obsL_39_1) ∧
     obsL_39_1.length = 292 ∧ obsL_39_1.Nodup ∧
-    ∀ w ∈ walksAux (E 39) 0, (¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 39 (c j) 1 = w) ↔ w ∈ ([[5, 3], [11, 6], [11, 26], [14, 23], [17, 15], [23, 21], [29, 30], [32, 32], [35, 11], [35, 26], [35, 29], [35, 35], [38, 35]] : List (List Nat))) := by
+    ∀ w, (w ∈ walksAux (E 39) 0 ∧ ¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 39 (c j) 1 = w)) ↔ w ∈ ([[5, 3], [11, 6], [11, 26], [14, 23], [17, 15], [23, 21], [29, 30], [32, 32], [35, 11], [35, 26], [35, 29], [35, 35], [38, 35]] : List (List Nat)) := by
   have hiff := obs_row 39 1 (by decide) (by decide) _ (fun j hj => window_mem (by decide) 0 j hj) obs_B_39_1
   refine ⟨fun w => obs_eq_39_1 ▸ hiff w, by decide +kernel,
     obs_eq_39_1 ▸ obsList_nodup _ _ _ (walksAux_nodup E39_size.2 0), missing_sound 39 _ _ _ hiff _ miss_39_1⟩
@@ -63,7 +63,7 @@ theorem miss_45_1 : ∀ w, w ∈ (walksAux (E 45) 0).filter
 bound occur as windows, and the walks of the bound that do not are exactly the ones listed. -/
 theorem observed_45_1 : (∀ w, (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 45 (c j) 1 = w) ↔ w ∈ obsL_45_1) ∧
     obsL_45_1.length = 290 ∧ obsL_45_1.Nodup ∧
-    ∀ w ∈ walksAux (E 45) 0, (¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 45 (c j) 1 = w) ↔ w ∈ ([[2, 5], [2, 23], [2, 35], [8, 0], [8, 8], [8, 29], [11, 9], [14, 17], [17, 3], [17, 17], [17, 20], [23, 11], [26, 12], [29, 15], [32, 29], [38, 36]] : List (List Nat))) := by
+    ∀ w, (w ∈ walksAux (E 45) 0 ∧ ¬ (∃ j, 1 ≤ j ∧ j + 1 ≤ 2866 ∧ win 45 (c j) 1 = w)) ↔ w ∈ ([[2, 5], [2, 23], [2, 35], [8, 0], [8, 8], [8, 29], [11, 9], [14, 17], [17, 3], [17, 17], [17, 20], [23, 11], [26, 12], [29, 15], [32, 29], [38, 36]] : List (List Nat)) := by
   have hiff := obs_row 45 1 (by decide) (by decide) _ (fun j hj => window_mem (by decide) 0 j hj) obs_B_45_1
   refine ⟨fun w => obs_eq_45_1 ▸ hiff w, by decide +kernel,
     obs_eq_45_1 ▸ obsList_nodup _ _ _ (walksAux_nodup E45_size.2 0), missing_sound 45 _ _ _ hiff _ miss_45_1⟩

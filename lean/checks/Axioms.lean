@@ -53,3 +53,10 @@ import RowlandMod15
 #print axioms RowlandMod15.observed_7_2
 #print axioms RowlandMod15.observed_15_3
 #print axioms RowlandMod15.observed_105_1
+#print axioms RowlandMod15.P2_5_eq_T25
+#print axioms RowlandMod15.W2_5_diff_T25
+#print axioms RowlandMod15.not_mem_W2_5_043
+#print axioms RowlandMod15.walks_proj
+#print axioms RowlandMod15.Praw_sub_walks_5
+#print axioms RowlandMod15.Praw_sub_walks_7
+#print axioms RowlandMod15.missing_sound
