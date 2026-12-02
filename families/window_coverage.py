@@ -20,8 +20,9 @@ Every k-edge window of the orbit lies in W_k(m) (upper bound).  This script find
 moduli and window lengths for which the certified prefix already exhibits every walk,
 which proves equality and gives the first-coverage index.
 
-Usage: python3 families/window_coverage.py [max_m] [max_k]
+Usage: python3 families/window_coverage.py [max_m] [max_k] [--certificate PATH]
 """
+import argparse
 import json
 import sys
 from math import gcd
@@ -31,8 +32,11 @@ if not __debug__:
     raise RuntimeError("Assertions must be enabled")
 
 
-def lpf_sequence():
-    data = json.loads((Path(__file__).resolve().parent.parent / "certificate.json").read_text())
+DEFAULT_CERTIFICATE = Path(__file__).resolve().parents[1] / "certificate.json"
+
+
+def lpf_sequence(certificate=DEFAULT_CERTIFICATE):
+    data = json.loads(Path(certificate).read_text())
     out = []
     for step in data["steps"]:
         out.append(step if isinstance(step, int) else min(p for p, _ in step))
@@ -61,9 +65,13 @@ def candidate_edges(m):
 
 
 def walks(edges, k):
-    out = {(a, b) for a, b in edges}
+    assert k >= 1
+    successors = {}
+    for source, target in edges:
+        successors.setdefault(source, set()).add(target)
+    out = set(edges)
     for _ in range(k - 1):
-        out = {w + (t,) for w in out for (s, t) in edges if s == w[-1]}
+        out = {w + (t,) for w in out for t in successors.get(w[-1], ())}
     return out
 
 
@@ -76,21 +84,35 @@ def first_coverage(residues, target, k):
     return None
 
 
+def scan_arguments(description, max_m, max_k):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("max_m", nargs="?", type=int, default=max_m)
+    parser.add_argument("max_k", nargs="?", type=int, default=max_k)
+    parser.add_argument("--certificate", type=Path, default=DEFAULT_CERTIFICATE)
+    args = parser.parse_args()
+    if args.max_m < 3 or args.max_k < 1:
+        parser.error("max_m must be at least 3 and max_k must be positive")
+    return args
+
+
+def certified_states(certificate, max_k):
+    sys.path.insert(0, str(DEFAULT_CERTIFICATE.parent))
+    from verify import replay_certificate
+
+    states = replay_certificate(certificate)
+    assert len(states) > max_k, "The certificate is too short for the requested windows"
+    return states
+
+
 if __name__ == "__main__":
-    max_m = int(sys.argv[1]) if len(sys.argv) > 1 else 45
-    max_k = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    lpf = lpf_sequence()
-    c, cs = 5, [5]
-    for p in lpf:
-        assert c % p == 0
-        c += p - 1
-        cs.append(c)
+    args = scan_arguments(__doc__.splitlines()[0], max_m=45, max_k=3)
+    cs = certified_states(args.certificate, args.max_k)
     print(f"certified prefix: {len(cs)} states")
     print("m,k,candidate_windows,observed,first_full_coverage_state")
-    for m in range(3, max_m + 1, 2):
+    for m in range(3, args.max_m + 1, 2):
         E = candidate_edges(m)
         residues = [x % m for x in cs]
-        for k in range(1, max_k + 1):
+        for k in range(1, args.max_k + 1):
             W = walks(E, k)
             obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
             assert obs <= W, (m, k, sorted(obs - W)[:5])
