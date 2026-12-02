@@ -19,3 +19,5 @@ jobs:
         run: python3 mod105/check_mod105.py
       - name: Check the window-coverage table (includes T-0003)
         run: python3 families/check_families.py
+      - name: Repository text is English-only
+        run: python3 tools/check_english.py
