@@ -19,3 +19,5 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0017,gemini-personal,reviewed,-,3 statement gaps; paper tags fixed; Lean fixes in T-0018
 2026-12-02,T-0002,codex,submitted,-,rebased on PR 20 and verified locally
 2026-12-02,T-0007,codex,submitted,-,rebased on PR 20 and verified locally
+2026-12-02,T-0004,claude,submitted,15,scheduled deep run; 11 sources opened (arXiv, EJC, OEIS); no prior statement of residue windows found
+2026-12-02,T-0018,claude,submitted,20,scheduled deep run; Gaps.lean; Praw_sub_walks for m = 5 and 7 and all k; full lean check 48 s locally
