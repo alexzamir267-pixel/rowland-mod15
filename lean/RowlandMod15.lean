@@ -5,3 +5,9 @@ import RowlandMod15.Sharpen
 import RowlandMod15.Distinct
 import RowlandMod15.Walks
 import RowlandMod15.Prefix
+import RowlandMod15.CoverageA
+import RowlandMod15.CoverageB
+import RowlandMod15.CoverageC
+import RowlandMod15.ObsA
+import RowlandMod15.ObsB
+import RowlandMod15.ObsC

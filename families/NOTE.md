@@ -30,7 +30,7 @@ For each (m, k) below, T_k(m) = W_k(m), and every walk has appeared by the liste
 
 The row (15, 2) reproduces Theorem 1 of `Rowland-Mod15.pdf` by an independent program; this cross-checks the method.
 
-Proof: the lower bound is exhibited on the certified prefix; equality with the upper bound and minimality of the index are checked by `check_families.py`, which relies on the least prime factors certified by `verify.py`.
+Proof: the lower bound is exhibited on the certified prefix; equality with the upper bound and minimality of the index are checked by `check_families.py`, which relies on the least prime factors certified by `verify.py`. Since T-0015 every row, with its least state, is also proved-lean (`closed_m_k` in `lean/RowlandMod15/CoverageA.lean`, `CoverageB.lean`, `CoverageC.lean`; the (5, 2) row of the next section is `theorem7_closed`).
 
 ## Sharper bound for 3 ∤ m (T-0003) [proved-informal; computed(N=2,866 states)]
 
