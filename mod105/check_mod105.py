@@ -74,4 +74,5 @@ if __name__ == "__main__":
     S, first = sieve_edges(N, M, T)
     O, states = orbit_edges(M)
     assert len(T) == 1198 and S == T and first == 508_247 and O <= T
+    assert states == 2866 and len(O) == 688, (states, len(O))
     print(f"edges={len(T)} sieve_first_full={first} orbit_states={states} orbit_edges={len(O)}")
