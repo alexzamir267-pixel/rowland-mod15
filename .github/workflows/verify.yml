@@ -17,5 +17,26 @@ jobs:
           test "$out" = "states=2866 edges=38 triples=157 previous=156 last=(14,2,5)"
       - name: Check the mod 105 one-step count (T-0001)
         run: python3 mod105/check_mod105.py
-      - name: Check the window-coverage table
+      - name: Check the window-coverage table (includes T-0003)
         run: python3 families/check_families.py
+      - name: Repository text is English-only
+        run: python3 tools/check_english.py
+      - name: Check exactness of the one-step candidate set for odd m <= 105 (T-0006)
+        run: python3 onestep/check_onestep.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the Lean toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ hashFiles('lean/lean-toolchain') }}
+      - name: Install elan
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean proofs of Lemma 1, Theorem 7, the mod 15 bound, the general window bound and the bound sizes (T-0008 to T-0013)
+        run: bash lean/checks/run.sh

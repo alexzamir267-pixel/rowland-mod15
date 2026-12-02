@@ -32,9 +32,19 @@ The row (15, 2) reproduces Theorem 1 of `Rowland-Mod15.pdf` by an independent pr
 
 Proof: the lower bound is exhibited on the certified prefix; equality with the upper bound and minimality of the index are checked by `check_families.py`, which relies on the least prime factors certified by `verify.py`.
 
+## Sharper bound for 3 ∤ m (T-0003) [proved-informal; computed(N=2,866 states)]
+
+When 3 does not divide m, a residue mod m cannot see the invariant "c mod 3 ∈ {0, 2}". Every orbit window mod 3m lies in W_k(3m), so projecting those walks to residues mod m gives a smaller candidate set P_k(m) with T_k(m) ⊆ P_k(m) ⊆ W_k(m) (`sharpen_mod3.py`).
+
+| m | k | \|W_k(m)\| | \|P_k(m)\| | observed | all present by state |
+|---|---|---|---|---|---|
+| 5 | 2 | 66 | 63 | 63 | 2,173 |
+
+So T_2(5) has exactly 63 triples. The three excluded triples are (0, 4, 0), (0, 4, 2), (0, 4, 4). Reason [proved-informal]: if c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3); hence c' = c + 4 ≡ 0 (mod 3), the next step adds 2, and c'' ≡ 1 (mod 5). For the other 3 ∤ m up to 35 the sharper bound is still not reached within the prefix; for example (7, 2) has 198 of 214.
+
 ## Not yet covered within 2,866 states [computed(N=2,866 states)]
 
-Examples: (5, 2) 63 of 66; (15, 3) 465 of 640; (33, 1) 211 of 214; (39, 1) 292 of 305; (45, 1) 290 of 306. For 3 ∤ m the candidate set ignores the mod 3 invariant and may be strictly larger than T_k(m); working modulo 3m and projecting would sharpen it.
+Examples: (15, 3) 465 of 640; (33, 1) 211 of 214; (39, 1) 292 of 305; (45, 1) 290 of 306. For 3 ∤ m the candidate set ignores the mod 3 invariant and may be strictly larger than T_k(m); working modulo 3m and projecting would sharpen it.
 
 ## Reproduce
 
