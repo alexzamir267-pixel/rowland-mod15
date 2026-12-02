@@ -17,3 +17,10 @@ import RowlandMod15
 #print axioms RowlandMod15.E45_size
 #print axioms RowlandMod15.row_7_2_upper
 #print axioms RowlandMod15.row_5_2_upper
+#print axioms RowlandMod15.E105_size
+#print axioms RowlandMod15.P2_7_size
+#print axioms RowlandMod15.P2_5_size
+#print axioms RowlandMod15.row_7_2
+#print axioms RowlandMod15.walksAux_nodup
+#print axioms RowlandMod15.row_15_3
+#print axioms RowlandMod15.row_15_3_upper

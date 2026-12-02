@@ -9,3 +9,5 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0009,claude,submitted,15,scheduled run; self-selected; mod 15 triple upper bound proved-lean
 2026-12-02,T-0010,claude,submitted,70,scheduled run; general window bound proved-lean; kernel Nodup for E(105) dropped (memory)
 2026-12-02,T-0011,claude,submitted,20,scheduled run; self-selected; (7,2) membership proved-lean, count 214 computed
+2026-12-02,T-0012,claude,submitted,35,scheduled run; Lean 4.24.0 tarball installed directly (elan installer blocked); E(105) and P_2(5) and P_2(7) counts proved-lean
+2026-12-02,T-0013,claude,submitted,10,scheduled run; self-selected; |W_3(15)|=640 proved-lean via walksAux_nodup

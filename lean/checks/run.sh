@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean checker (T-0008 to T-0011): build, confirm no sorry and only standard axioms,
+# Lean checker (T-0008 to T-0013): build, confirm no sorry and only standard axioms,
 # cross-check W2 with verify.py, and confirm that false statements are rejected.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,4 +16,4 @@ for wrong in checks/Wrong*.lean; do
     echo "negative control $wrong compiled: checker would accept a false statement" >&2; exit 1
   fi
 done
-echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper proved; no sorry; negative controls rejected"
+echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3 proved; no sorry; negative controls rejected"

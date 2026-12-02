@@ -38,5 +38,5 @@ jobs:
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Lean proofs of Lemma 1, Theorem 7, the mod 15 bound and the general window bound (T-0008, T-0009, T-0010)
+      - name: Lean proofs of Lemma 1, Theorem 7, the mod 15 bound, the general window bound and the bound sizes (T-0008 to T-0013)
         run: bash lean/checks/run.sh
