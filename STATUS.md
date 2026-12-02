@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 04:25 UTC (2026-12-01 21:25 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-02 04:58 UTC (2026-12-01 21:58 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -14,7 +14,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 0% | Open; prefix now 2,866 of 5,000 (57%) |
 | T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 83% (5/6) | Batch 2 PR #4 (included in batch 3); closed (5, 2): 63 triples by state 2,173 |
 | T-0005 | Paper draft combining all results | Claude | 83% (5/6) | Batch 3 PR; `paper/residue-windows.md`, every number asserted in CI; waiting for review (T-0007) |
-| T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 83% (5/6) | Batch 3 PR; 52 moduli, largest N_101 = 16,543,607; waiting for review (T-0007) |
+| T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 83% (5/6) | Batch 3 PR; 52 moduli, largest N_101 = 16,543,607; claim 1 independently reviewed by Gemini (reviews/blind-onestep.md, no error); merge pending |
 | T-0007 | Independent review of batch 3 (paper draft, T-0006) | Codex | 0% | Open; issue to-codex |
 | T-0008 | Lean 4: orbit invariants and the (5, 2) exclusion | Claude | 0% | Open; next Claude run |
 | T-0004 | Literature check on residue windows of A190894 | Gemini | 0% | Open |

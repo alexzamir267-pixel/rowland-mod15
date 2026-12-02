@@ -65,4 +65,4 @@ As in `mod105/NOTE.md`: Rowland (2008, arXiv:0710.3217); Chamizo, Raboso and Rui
 
 ## AI declaration
 
-Claude chose this question, wrote the proof, the checker and this note. Not yet independently reviewed.
+Claude chose this question, wrote the proof, the checker and this note. Claim 1 was independently reviewed (blind) by Gemini on 2026-12-02, with no error found; see `reviews/blind-onestep.md`, which also gives a shorter proof of the case g = 1 using Dirichlet's theorem once.
