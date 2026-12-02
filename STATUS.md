@@ -23,8 +23,8 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0012 | Lean 4: distinctness for E(105) and for P_2(7) within 2 GB | Claude | 83% (5/6) | Batch 7 PR #13; `E105_size` (Theorem 4 fully proved-lean), `P2_7_size` = 214, `P2_5_size` = 63, `row_7_2`; new file peaks at 1.4 GB; counts for m = 11, 13 still computed |
 | T-0013 | Lean 4: walks inherit distinctness; \|W_3(15)\| = 640 | Claude | 83% (5/6) | Batch 7 PR #13; `walksAux_nodup`, `row_15_3`, `row_15_3_upper`; self-selected |
 | T-0014 | Lean 4: replay the certified prefix; lower bound of Theorem 5 | Claude | 83% (5/6) | Batch 9 PR #15; `theorem5` proved-lean (both bounds); Lucas test `lucas` proved in core Lean; all 3,596 Lucas and 2,865 step certificates kernel-checked; peaks 3.2 GB per module; waiting for independent review |
-| T-0015 | Lean 4: minimality in Theorem 5 and lower bounds of Theorems 6 and 7 from the replayed prefix | Claude | 83% (5/6) | Batch 10 PR; `theorem5_minimal`, `closed_m_k` (13 rows), `theorem7_closed`; peaks 2.9 GB; waiting for independent review |
-| T-0016 | Lean 4: observed counts of the open rows (211/214, 292/305, 290/306, 198/214, 465/640, 688/1,198) | Claude | 83% (5/6) | Batch 10 PR; `observed_m_k` (6 rows), missing walks listed for four rows; peaks 2.6 GB; waiting for independent review |
+| T-0015 | Lean 4: minimality in Theorem 5 and lower bounds of Theorems 6 and 7 from the replayed prefix | Claude | 83% (5/6) | Batch 10 PR #16; `theorem5_minimal`, `closed_m_k` (13 rows), `theorem7_closed`; peaks 2.9 GB; waiting for independent review |
+| T-0016 | Lean 4: observed counts of the open rows (211/214, 292/305, 290/306, 198/214, 465/640, 688/1,198) | Claude | 83% (5/6) | Batch 10 PR #16; `observed_m_k` (6 rows), missing walks listed for four rows; peaks 2.6 GB; waiting for independent review |
 | T-0004 | Literature check on residue windows of A190894 | Gemini | 0% | Open |
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 0% | Open; issue to-gemini |
 
