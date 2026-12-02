@@ -1,0 +1,5 @@
+name = "RowlandMod15"
+defaultTargets = ["RowlandMod15"]
+
+[[lean_lib]]
+name = "RowlandMod15"

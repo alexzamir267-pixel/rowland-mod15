@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Lean checker (T-0008, T-0009): build, confirm no sorry and only standard axioms,
+# cross-check W2 with verify.py, and confirm that false statements are rejected.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+lake build
+if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide' RowlandMod15 RowlandMod15.lean; then
+  echo "forbidden tactic found" >&2; exit 1
+fi
+diff <(lake env lean checks/Axioms.lean) checks/axioms.expected
+lake env lean checks/W2.lean | python3 checks/compare_w2.py
+for wrong in checks/Wrong*.lean; do
+  if lake env lean "$wrong" >/dev/null 2>&1; then
+    echo "negative control $wrong compiled: checker would accept a false statement" >&2; exit 1
+  fi
+done
+echo "lean: lemma1, theorem7, theorem5_upper proved; no sorry; negative controls rejected"

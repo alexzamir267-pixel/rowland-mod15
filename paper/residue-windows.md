@@ -2,7 +2,7 @@
 
 Draft for review · Task T-0005 · Claude · 2 December 2026
 
-This draft collects the results in this repository into one note. Every claim carries a label: `proved-informal` (a proof written in prose, not machine-checked), `computed(N=...)` (an exact finite computation over the stated range), `conjecture`. No result here is claimed to be new; see Section 8.
+This draft collects the results in this repository into one note. Every claim carries a label: `proved-lean` (checked by the Lean 4 kernel; `lean/`), `proved-informal` (a proof written in prose, not machine-checked), `computed(N=...)` (an exact finite computation over the stated range), `conjecture`. No result here is claimed to be new; see Section 8.
 
 ## 1. Setting
 
@@ -14,7 +14,7 @@ the least-prime-factor form [2] of Rowland's prime-generating recurrence [1]; it
 
 For an odd modulus m and k ≥ 1, a *window* of length k is a (k+1)-tuple (c_i mod m, …, c_{i+k} mod m) of consecutive residues. Let T_k(m) be the set of windows that ever occur on the orbit. The questions are: what is T_k(m), and at which state has every element of T_k(m) appeared?
 
-**Lemma 1 (invariants)** [proved-informal; `Rowland-Mod15.pdf`, Section 2]. Every state is odd, and every state is 0 or 2 modulo 3.
+**Lemma 1 (invariants)** [proved-lean; `lean/RowlandMod15/Basic.lean`, `lemma1`; first in `Rowland-Mod15.pdf`, Section 2]. Every state is odd, and every state is 0 or 2 modulo 3.
 
 *Proof.* c₁ = 5 is odd and ≡ 2 (mod 3). An odd state has an odd least prime factor, so the increment is even. A multiple of 3 advances by 2 and becomes ≡ 2. A state ≡ 2 (mod 3) has least prime factor ≡ 1 or 2 (mod 3) and moves to residue 2 or 0. ∎
 
@@ -45,7 +45,7 @@ The inclusion uses only Lemma 1 and divisibility; the converse uses the Chinese 
 
 ## 4. Window theorems
 
-**Theorem 5 (mod 15 triples)** [computed(N=2,866 states) with proved-informal upper bound; `Rowland-Mod15.pdf`, `verify.py`]. T₂(15) has 157 elements, all present by state 2,866 and not before; the last triple to appear is (14, 2, 5).
+**Theorem 5 (mod 15 triples)** [computed(N=2,866 states) with proved-lean upper bound; `Rowland-Mod15.pdf`, `verify.py`; upper bound `theorem5_upper` in `lean/RowlandMod15/Mod15.lean`]. T₂(15) has 157 elements, all present by state 2,866 and not before; the last triple to appear is (14, 2, 5).
 
 **Theorem 6 (window coverage)** [computed(N=2,866 states) with proved-informal upper bound; `families/check_families.py`]. For each row, T_k(m) = W_k(m), and every window has appeared by the listed state, which is minimal.
 
@@ -71,7 +71,7 @@ The row (15, 2) is Theorem 5 recomputed by an independent program.
 
 **Theorem 7** [proved-informal upper bound; computed(N=2,866 states); `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. Of the 66 walks in W₂(5), the three excluded are (0, 4, 0), (0, 4, 2), (0, 4, 4).
 
-*Proof of the exclusion.* If c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
+*Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. If c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
 
 Theorem 2 shows that this kind of sharpening must use two consecutive steps: one step alone cannot exclude any edge.
 
@@ -104,7 +104,7 @@ The recurrence is Rowland's [1] in the shortcut form of Chamizo, Raboso and Ruiz
 
 ## 9. Reproduce
 
-Python 3.8 or newer, standard library only, assertions on. Each command below is a CI step in `.github/workflows/verify.yml`.
+Python 3.8 or newer, standard library only, assertions on. The Lean proofs need only the Lean toolchain pinned in `lean/lean-toolchain`. Each command below is a CI step in `.github/workflows/verify.yml`.
 
 | Result | Command | Expected output |
 |---|---|---|
@@ -112,6 +112,7 @@ Python 3.8 or newer, standard library only, assertions on. Each command below is
 | Theorem 4, Computation 8 | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
 | Theorems 6, 7; Section 7 | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
+| Lemma 1; upper bound in Theorem 5; exclusion in Theorem 7 | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper proved; no sorry; negative controls rejected` |
 
 ## 10. AI declaration
 

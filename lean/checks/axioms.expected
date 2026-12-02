@@ -1,0 +1,5 @@
+'RowlandMod15.lemma1' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.theorem7' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.theorem5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.W2_length' does not depend on any axioms
+'RowlandMod15.W2_nodup' does not depend on any axioms
