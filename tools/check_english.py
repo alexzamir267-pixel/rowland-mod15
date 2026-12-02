@@ -4,7 +4,8 @@ import re
 import subprocess
 import sys
 
-CJK = re.compile(r"[　-ヿ㐀-鿿豈-﫿＀-￯]")
+RANGES = [(0x3000, 0x30FF), (0x3400, 0x9FFF), (0xF900, 0xFAFF), (0xFF00, 0xFFEF)]
+CJK = re.compile("[" + "".join(f"{chr(a)}-{chr(b)}" for a, b in RANGES) + "]")
 SKIP = (".pdf", ".png", ".jpg", ".jpeg", ".gif", ".zip")
 
 bad = []
