@@ -17,4 +17,5 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0016,claude,submitted,20,scheduled run; self-selected follow-up of T-0015; observed sets of six open rows proved-lean via a bit mask; witness version exceeded 6 GB
 2026-12-02,FAM-review,gemini-personal,reviewed,-,recomputed (5,2) and (9,2) from raw certificate; delivered via Alex; Claude reran: identical
 2026-12-02,T-0017,gemini-personal,reviewed,-,3 statement gaps; paper tags fixed; Lean fixes in T-0018
+2026-12-02,T-0002,codex,submitted,-,rebased on PR 20 and verified locally
 2026-12-02,T-0007,codex,submitted,-,rebased on PR 20 and verified locally

@@ -28,6 +28,8 @@ jobs:
         run: python3 tools/check_english.py
       - name: Check exactness of the one-step candidate set for odd m <= 105 (T-0006)
         run: python3 onestep/check_onestep.py
+      - name: Verify the extended certificate and coverage table (T-0002)
+        run: python3 families/check_extended.py
   lean:
     runs-on: ubuntu-latest
     steps:

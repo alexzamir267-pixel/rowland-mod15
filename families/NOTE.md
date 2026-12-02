@@ -40,17 +40,39 @@ When 3 does not divide m, a residue mod m cannot see the invariant "c mod 3 ∈ 
 |---|---|---|---|---|---|
 | 5 | 2 | 66 | 63 | 63 | 2,173 |
 
-So T_2(5) has exactly 63 triples. The three excluded triples are (0, 4, 0), (0, 4, 2), (0, 4, 4). Reason [proved-informal]: if c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3); hence c' = c + 4 ≡ 0 (mod 3), the next step adds 2, and c'' ≡ 1 (mod 5). For the other 3 ∤ m up to 35 the sharper bound is still not reached within the prefix; for example (7, 2) has 198 of 214.
+So T_2(5) has exactly 63 triples. The three excluded triples are (0, 4, 0), (0, 4, 2), (0, 4, 4). Reason [proved-informal]: if c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3); hence c' = c + 4 ≡ 0 (mod 3), the next step adds 2, and c'' ≡ 1 (mod 5). For the other tested two-edge rows with 3 ∤ m up to 35, the sharper bound is still not reached within this prefix; for example (7, 2) has 198 of 214.
 
 ## Not yet covered within 2,866 states [computed(N=2,866 states)]
 
 Examples: (15, 3) 465 of 640; (33, 1) 211 of 214; (39, 1) 292 of 305; (45, 1) 290 of 306. For 3 ∤ m the candidate set ignores the mod 3 invariant and may be strictly larger than T_k(m); working modulo 3m and projecting would sharpen it.
 
+## Extended prefix (T-0002) [computed(N=5000)]
+
+The existing Lucas certificate from the December 1 research checkpoint is stored as `certificate_ext.json`. The checker verifies the certificate and compares the observed windows to the bounds. The state index counts the seed as state 1.
+
+| m | k | Working modulus | Observed / bound | First full state |
+|---|---|---|---|---|
+| 17 | 1 | 17 | 262 / 262 | 4,459 |
+| 33 | 1 | 33 | 214 / 214 | 3,975 |
+| 39 | 1 | 39 | 304 / 305 | — |
+| 45 | 1 | 45 | 303 / 306 | — |
+| 15 | 3 | 15 | 523 / 640 | — |
+| 105 | 1 | 105 | 863 / 1,198 | — |
+| 5 | 2 | 15 | 63 / 63 | 2,173 |
+| 7 | 2 | 21 | 211 / 214 | — |
+
+The missing pair modulo 39 is (5, 3). The three missing projected candidates modulo 7 are (2, 2, 2), (4, 4, 5), and (5, 5, 5). These absences apply to the stated prefix.
+
+The rows with working modulus 3m use the projection in PR #4. The upstream `families/sharpen_mod3.py` at commit [4c77754](https://github.com/alexzamir267-pixel/rowland-mod15/blob/4c77754af67b518c30d1edd17b1e0360c6cf1788/families/sharpen_mod3.py) was run unchanged with the extended certificate at its expected input path in a temporary copy. PR #4 is now in main. The updated script and the extended checker share the projection function.
+
 ## Reproduce
 
 ```sh
 python3 families/check_families.py          # asserts the table, < 1 s
-python3 families/window_coverage.py 45 3    # full scan, about 20 s
+python3 families/window_coverage.py 45 3
+python3 families/window_coverage.py 45 3 --certificate certificate_ext.json
+python3 families/sharpen_mod3.py 35 2 --certificate certificate_ext.json
+python3 families/check_extended.py
 ```
 
 ## Status and novelty
@@ -60,3 +82,5 @@ These extend the mod 15 note to other moduli. They are certified finite computat
 ## AI declaration
 
 Claude chose this direction, wrote the programs and this note.
+
+OpenAI Codex integrated the extended certificate, checked the additional rows, and updated both scan commands.
