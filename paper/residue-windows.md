@@ -29,13 +29,13 @@ For a residue r mod m (with r mod 3 ≠ 1 when 3 | m), let g = gcd(r, m).
 
 All sums are reduced mod m. Let E(m) be the resulting set of directed edges and W_k(m) the set of k-edge walks in E(m).
 
-**Theorem 2 (exactness of one step)** [proved-informal; `onestep/NOTE.md`]. For every odd m ≥ 3, the pairs (c mod m, (c + lpf(c) − 1) mod m) over all admissible c are exactly E(m). Hence T_k(m) ⊆ W_k(m) for all k, and no bound built from single-step facts about one admissible term can be smaller than E(m).
+**Theorem 2 (exactness of one step)** [proved-informal; `onestep/NOTE.md`; the inclusion A(m) ⊆ E(m) and its consequence T_k(m) ⊆ W_k(m) are proved-lean for every m ≥ 1: `edge_mem_E` and `window_mem` in `lean/RowlandMod15/General.lean`]. For every odd m ≥ 3, the pairs (c mod m, (c + lpf(c) − 1) mod m) over all admissible c are exactly E(m). Hence T_k(m) ⊆ W_k(m) for all k, and no bound built from single-step facts about one admissible term can be smaller than E(m).
 
 The inclusion uses only Lemma 1 and divisibility; the converse uses the Chinese remainder theorem and Dirichlet's theorem on primes in progressions.
 
 **Computation 3** [computed(N=16,543,607); `onestep/check_onestep.py`]. For each odd m ≤ 105, admissible c ≤ N_m realise every edge of E(m), with N_m least; for example |E(15)| = 38 with N₁₅ = 2,291, |E(105)| = 1,198 with N₁₀₅ = 508,247, and the largest bound is N₁₀₁ = 16,543,607 (|E(101)| = 10,025). The full table of 52 moduli is in `onestep/NOTE.md`.
 
-**Theorem 4 (count modulo 105)** [proved-informal; `mod105/NOTE.md`]. |E(105)| = 46 + 24 × 48 = 1,198: each of the 46 admissible residues sharing a factor with 105 has one successor, and each of the 24 admissible units has 48.
+**Theorem 4 (count modulo 105)** [proved-informal; `mod105/NOTE.md`; the Lean list E(105) has 1,198 entries by kernel evaluation (`E105_length`), and `lean/checks/compare_edges.py` finds them distinct [computed]]. |E(105)| = 46 + 24 × 48 = 1,198: each of the 46 admissible residues sharing a factor with 105 has one successor, and each of the 24 admissible units has 48.
 
 ## 3. Method
 
@@ -47,7 +47,7 @@ The inclusion uses only Lemma 1 and divisibility; the converse uses the Chinese 
 
 **Theorem 5 (mod 15 triples)** [computed(N=2,866 states) with proved-lean upper bound; `Rowland-Mod15.pdf`, `verify.py`; upper bound `theorem5_upper` in `lean/RowlandMod15/Mod15.lean`]. T₂(15) has 157 elements, all present by state 2,866 and not before; the last triple to appear is (14, 2, 5).
 
-**Theorem 6 (window coverage)** [computed(N=2,866 states) with proved-informal upper bound; `families/check_families.py`]. For each row, T_k(m) = W_k(m), and every window has appeared by the listed state, which is minimal.
+**Theorem 6 (window coverage)** [computed(N=2,866 states) with proved-lean upper bound; `families/check_families.py`; for every row, `window_mem` and the size theorem `row_m_k` in `lean/RowlandMod15/General.lean`]. For each row, T_k(m) = W_k(m), and every window has appeared by the listed state, which is minimal.
 
 | m | k | \|W_k(m)\| | all present by state |
 |---|---|---|---|
@@ -69,11 +69,13 @@ The row (15, 2) is Theorem 5 recomputed by an independent program.
 
 ## 5. Sharpening for moduli prime to 3
 
-**Theorem 7** [proved-informal upper bound; computed(N=2,866 states); `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. Of the 66 walks in W₂(5), the three excluded are (0, 4, 0), (0, 4, 2), (0, 4, 4).
+**Theorem 7** [proved-lean upper bound (`theorem7_upper`, `T25_size` in `lean/RowlandMod15/General.lean`); computed(N=2,866 states); `families/sharpen_mod3.py`, `families/check_families.py`]. T₂(5) has exactly 63 elements, all present by state 2,173 and not before. Of the 66 walks in W₂(5), the three excluded are (0, 4, 0), (0, 4, 2), (0, 4, 4).
 
 *Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. If c ≡ 0 (mod 5) steps to c' ≡ 4, then lpf(c) = 5, so 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
 
 Theorem 2 shows that this kind of sharpening must use two consecutive steps: one step alone cannot exclude any edge.
+
+**Proposition 7a (projected bound)** [proved-lean: `window_mem_Praw`, `row_5_2_upper`, `row_7_2_upper` in `lean/RowlandMod15/Sharpen.lean`; sizes computed: `lean/checks/compare_sharpen.py`, `families/sharpen_mod3.py`]. For every m ≥ 1, every window of length k mod m is the reduction mod m of a walk with k edges in E(3m). The reductions P₂(5) and P₂(7) have 63 and 214 distinct elements, so they bound T₂(5) and T₂(7); the first reproves the upper bound of Theorem 7 without the exclusion argument.
 
 ## 6. Modulo 105
 
@@ -81,7 +83,7 @@ Theorem 2 shows that this kind of sharpening must use two consecutive steps: one
 
 ## 7. Open rows and next steps
 
-Within the certified prefix the following rows are not yet closed [computed(N=2,866 states); asserted in `families/check_families.py` and `mod105/check_mod105.py`]:
+Within the certified prefix the following rows are not yet closed [computed(N=2,866 states); asserted in `families/check_families.py` and `mod105/check_mod105.py`]. That windows lie in each bound set is proved-lean (`window_mem`, `row_7_2_upper`). The sizes 214, 305 and 306 are proved-lean (`E33_size`, `E39_size`, `E45_size`); the length 1,198 of the Lean list E(105) is proved-lean and its distinctness computed; the sizes 214 for (7, 2) and 640 for (15, 3) are computed.
 
 | m | k | bound | observed |
 |---|---|---|---|
@@ -112,7 +114,7 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 | Theorem 4, Computation 8 | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
 | Theorems 6, 7; Section 7 | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
-| Lemma 1; upper bound in Theorem 5; exclusion in Theorem 7 | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper proved; no sorry; negative controls rejected` |
+| Lemma 1; inclusion half of Theorem 2; upper bounds in Theorems 5, 6, 7 and Proposition 7a | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper proved; no sorry; negative controls rejected` |
 
 ## 10. AI declaration
 

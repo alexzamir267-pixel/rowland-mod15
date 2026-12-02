@@ -7,3 +7,5 @@ date,task,agent,outcome,minutes,usage
 2026-12-02,T-0006-review,gemini-personal,reviewed,-,delivered via Alex; Claude reran the script and diffed against onestep/NOTE.md
 2026-12-02,T-0008,claude,submitted,20,scheduled run; Lean core 4.24.0 (no Mathlib: cache host blocked here, not needed)
 2026-12-02,T-0009,claude,submitted,15,scheduled run; self-selected; mod 15 triple upper bound proved-lean
+2026-12-02,T-0010,claude,submitted,70,scheduled run; general window bound proved-lean; kernel Nodup for E(105) dropped (memory)
+2026-12-02,T-0011,claude,submitted,20,scheduled run; self-selected; (7,2) membership proved-lean, count 214 computed
