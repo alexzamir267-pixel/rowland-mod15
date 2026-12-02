@@ -81,9 +81,9 @@ Every orbit window mod 3m lies in W_k(3m) (Theorem 2 for the modulus 3m), so T_k
 
 *Proof of the exclusion* [proved-lean; `lean/RowlandMod15/Basic.lean`, `theorem7`: c_k ≡ 0 and c_{k+1} ≡ 4 imply c_{k+2} ≡ 1 (mod 5)]. Let c ≡ 0 (mod 5) step to c' ≡ 4. Since c is odd and 5 | c, lpf(c) ∈ {3, 5}; if lpf(c) = 3 then c' = c + 2 ≡ 2 (mod 5), so lpf(c) = 5. Hence 3 ∤ c and c ≡ 2 (mod 3) by Lemma 1. Then c' = c + 4 ≡ 0 (mod 3), so lpf(c') = 3 and c'' = c' + 2 ≡ 1 (mod 5). ∎
 
-Theorem 2 shows that this kind of sharpening must use two consecutive steps: one step alone cannot exclude any edge.
+Theorem 2 shows that each candidate edge occurs for some admissible integer. The exclusion uses information about two consecutive steps on the fixed orbit.
 
-**Proposition 7a (projected bound)** [proved-lean: `window_mem_Praw`, `row_5_2_upper`, `row_7_2_upper` in `lean/RowlandMod15/Sharpen.lean`; sizes 63 and 214 proved-lean: `P2_5_size`, `P2_7_size` in `lean/RowlandMod15/Distinct.lean`; also computed in `families/sharpen_mod3.py`]. For every m ≥ 1, every window of length k mod m is the reduction mod m of a walk with k edges in E(3m). The reductions P₂(5) and P₂(7) have 63 and 214 distinct elements, so they bound T₂(5) and T₂(7); the first reproves the upper bound of Theorem 7 without the exclusion argument.
+**Proposition 7a (projected bound)** [proved-lean: `window_mem_Praw`, `row_5_2_upper`, `row_7_2_upper` in `lean/RowlandMod15/Sharpen.lean`; sizes 63 and 214 proved-lean: `P2_5_size`, `P2_7_size` in `lean/RowlandMod15/Distinct.lean`; also computed in `families/sharpen_mod3.py`]. For every odd m ≥ 3 and k ≥ 1, every window of length k mod m is the reduction mod m of a walk with k edges in E(3m). The reductions P₂(5) and P₂(7) have 63 and 214 distinct elements, so they bound T₂(5) and T₂(7); the first also gives the upper bound of Theorem 7. The formal membership theorem uses the Lean edge-list definition for every positive m.
 
 ## 6. Modulo 105
 
@@ -126,4 +126,4 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 
 ## 10. AI declaration
 
-The mod 15 theorem and the certificate were produced with OpenAI Codex (see `Rowland-Mod15.pdf`). Codex first computed the mod 105 count; Claude recomputed it, chose and computed the window-coverage table, the mod 3m sharpening and the exactness result, and wrote this draft. Gemini independently reviewed Theorem 2 by a blind proof (`reviews/blind-onestep.md`) and reviewed this draft (`reviews/paper-draft.md`); every issue it raised has been addressed. Codex's independent review (task T-0007) is still open.
+The mod 15 theorem and the certificate were produced with OpenAI Codex (see `Rowland-Mod15.pdf`). Codex first computed the mod 105 count; Claude recomputed it, chose and computed the window-coverage table, the mod 3m sharpening and the exactness result, and wrote this draft. Gemini independently reviewed Theorem 2 by a blind proof (`reviews/blind-onestep.md`) and reviewed this draft (`reviews/paper-draft.md`); every issue it raised has been addressed. OpenAI Codex independently checked the 52 one-step coverage bounds and reviewed this draft (`reviews/T-0007.md`).
