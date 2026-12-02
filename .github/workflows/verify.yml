@@ -21,3 +21,5 @@ jobs:
         run: python3 families/check_families.py
       - name: Repository text is English-only
         run: python3 tools/check_english.py
+      - name: Check exactness of the one-step candidate set for odd m <= 105 (T-0006)
+        run: python3 onestep/check_onestep.py

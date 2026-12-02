@@ -41,4 +41,15 @@ for (m, k), (size, first) in SHARPENED.items():
     obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
     assert len(P) == size and obs == P, (m, k)
     assert first_coverage(residues, P, k) == first, (m, k)
-print(f"window theorems verified: {len(EXPECTED) + len(SHARPENED)}")
+# Rows not yet closed on the 2,866-state prefix (quoted in STATUS.md and paper/residue-windows.md):
+# (m, k): (size of the bound, observed windows); "P" uses the projected bound of sharpen_mod3.py.
+OPEN = {
+    (15, 3, "W"): (640, 465), (33, 1, "W"): (214, 211), (39, 1, "W"): (305, 292),
+    (45, 1, "W"): (306, 290), (7, 2, "P"): (214, 198),
+}
+for (m, k, kind), (size, seen) in OPEN.items():
+    B = walks(candidate_edges(m), k) if kind == "W" else projected(m, k)
+    residues = [x % m for x in cs]
+    obs = {tuple(residues[i:i + k + 1]) for i in range(len(residues) - k)}
+    assert obs < B and (len(B), len(obs)) == (size, seen), (m, k, len(B), len(obs))
+print(f"window theorems verified: {len(EXPECTED) + len(SHARPENED)}; open rows checked: {len(OPEN)}")
