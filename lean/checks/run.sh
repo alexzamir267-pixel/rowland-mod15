@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean checker (T-0008 to T-0014): build, confirm no sorry and only standard axioms,
+# Lean checker (T-0008 to T-0016): build, confirm no sorry and only standard axioms,
 # cross-check W2 with verify.py, and confirm that false statements are rejected.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,9 +13,11 @@ lake env lean checks/W2.lean | python3 checks/compare_w2.py
 lake env lean checks/Edges.lean | python3 checks/compare_edges.py
 lake env lean checks/Sharpen.lean | python3 checks/compare_sharpen.py
 lake env lean checks/Prefix.lean
+lake env lean checks/Cover.lean
+lake env lean checks/Obs.lean
 for wrong in checks/Wrong*.lean; do
   if lake env lean "$wrong" >/dev/null 2>&1; then
     echo "negative control $wrong compiled: checker would accept a false statement" >&2; exit 1
   fi
 done
-echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds) proved; no sorry; negative controls rejected"
+echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; no sorry; negative controls rejected"

@@ -1,4 +1,4 @@
-# Lean 4 proofs (T-0008 to T-0014)
+# Lean 4 proofs (T-0008 to T-0016)
 
 Toolchain: `leanprover/lean4:v4.24.0` (pinned in `lean-toolchain`). No Mathlib: the
 project uses Lean core only, so it builds in seconds and needs no cache. The least
@@ -29,6 +29,12 @@ so the statements agree with the task text [proved-informal; not checked against
 | `tree_ok`, `steps_ok`, `prefix_states` | the kernel accepts all 3,596 Lucas certificates and 2,865 step certificates of `certificate.json`, so entry i of the replayed list is c (i + 1) for i <= 2865 (`Prefix*.lean`) | certified prefix |
 | `theorem5_lower`, `theorem5` | every triple of W2 occurs as a mod 15 window c k, c (k+1), c (k+2) with 1 <= k <= 2864; hence the set of windows is exactly W2 | Theorem 5, both bounds |
 | `walksAux_nodup`, `row_15_3`, `row_15_3_upper` | walks over a duplicate-free edge list have no repeats, for every length; \|W_3(15)\| = 640; every mod 15 window of four states is in W_3(15) (`Walks.lean`) | (15, 3) row |
+| `cover_sound`, `row_closed` | a passing `coverOK` check gives witnesses for every walk and a last window that is new; with an upper bound this closes the row at that state (`Windows.lean`) | used by T-0015 |
+| `resL_check`, `resL_mod` | the literal residue list equals the replayed states mod 135135, so entry i of `resL.map (· % m)` is c (i + 1) mod m for m dividing 135135 (`CoverBridge.lean`) | certified prefix |
+| `closed_m_k` (13 theorems), `theorem7_closed` | the mod m windows of k + 1 states are exactly W_k(m) (T25 for Theorem 7), all occur by the listed state N, and not all by state N - 1 (`Coverage*.lean`) | Theorems 6 and 7 in full |
+| `theorem5_minimal` | (c 2864, c 2865, c 2866) mod 15 = (14, 2, 5), and no window c k, c (k+1), c (k+2) with k <= 2863 is (14, 2, 5) | minimality in Theorem 5 |
+| `observed_iff`, `encR_inj`, `maskOf_testBit` | with a bit mask of the windows of a list, a walk of the bound is observed exactly when its bit is set (`Observed.lean`) | used by T-0016 |
+| `observed_m_k` (6 theorems) | within the first 2,866 states the windows of the open rows are exactly the literal lists `obsL_m_k`, of sizes 211 (33, 1), 292 (39, 1), 290 (45, 1), 198 (7, 2), 465 (15, 3) and 688 (105, 1), without repeats; for the first four rows the missing walks are listed (`ObsA.lean`, `ObsB.lean`, `ObsC.lean`) | open rows of Section 7; Computation 8 |
 
 `E m` (`RowlandMod15/General.lean`) is the Lean form of `candidate_edges` in
 `families/window_coverage.py`; `checks/compare_edges.py` confirms that the two agree, as
@@ -48,8 +54,42 @@ needs about 5 GB for them.
 
 `checks/compare_w2.py` confirms that the Lean list W2 is the same set as the 157 triples
 built in `verify.py`. Since T-0014 the lower bound of Theorem 5 (every triple occurs by
-state 2,866) is proved-lean as well, so Theorem 5 is proved-lean apart from minimality (that
-(14, 2, 5) does not occur before state 2,866 is still computed by `verify.py`).
+state 2,866) is proved-lean as well, and since T-0015 its minimality (`theorem5_minimal`:
+(14, 2, 5) is not a window c k, c (k+1), c (k+2) for k <= 2863), so Theorem 5 is
+proved-lean in full.
+
+Closed rows and least states (T-0015). `CoverData.lean` adds, by an elaboration-time command
+like the one of T-0014, the literal list `resL` of c 1, ..., c 2866 mod 135135 (every modulus
+of Theorems 6 and 7 divides 135135 = 27 * 5 * 7 * 11 * 13) and, for each row, one witness
+index per walk. Nothing about these data is trusted: `CoverBridge.lean` checks in the kernel
+that `resL` equals the replayed states mod 135135 (`resL_check`, so entry i is c (i + 1) mod m,
+`resL_mod`), and `Windows.lean` proves the checker `coverOK` sound: every walk of W is the
+window at its witness index, and the last allowed window does not occur before it
+(`cover_sound`). With the upper bound this gives `row_closed`: for each row (m, k) closed at
+state N, the mod m windows of k + 1 consecutive states are exactly W, every walk occurs by
+state N (`Covered m k N W`), and not every walk occurs by state N - 1. The 13 rows of
+Theorem 6 are `closed_m_k` and Theorem 7 is `theorem7_closed` (in `CoverageA.lean`,
+`CoverageB.lean`, `CoverageC.lean`). Measured peaks on 2 December 2026: 2.0, 2.9 and 2.5 GB,
+under 40 seconds in all. The window list `wins` tests the length of each window rather than of
+the remaining list; the first version, which did the latter, made the kernel quadratic and
+pushed one module past 4 GB. Also, a literal such as c (2863 + 1) must be rewritten to c 2864
+explicitly (`theorem5_minimal`): letting Lean unify the two by unfolding `c` makes it evaluate
+the orbit and fail. Negative controls: `WrongCoverEarly.lean` (row (3, 1) claimed closed at
+state 13), `WrongCoverLate.lean` (claimed least state 15 instead of 14), `WrongWitness.lean`
+(witness indices that miss), `WrongResidues.lean` (one wrong residue); `checks/Cover.lean`
+is the positive control.
+
+Observed sets of the open rows (T-0016). `ObsData.lean` adds, at elaboration time, the bit
+mask `obsmask_m_k` (bit `encR m v` set for each window v of the prefix) and the list
+`obsL_m_k` of observed walks for each open row; the kernel checks that they equal `maskOf`
+and `obsList` of the kernel-checked windows `winsR m k` (all six moduli divide 135135, so
+`resL` of T-0015 serves). `observed_iff` needs no witnesses: a set bit gives a window with the
+same code, and `encR` is injective on lists of length k + 1 with entries below m (checked for
+the walks of the bound by `obs_B_m_k`). Measured peaks on 2 December 2026: `ObsA` 2.1 GB,
+`ObsB` 2.6 GB, `ObsC` 1.6 GB. A first version checked one witness index per observed walk, as
+in T-0015, and exceeded 6 GB for the 688 edges mod 105. Negative controls: `WrongObsMissing.lean`
+(the missing edge (23, 15) mod 33 claimed observed) and `WrongObsCount.lean` (689 edges mod
+105); `checks/Obs.lean` is the positive control.
 
 How the certified prefix is replayed (T-0014). `checks/gen_prefix.py` translates
 `certificate.json` into `RowlandMod15/PrefixData.lean`: two lists of big natural numbers,
@@ -81,11 +121,11 @@ matching `verify.py`.
 
 Run `bash checks/run.sh`. It builds the library, rejects `sorry`, `admit` and
 `native_decide`, compares `#print axioms` with `checks/axioms.expected` (only `propext`
-and `Quot.sound`, plus `Classical.choice` from `simp` in `theorem5_upper`, `edge_mem_E`, `window_mem`, `theorem7_upper` and the `row_*_upper` theorems), cross-checks W2,
+and `Quot.sound`, plus `Classical.choice` from `simp` in `theorem5_upper`, `edge_mem_E`, `window_mem`, `theorem7_upper`, the `row_*_upper` theorems and the T-0015 and T-0016 theorems), cross-checks W2,
 cross-checks E(m) for odd m <= 105, and requires every false variant in `checks/Wrong*.lean` to fail
 (`WrongE.lean`: |E(5)| = 17; `WrongE2.lean`: (0, 4) is not in E(5); `WrongT25.lean`: the window
 (0, 4, 1) of states 5, 9, 11 lies outside T25; `WrongP7.lean`: the window (5, 2, 4) mod 7 lies outside P_2(7);
 `WrongP2.lean`: |P2 7| = 213; `WrongE105.lean`: the per-row check accepts a repeated successor;
-`WrongW3.lean`: |W_3(15)| = 639).
+`WrongW3.lean`: |W_3(15)| = 639; the T-0015 and T-0016 controls are listed above).
 `checks/compare_sharpen.py` confirms that the Lean list `P2 m` (T-0012) equals `projected(m, 2)` of
 `families/sharpen_mod3.py` for m = 5, 7, 11, 13.
