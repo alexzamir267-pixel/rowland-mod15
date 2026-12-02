@@ -19,6 +19,11 @@ jobs:
         run: python3 mod105/check_mod105.py
       - name: Check the window-coverage table (includes T-0003)
         run: python3 families/check_families.py
+      - name: Check the independent one-step counts (T-0007)
+        run: |
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror reviews/check_t0007.cpp -o "$RUNNER_TEMP/check_t0007"
+          "$RUNNER_TEMP/check_t0007" > "$RUNNER_TEMP/T-0007-values.csv"
+          diff -u reviews/T-0007-values.csv "$RUNNER_TEMP/T-0007-values.csv"
       - name: Repository text is English-only
         run: python3 tools/check_english.py
       - name: Check exactness of the one-step candidate set for odd m <= 105 (T-0006)
