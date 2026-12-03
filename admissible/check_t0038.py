@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""T-0038: A_k(m) against the projected bounds for odd m from 5 to 35, k <= 3.
+
+A_k(m) is the set of windows (c_0 mod m, ..., c_k mod m) of admissible c_0
+(odd, >= 5, c_0 mod 3 != 1) under c -> c + lpf(c) - 1 (admissible/NOTE.md).
+For every M with m | M and M / m odd, A_k(m) is contained in P_k^M(m), and
+P_k^M(m) is contained in P_k^(M0)(m) when M0 | M and M / M0 is odd
+(`edge_proj`, T-0021).  Here M0 = lcm(15, m).
+
+For each window w of P_k^(M0)(m) this script either
+  * builds an integer c by the Chinese remainder theorem and recomputes the
+    window of c DIRECTLY (each lpf by trial division), so w is in A_k(m); or
+  * proves that w is not in A_k(m) by an exact finite test: if c realises w,
+    each step j uses a prime p_j = c_j' - c_j + 1, which is either a prime
+    <= m congruent to d_j = r_(j+1) - r_j + 1 (mod m) or a prime > m in the
+    unit class d_j; for every prime q <= m the residues c mod q and p_j mod q
+    must then satisfy "q | c_j iff p_j = q" and "q does not divide c_j when
+    p_j > q".  These conditions are separate for each q, so the test runs a
+    small automaton on residues mod q for every lpf pattern.  If no pattern
+    passes every q, no admissible integer has the window.
+A window that passes the test but gets no witness is reported as unresolved
+(the script then fails).  Standard library only; this file does not import
+the other checkers.  Run with assertions on.
+
+  python3 admissible/check_t0038.py            # CI: k <= 2 for every m, k = 3 for m <= 15
+  python3 admissible/check_t0038.py --full     # k <= 3 for every odd m in [5, 35] (minutes)
+  python3 admissible/check_t0038.py --wrong    # negative control, must fail
+"""
+import sys
+from math import gcd
+
+PMAX = 4000
+
+
+def primes_upto(n):
+    s = bytearray([1]) * (n + 1)
+    s[0:2] = b"\0\0"
+    for i in range(2, int(n ** 0.5) + 1):
+        if s[i]:
+            s[i * i::i] = bytearray(len(range(i * i, n + 1, i)))
+    return [i for i in range(n + 1) if s[i]]
+
+
+PR = primes_upto(PMAX)
+PRSET = set(PR)
+
+
+# ---------------------------------------------------------------- P_k^M(m)
+
+def candidate_edges(M):
+    """E(M) of Section 2 of the paper, written again from the definition."""
+    out = {}
+    for r in range(M):
+        if M % 3 == 0 and r % 3 == 1:
+            continue
+        g = gcd(r, M)
+        if g == 1:
+            succ = {(r + u - 1) % M for u in range(1, M + 1) if gcd(u, M) == 1}
+        else:
+            q0 = min(p for p in PR if g % p == 0)
+            succ = {(r + q0 - 1) % M}
+            succ |= {(r + p - 1) % M for p in PR if 3 <= p < q0 and M % p}
+        out[r] = succ
+    return out
+
+
+def projected(m, M, K):
+    """[P_1^M(m), ..., P_K^M(m)]: reductions mod m of walks of E(M)."""
+    e = candidate_edges(M)
+    layer = {}
+    for v in e:
+        layer.setdefault((v % m,), set()).add(v)
+    res = []
+    for _ in range(K):
+        nxt = {}
+        for t, ends in layer.items():
+            for v in ends:
+                for w in e[v]:
+                    nxt.setdefault(t + (w % m,), set()).add(w)
+        layer = nxt
+        res.append(set(layer))
+    return res
+
+
+# ---------------------------------------------------------------- direct window
+
+def lpf_trial(c, bound):
+    d = 3
+    while c % d:
+        d += 2
+        assert d <= bound, "lpf above the witness bound"
+    return d
+
+
+def window_direct(c, m, k, bound):
+    assert c >= 5 and c % 2 == 1 and c % 3 != 1, "c must be admissible"
+    out = [c % m]
+    for _ in range(k):
+        c += lpf_trial(c, bound) - 1
+        out.append(c % m)
+    return tuple(out)
+
+
+# ---------------------------------------------------------------- exact exclusion test
+
+def step_options(m, d):
+    """Least-prime-factor options for a step of class d mod m: a prime p <= m
+    with p = d (mod m), and the token 'L' (a prime > m) if d is a unit mod m."""
+    opts = [p for p in PR if 3 <= p <= m and (p - d) % m == 0]
+    if gcd(d, m) == 1:
+        opts.append("L")
+    return opts
+
+
+def pattern_ok_at(q, m, r0, pat, ds):
+    """Is there c mod q and, for each large step, p_j mod q, meeting the conditions at q?"""
+    if m % q == 0:
+        S = {r0 % q}
+    else:
+        S = set(range(q))
+    if q == 3:
+        S &= {0, 2}
+    for p, d in zip(pat, ds):
+        if p == "L" or p > q:
+            S.discard(0)
+        elif p == q:
+            S &= {0}
+        if not S:
+            return False
+        if p != "L":
+            S = {(x + p - 1) % q for x in S}
+        elif m % q == 0:
+            S = {(x + d - 1) % q for x in S}
+        else:
+            S = {(x + u - 1) % q for x in S for u in range(1, q)}
+    return bool(S)
+
+
+def patterns(m, w):
+    ds = [(w[j + 1] - w[j] + 1) % m for j in range(len(w) - 1)]
+    pats = [()]
+    for d in ds:
+        pats = [pt + (o,) for pt in pats for o in step_options(m, d)]
+    return ds, pats
+
+
+def excluded(m, w):
+    """True if no lpf pattern passes the conditions at every prime q <= m."""
+    ds, pats = patterns(m, w)
+    qs = [q for q in PR if 3 <= q <= m]
+    for pat in pats:
+        if all(pattern_ok_at(q, m, w[0], pat, ds) for q in qs):
+            return False
+    return True
+
+
+# ---------------------------------------------------------------- witnesses
+
+def crt_witness(m, r0, ps):
+    """Least c = r0 (mod m), odd, c mod 3 != 1, with c_j divisible by p_j and by
+    no smaller prime; None if the conditions clash at some prime."""
+    s = [0]
+    for p in ps:
+        s.append(s[-1] + p - 1)
+    top = max(max(ps), m)
+    c, mod = r0 % m, m
+    for q in PR:
+        if q > top:
+            break
+        allowed = set(range(q))
+        if q == 2:
+            allowed = {1}
+        if q == 3:
+            allowed -= {1}
+        for j, p in enumerate(ps):
+            if p == q:
+                allowed &= {(-s[j]) % q}
+            elif p > q:
+                allowed.discard((-s[j]) % q)
+        if m % q == 0:
+            if c % q not in allowed:
+                return None
+            continue
+        if not allowed:
+            return None
+        a = min(allowed)
+        c += mod * (((a - c) * pow(mod, -1, q)) % q)
+        mod *= q
+    while c < 5:
+        c += mod
+    return c
+
+
+def find_witness(m, w, large_by_class, budget=400):
+    """Depth-first search over concrete lpf sequences; a prefix is pruned as soon
+    as its conditions clash.  Returns a directly verified c, or None."""
+    ds, pats = patterns(m, w)
+    k = len(w) - 1
+    calls = [0]
+
+    def dfs(pat, prefix):
+        j = len(prefix)
+        if j == k:
+            c = crt_witness(m, w[0], prefix)
+            got = window_direct(c, m, k, max(max(prefix), m))
+            assert got == w, (m, w, prefix, got)
+            return c
+        cands = [pat[j]] if pat[j] != "L" else large_by_class[ds[j]]
+        for p in cands:
+            if calls[0] >= budget:
+                return None
+            calls[0] += 1
+            if crt_witness(m, w[0], prefix + (p,)) is None:
+                continue
+            c = dfs(pat, prefix + (p,))
+            if c is not None:
+                return c
+        return None
+
+    for pat in pats:
+        c = dfs(pat, ())
+        if c is not None:
+            return c
+    return None
+
+
+# ---------------------------------------------------------------- driver
+
+def self_test():
+    assert window_direct(5, 7, 4, 100) == (5, 2, 4, 0, 2)  # 5, 9, 11, 21, 23
+    assert window_direct(18923, 7, 2, 1000) == (2, 2, 2)
+    try:
+        window_direct(7, 7, 1, 100)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("admissibility not enforced")
+    # Proposition 7c/7e windows are excluded by the exact test
+    assert excluded(7, (0, 4, 6, 0, 4)) and excluded(13, (0, 10, 12, 0, 10))
+    assert excluded(19, (0, 4, 6, 0, 4))
+    # and a realised window is not
+    assert not excluded(7, (5, 2, 4, 0, 2))
+
+
+def run(ms, kmax_of, wrong=False):
+    total = 0
+    summary = []
+    for m in ms:
+        M0 = 15 * m // gcd(15, m)
+        K = kmax_of(m)
+        P = projected(m, M0, K)
+        large_by_class = {}
+        for p in PR:
+            if p > m:
+                lst = large_by_class.setdefault(p % m, [])
+                if len(lst) < 12:
+                    lst.append(p)
+        for k in range(1, K + 1):
+            realised, out, unresolved = {}, set(), []
+            for w in P[k - 1]:
+                c = find_witness(m, w, large_by_class)
+                if c is not None:
+                    realised[w] = c
+                elif excluded(m, w):
+                    out.add(w)
+                else:
+                    unresolved.append(w)
+            if wrong and (m, k) == (7, 2):
+                realised[(0, 0, 0)] = None  # 0 -> 0 mod 7 needs lpf = 1 (mod 7) at a multiple of 7
+            assert not unresolved, (m, k, unresolved[:5])
+            # soundness sample: the exclusion test never rejects a realised window
+            for i, w in enumerate(sorted(realised)):
+                if i % 50 == 0:
+                    assert not excluded(m, w), (m, w)
+            assert set(realised) <= P[k - 1], (m, k, "a realised window outside the projected bound")
+            assert set(realised) | out == P[k - 1] and not (set(realised) & out)
+            big = max(len(str(c)) for c in realised.values())
+            summary.append((m, M0, k, len(P[k - 1]), len(realised), sorted(out)))
+            total += len(realised)
+            print(f"m={m:2d} M0={M0:3d} k={k}: |P|={len(P[k - 1])}, realised {len(realised)}, "
+                  f"excluded {len(out)} {sorted(out)[:6]}, largest witness {big} digits", flush=True)
+    return summary, total
+
+
+EXPECTED_CI = {  # (m, k): |P_k^(M0)(m)|, all realised (no exclusions)
+    (5, 3): 221, (7, 3): 1175, (9, 3): 306, (11, 3): 9014, (13, 3): 19151, (15, 3): 640,
+    (17, 2): 3997, (19, 2): 5720, (21, 2): 505, (23, 2): 10446, (25, 2): 6755,
+    (27, 2): 1701, (29, 2): 21556, (31, 2): 26575, (33, 2): 2172, (35, 2): 10316,
+}
+
+
+def main():
+    args = sys.argv[1:]
+    self_test()
+    ms = list(range(5, 37, 2))
+    only = [int(a[4:]) for a in args if a.startswith("--m=")]
+    if only:
+        ms = only
+    if "--full" in args:
+        kmax = lambda m: 3  # noqa: E731
+    else:
+        kmax = lambda m: 3 if m <= 15 else 2  # noqa: E731
+    summary, total = run(ms, kmax, wrong="--wrong" in args)
+    for m, M0, k, n, r, out in summary:
+        if (m, k) in EXPECTED_CI:
+            assert n == EXPECTED_CI[m, k] and r == n and not out, (m, k, n, r)
+    print(f"{total} windows realised by directly verified admissible integers")
+    print("T-0038: all assertions passed")
+
+
+if __name__ == "__main__":
+    main()

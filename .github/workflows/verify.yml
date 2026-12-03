@@ -56,6 +56,10 @@ jobs:
         run: |
           python3 admissible/check_t0036.py
           if python3 admissible/check_t0036.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Projected bounds attained for every odd m from 5 to 35 (T-0038)
+        run: |
+          python3 admissible/check_t0038.py
+          if python3 admissible/check_t0038.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:
@@ -73,5 +77,5 @@ jobs:
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full, the open-row counts and Propositions 7b and 7c (T-0008 to T-0030)
+      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full, the open-row counts and Propositions 7b, 7c and 7e (T-0008 to T-0039)
         run: bash lean/checks/run.sh
