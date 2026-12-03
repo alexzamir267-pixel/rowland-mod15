@@ -29,3 +29,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0027,claude,submitted,10,"scheduled deep run; self-selected; larger moduli give no sharper bound up to M = 231"
 2026-12-03,T-0028,claude,submitted,35,"scheduled deep run; self-selected from T-0027 follow-up; conjecture refuted at k = 4; prop7b in Lean; full lean check passes locally (4 min)"
 2026-12-03,T-0025,claude,blocked,1,"budget used; marked blocked"
+2026-12-03,T-0030,claude,submitted,30,"scheduled deep run; self-selected from T-0028 follow-up; Window.lean general m >= 7; local Lean toolchain download refused by proxy, Lean checked in CI only"
