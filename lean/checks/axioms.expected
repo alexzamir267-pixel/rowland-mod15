@@ -67,3 +67,8 @@
 'RowlandMod15.seven_forced' depends on axioms: [propext, Quot.sound]
 'RowlandMod15.window_excluded' depends on axioms: [propext, Quot.sound]
 'RowlandMod15.window_forced' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.family_lpf' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.family_two' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.family_step' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.family_excluded' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.family_forced' depends on axioms: [propext, Quot.sound]

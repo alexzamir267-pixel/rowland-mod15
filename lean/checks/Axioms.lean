@@ -69,3 +69,8 @@ import RowlandMod15
 #print axioms RowlandMod15.seven_forced
 #print axioms RowlandMod15.window_excluded
 #print axioms RowlandMod15.window_forced
+#print axioms RowlandMod15.family_lpf
+#print axioms RowlandMod15.family_two
+#print axioms RowlandMod15.family_step
+#print axioms RowlandMod15.family_excluded
+#print axioms RowlandMod15.family_forced
