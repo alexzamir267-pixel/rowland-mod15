@@ -7,7 +7,7 @@ Two independent counts:
      of M dividing the class); classes coprime to M can take any unit r as lpf mod M
      (Dirichlet: pick primes p<q with p = r, q = a*r^-1 mod M, then c = p*q).
   2. sieve:   enumerate actual c up to N with a smallest-prime-factor sieve and collect pairs.
-Usage:  python3 check_mod105.py [N] [M]
+Usage:  python3 check_mod105.py [N]   (the modulus is fixed at 105)
 """
 import json
 import sys
@@ -68,6 +68,8 @@ def orbit_edges(M):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        sys.exit("usage: python3 check_mod105.py [N]  (the modulus is fixed at 105)")
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 600_000
     M = 105
     T = theory_edges(M)

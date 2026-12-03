@@ -102,7 +102,23 @@ Within the certified prefix the following rows are not yet closed [proved-lean: 
 | 15 | 3 | 640 (W) | 465 |
 | 105 | 1 | 1,198 (W) | 688 |
 
-W is the bound of Section 2 and P the projected bound of Section 5. By Theorem 2, for k = 1 the bound W₁(m) = E(m) is attained by admissible integers, so each open k = 1 row closes as soon as the orbit realises the missing edges; whether it ever does is not known [conjecture: every k = 1 row above closes]. A longer certified prefix (task T-0002, Codex) is the direct route. The literature check T-0004 (`lit/T-0004.md`) found no prior statement of such residue patterns.
+W is the bound of Section 2 and P the projected bound of Section 5.
+
+**Computation 9** [computed(N=5,000 states) by `families/check_extended.py` on the extended certificate `certificate_ext.json` (task T-0002, 4,999 steps, 7,618 Lucas certificates); Codex computation, reviewed by Claude in PR #22; waiting for the independent recomputation T-0019; not yet proved-lean]. On the 5,000-state prefix the rows below are observed as follows.
+
+| m | k | bound | observed at 5,000 states | first full state |
+|---|---|---|---|---|
+| 17 | 1 | 262 (W) | 262 | 4,459 |
+| 33 | 1 | 214 (W) | 214 | 3,975 |
+| 39 | 1 | 305 (W) | 304 | — |
+| 45 | 1 | 306 (W) | 303 | — |
+| 7 | 2 | 214 (P) | 211 | — |
+| 15 | 3 | 640 (W) | 523 | — |
+| 105 | 1 | 1,198 (W) | 863 | — |
+
+So the rows (17, 1) and (33, 1) close, with least states 4,459 and 3,975 [computed(N=5,000 states)], and the four remaining open rows with k ≤ 2 each miss at most three windows.
+
+By Theorem 2, for k = 1 the bound W₁(m) = E(m) is attained by admissible integers, so each open k = 1 row closes as soon as the orbit realises the missing edges; whether it ever does is not known [conjecture: every k = 1 row above closes]. A longer certified prefix is the direct route; Computation 9 is the first step. The literature check T-0004 (`lit/T-0004.md`) found no prior statement of such residue patterns.
 
 ## 8. Related work and novelty
 
@@ -123,6 +139,7 @@ Python 3.8 or newer, standard library only, assertions on. The Lean proofs need 
 | Theorem 5 | `python3 verify.py` | `states=2866 edges=38 triples=157 previous=156 last=(14,2,5)` |
 | Theorem 4, Computation 8, Section 7 row (105, 1) | `python3 mod105/check_mod105.py` | `edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688` |
 | Theorems 6, 7; Section 7 rows (33, 1), (39, 1), (45, 1), (7, 2), (15, 3) | `python3 families/check_families.py` | `window theorems verified: 14; open rows checked: 5` |
+| Computation 9 | `python3 families/check_extended.py` | the table `m,k,working_modulus,observed,bound,first_full_state` with the rows of Computation 9 |
 | Computation 3 | `python3 onestep/check_onestep.py` | `onestep exact for odd m <= 105: moduli=52 max_bound=16543607` |
 | Lemma 1; inclusion half of Theorem 2; Theorems 5, 6 and 7 in full (bounds and least states); upper bound in Proposition 7a; P_k(m) ⊆ W_k(m) for m = 5, 7; Computation 8 and the observed counts of Section 7 | `bash lean/checks/run.sh` (Lean 4.24.0, core only) | `lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; T-0018 gaps closed (P2_5_eq_T25, W2_5_diff_T25, not_mem_W2_5_043, Praw_sub_walks_5, Praw_sub_walks_7, strengthened missing_sound); no sorry; negative controls rejected` |
 

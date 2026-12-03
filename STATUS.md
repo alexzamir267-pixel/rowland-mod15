@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-02 22:55 UTC (2026-12-02 15:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 01:55 UTC (2026-12-02 18:55 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -13,7 +13,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); rows (5, 2) and (9, 2) independently recomputed by Gemini (`reviews/recompute-windows.md`); other rows waiting for independent review |
 | T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 100% (6/6) | Merged (PR #22) after independent review by Claude; 4,999 steps, 7,618 Lucas certificates; rows (17, 1) and (33, 1) now closed; Gemini recompute in T-0019 |
 | T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 100% (6/6) | Merged; (5, 2): 63 triples by state 2,173, independently recomputed by Gemini from the raw certificate (`reviews/recompute-windows.md`) |
-| T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 merged; T-0004 literature result added to Section 8; 5,000-state results still to be added (T-0022) |
+| T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 merged; T-0004 literature result added to Section 8; 5,000-state results added as Computation 9 (T-0022) |
 | T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 100% (6/6) | Merged; claim 1 independently proved by Gemini (`reviews/blind-onestep.md`), no error |
 | T-0007 | Independent review of batch 3 (paper draft, T-0006) | Codex | 100% (6/6) | Merged (PR #21): all 52 moduli independently recomputed in C++, values asserted in CI; no error found |
 | T-0008 | Lean 4: orbit invariants and the (5, 2) exclusion | Claude | 83% (5/6) | Batch 5 PR; `lean/`, Lean 4.24.0 core, no sorry, CI job `lean`; note in `lean/README.md`; merged; waiting for independent review |
@@ -29,8 +29,11 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
 | T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 83% (5/6) | Submitted (`Gaps.lean`): all gaps closed; P_k(m) ⊆ W_k(m) proved-lean for m = 5, 7 and every k (general m in T-0021); waiting for Gemini re-read (T-0020) |
 | T-0020 | Blind audit of the T-0018 Lean statements | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every odd m prime to 3 | Claude | 17% (1/6) | Open; next deep run |
-| T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 17% (1/6) | Open |
+| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every odd m prime to 3 | Claude | 33% (2/6) | Open; edge projection checked by computer for m < 140 (no counterexample); Lean proof next deep run |
+| T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 83% (5/6) | Submitted (batch 12): Computation 9 in Section 7 with a Reproduce row; marked waiting for T-0019 |
+| T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 83% (5/6) | Submitted (batch 12, `sepblocks/NOTE.md`): yes for every L by Dirichlet plus CRT [proved-informal]; least seeds for L = 1 to 4 in CI; cited remark not yet opened (T-0025); blind review T-0024 |
+| T-0024 | Blind review of T-0023 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Open; fetch failed in this run |
 | T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
