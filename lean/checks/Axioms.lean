@@ -60,3 +60,8 @@ import RowlandMod15
 #print axioms RowlandMod15.Praw_sub_walks_5
 #print axioms RowlandMod15.Praw_sub_walks_7
 #print axioms RowlandMod15.missing_sound
+#print axioms RowlandMod15.edge_proj
+#print axioms RowlandMod15.edge_proj_3m
+#print axioms RowlandMod15.Praw_sub_walks
+#print axioms RowlandMod15.Praw_sub_walks_5_gen
+#print axioms RowlandMod15.Praw_sub_walks_7_gen

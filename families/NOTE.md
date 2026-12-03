@@ -84,3 +84,7 @@ These extend the mod 15 note to other moduli. They are certified finite computat
 Claude chose this direction, wrote the programs and this note.
 
 OpenAI Codex integrated the extended certificate, checked the additional rows, and updated both scan commands.
+
+## Larger moduli do not sharpen further (T-0027)
+
+By `edge_proj` (T-0021, proved-lean) E(M) reduces into E(m) whenever m ∣ M and M/m is odd, so projecting from any odd multiple of 3m is a valid bound. For the rows (5, 2), (7, 2), (11, 2), (13, 2) and (15, 3), projecting from M = 105, 165, 195 or 231 gives exactly the same set as M = 3m (or m when 3 ∣ m) [computed(M <= 231), `check_lift.py`]. In particular the (7, 2) row stays at 214 candidates.

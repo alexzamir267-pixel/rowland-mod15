@@ -1,4 +1,4 @@
-# Lean 4 proofs (T-0008 to T-0018)
+# Lean 4 proofs (T-0008 to T-0021)
 
 Toolchain: `leanprover/lean4:v4.24.0` (pinned in `lean-toolchain`). No Mathlib: the
 project uses Lean core only, so it builds in seconds and needs no cache. The least
@@ -37,6 +37,7 @@ so the statements agree with the task text [proved-informal; not checked against
 | `observed_m_k` (6 theorems) | within the first 2,866 states the windows of the open rows are exactly the literal lists `obsL_m_k`, of sizes 211 (33, 1), 292 (39, 1), 290 (45, 1), 198 (7, 2), 465 (15, 3) and 688 (105, 1), without repeats; for the first four rows the missing walks are listed (`ObsA.lean`, `ObsB.lean`, `ObsC.lean`) | open rows of Section 7; Computation 8 |
 | `P2_5_eq_T25`, `W2_5_diff_T25`, `not_mem_W2_5_043` | P_2(5) and T25 have the same members; W_2(5) has no repeated walk and W_2(5) minus T25 is exactly (0, 4, 0), (0, 4, 2), (0, 4, 4); (0, 4, 3) is not in W_2(5) (`Gaps.lean`) | Theorem 7, T-0017 gaps 1 and 2 |
 | `walks_proj`, `Praw_sub_walks_5`, `Praw_sub_walks_7` | if every edge of E(M) reduces mod m to an edge of E(m), every walk does, for every length; with M = 3m this gives P_k(m) ⊆ W_k(m) for m = 5, 7 and every k (`Gaps.lean`) | Section 5, T-0017 gap 3 |
+| `edge_proj`, `edge_proj_3m`, `Praw_sub_walks`, `Praw_sub_walks_5_gen`, `Praw_sub_walks_7_gen` | if m >= 2, m ∣ M and 2 ∣ M implies 2 ∣ m, every edge of E(M) reduces mod m to an edge of E(m); with M = 3m, Praw m k ⊆ walksAux (E m) k for every m >= 2 and every k; the m = 5, 7 cases rederived (`Proj.lean`); negative control `checks/WrongProj.lean`: E(10) does not reduce into E(5) | Section 5 for every m, T-0021 |
 | `missing_sound` (strengthened) | for the rows (33, 1), (39, 1), (45, 1), (7, 2) the theorems `observed_m_k` now state `∀ w, (w ∈ B ∧ w not observed) ↔ w ∈ L`, which includes L ⊆ B | Section 7, T-0017 minor gap |
 
 `E m` (`RowlandMod15/General.lean`) is the Lean form of `candidate_edges` in
@@ -124,7 +125,7 @@ matching `verify.py`.
 
 Run `bash checks/run.sh`. It builds the library, rejects `sorry`, `admit` and
 `native_decide`, compares `#print axioms` with `checks/axioms.expected` (only `propext`
-and `Quot.sound`, plus `Classical.choice` from `simp` in `theorem5_upper`, `edge_mem_E`, `window_mem`, `theorem7_upper`, the `row_*_upper` theorems, the T-0015 and T-0016 theorems, `walks_proj` and `Praw_sub_walks_*`; `missing_sound` uses only `propext`), cross-checks W2,
+and `Quot.sound`, plus `Classical.choice` from `simp` in `theorem5_upper`, `edge_mem_E`, `window_mem`, `theorem7_upper`, the `row_*_upper` theorems, the T-0015 and T-0016 theorems, `walks_proj`, `edge_proj`, `edge_proj_3m` and `Praw_sub_walks*`; `missing_sound` uses only `propext`), cross-checks W2,
 cross-checks E(m) for odd m <= 105, and requires every false variant in `checks/Wrong*.lean` to fail
 (`WrongE.lean`: |E(5)| = 17; `WrongE2.lean`: (0, 4) is not in E(5); `WrongT25.lean`: the window
 (0, 4, 1) of states 5, 9, 11 lies outside T25; `WrongP7.lean`: the window (5, 2, 4) mod 7 lies outside P_2(7);

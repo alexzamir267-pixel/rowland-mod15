@@ -58,3 +58,8 @@
 'RowlandMod15.Praw_sub_walks_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RowlandMod15.Praw_sub_walks_7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RowlandMod15.missing_sound' depends on axioms: [propext]
+'RowlandMod15.edge_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.edge_proj_3m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.Praw_sub_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.Praw_sub_walks_5_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.Praw_sub_walks_7_gen' depends on axioms: [propext, Classical.choice, Quot.sound]

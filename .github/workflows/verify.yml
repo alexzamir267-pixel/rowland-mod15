@@ -32,6 +32,10 @@ jobs:
         run: python3 families/check_extended.py
       - name: Separated repeated blocks W, q, W (T-0023)
         run: python3 sepblocks/check_sep.py
+      - name: Projection from larger moduli does not sharpen the bound (T-0027)
+        run: |
+          python3 families/check_lift.py
+          if python3 families/check_lift.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:
