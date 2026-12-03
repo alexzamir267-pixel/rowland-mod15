@@ -25,6 +25,7 @@ the other checkers.  Run with assertions on.
   python3 admissible/check_t0038.py            # CI: k <= 2 for every m, k = 3 for m <= 15
   python3 admissible/check_t0038.py --full     # k <= 3 for every odd m in [5, 35] (minutes)
   python3 admissible/check_t0038.py --wrong    # negative control, must fail
+  python3 admissible/check_t0038.py --k4 --m=N # k <= 4 for one modulus (T-0042, slow)
 """
 import sys
 from math import gcd

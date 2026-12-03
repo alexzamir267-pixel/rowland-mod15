@@ -89,7 +89,7 @@ Method (`admissible/check_t0038.py`, standard library, written without importing
 
 An earlier version took only 12 primes per class and failed on (0, 12, 0, 12) mod 17: it needs lpf 13, then a prime p = 6 (mod 17), p = 2 (mod 13), p = 1 (mod 3), then lpf 13 again; the least such p is past the first 12 primes of the class. With the staged lists it is realised.
 
-Negative control: `--wrong` adds (0, 0, 0) mod 7, which is not in P_2^105(7), and the checker fails. Runtime: about 25 s in CI mode (k <= 2 for every m, k = 3 for m <= 15); `--full` (k = 3 for every m) takes about 15 minutes on one core, witnesses up to about 1,700 digits.
+Negative control: `--wrong` adds (0, 0, 0) mod 7, which is not in P_2^105(7), and the checker fails. Runtime: about 25 s in CI mode (k <= 2 for every m, k = 3 for m <= 15); `--full` (k = 3 for every m) took about 20 minutes per large modulus (m = 29, 31) on one core; witnesses have up to 4,264 digits. The output of `--full`, run separately for each m, is in `admissible/T-0038-full-output.txt` (2,201,174 windows realised for k = 1, 2, 3 together).
 
 ```sh
 python3 admissible/check_t0038.py           # last line: T-0038: all assertions passed
