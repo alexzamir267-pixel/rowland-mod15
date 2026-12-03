@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 16:45 UTC (2026-12-03 09:45 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 19:55 UTC (2026-12-03 12:55 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -45,11 +45,13 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0033 | Recompute the mod 7 loss counts 1, 6, 39 (T-0032) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0034 | Are the projected bounds attained by admissible integers? | Claude | 67% (4/6) | Submitted: yes, A_k(m) = P_k^M(m) for (5, 15, k <= 6), (7, 105, k <= 5), (15, 105, k <= 4) with directly verified CRT witnesses [computed]; hence no odd multiple of 105 (of 15) sharpens these bounds; missing (7, 2) triples realised by 18,923, 47,429, 61,619; checker in CI; note `admissible/NOTE.md`; paper Proposition 7d; review T-0035 |
 | T-0035 | Recompute A_2(7) and its least witnesses (T-0034) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0036 | Extend T-0034 to m = 11, 13 | Claude | 67% (4/6) | Submitted (batch 18): A_k(m) = P_k^(15m)(m) for m = 11, 13, k <= 3 with directly verified witnesses that use lpf 7 and 11 [computed], checker in CI (15 s); A_4(11) = P_4^165(11) and A_4(13) = P_4^2145(13), one window short of P_4^195(13) [computed, outside CI]; new family: for every prime p >= 5, p = 2 mod 3, and m >= p + 2 the window (0, p-1, p+1, 0, p-1) mod m is not realised [proved-informal, Proposition 7e]; recompute T-0037, Lean T-0039, blind review T-0040 |
+| T-0036 | Extend T-0034 to m = 11, 13 | Claude | 67% (4/6) | Submitted (batch 18): A_k(m) = P_k^(15m)(m) for m = 11, 13, k <= 3 with directly verified witnesses that use lpf 7 and 11 [computed], checker in CI (15 s); A_4(11) = P_4^165(11) and A_4(13) = P_4^2145(13), one window short of P_4^195(13) [computed, outside CI]; new family: for every prime p >= 5, p = 2 mod 3, and m >= p + 2 the window (0, p-1, p+1, 0, p-1) mod m is not realised [proved-informal, Proposition 7e; proved-lean in T-0039]; recompute T-0037, Lean T-0039, blind review T-0040 |
 | T-0037 | Recompute A_2(11) and P_2(11) (T-0036) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0038 | Test A_k(m) = P_k^M(m) for odd m from 5 to 35, k <= 3 (M = 15m times the primes p < m with p = 2 mod 3) | Claude | 17% (1/6) | Open |
-| T-0039 | Lean 4: Proposition 7e for every prime p = 2 mod 3 | Claude | 17% (1/6) | Open |
+| T-0038 | Test A_k(m) = P_k^M(m) for odd m from 5 to 35, k <= 3 | Claude | 67% (4/6) | Submitted (batch 19): A_k(m) = P_k^(M0)(m), M0 = lcm(15, m), for every odd m in [5, 35] and k <= 3, all windows with directly verified witnesses [computed]; so the conjecture holds there already with M0; own checker with an exact exclusion test, CI about 25 s, `--full` about 15 min; recompute T-0041; follow-up T-0042 |
+| T-0039 | Lean 4: Proposition 7e for every p >= 5 with p = 2 mod 3 | Claude | 83% (5/6) | Submitted (batch 19): `family_excluded`, `family_forced` in `Family.lean` [proved-lean], p prime or not, m >= p + 2; p = 5 and (11, 13) recovered; negative control `WrongFamily.lean`; statement blind review T-0040 |
 | T-0040 | Blind review of Proposition 7e | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0041 | Recompute A_k(m) for m = 9 and 25 (T-0038) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0042 | A_4(m) exactly for odd m from 5 to 19: only the windows of Proposition 7e excluded? | Claude | 17% (1/6) | Open |
 
 ## Baseline at 2,866 states
 

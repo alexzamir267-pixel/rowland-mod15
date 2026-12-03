@@ -54,4 +54,45 @@ python3 admissible/check_t0036.py --k4      # claim 7, a few minutes
 
 ## Open
 
-- The conjecture A_k(m) = P_k^M(m) with M = lcm(15, m) is false: A_4(13) misses (0, 10, 12, 0, 10) of P_4^195(13) (claims 7 and 8). Is A_k(m) = P_k^M(m) when M is the product of m, 15 and every prime p < m with p ≡ 2 (mod 3)? [conjecture; true in the ranges of claims 1 to 7]
+- The conjecture A_k(m) = P_k^M(m) with M = lcm(15, m) is false: A_4(13) misses (0, 10, 12, 0, 10) of P_4^195(13) (claims 7 and 8). Is A_k(m) = P_k^M(m) when M is the product of m, 15 and every prime p < m with p ≡ 2 (mod 3)? [conjecture; true in the ranges of claims 1 to 7, and for k <= 3 and odd m <= 35 by claim 10]. Which windows of P_4^(M0)(m) are not in A_4(m) besides those of Proposition 7e? (T-0042)
+
+## Every odd modulus from 5 to 35, k <= 3 (T-0038)
+
+Let M0 = lcm(15, m).
+
+9. **[computed]** For every odd m with 5 <= m <= 35 and every k <= 3, A_k(m) = P_k^(M0)(m). The sizes |P_1|, |P_2|, |P_3| are:
+
+| m | M0 | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|---|
+| 5 | 15 | 18 | 63 | 221 |
+| 7 | 105 | 39 | 214 | 1,175 |
+| 9 | 45 | 21 | 81 | 306 |
+| 11 | 165 | 104 | 968 | 9,014 |
+| 13 | 195 | 149 | 1,689 | 19,151 |
+| 15 | 15 | 38 | 157 | 640 |
+| 17 | 255 | 262 | 3,997 | 60,987 |
+| 19 | 285 | 331 | 5,720 | 98,859 |
+| 21 | 105 | 81 | 505 | 3,116 |
+| 23 | 345 | 492 | 10,446 | 221,804 |
+| 25 | 75 | 410 | 6,755 | 110,725 |
+| 27 | 135 | 171 | 1,701 | 16,848 |
+| 29 | 435 | 793 | 21,556 | 585,977 |
+| 31 | 465 | 910 | 26,575 | 776,105 |
+| 33 | 165 | 214 | 2,172 | 21,963 |
+| 35 | 105 | 598 | 10,316 | 176,737 |
+
+   Every window has a directly verified admissible witness, and no window of P_k^(M0)(m) is excluded. The rows m = 5, 7, 11, 13 and 15 repeat claims 1, 2, 3 and 6 with a separate program.
+10. **[proved-informal, from 9 and `edge_proj`]** For these m and k, P_k^M(m) = P_k^(M0)(m) for every odd multiple M of M0. In particular the conjecture at the end of claim 8 (M = M0 times the primes p < m with p = 2 (mod 3)) holds for k <= 3 and odd m <= 35, and it holds already with M0: below k = 4 the extra primes are not needed. The first window that needs them is the length-4 window of Proposition 7e.
+11. **[proved-lean]** Proposition 7e (claim 8) for every p >= 5 with p = 2 (mod 3) and every m >= p + 2: `family_excluded` and `family_forced` in `lean/RowlandMod15/Family.lean` (T-0039). Primality of p is not assumed; the hypotheses force lpf(c) = p. The last step is shorter than in claim 8: if lpf(c''') = p then p divides c''' - c - p = q = lpf(c''), so p divides c'' = c + p + 1 and hence p divides 1.
+
+Method (`admissible/check_t0038.py`, standard library, written without importing the other checkers). It rebuilds E(M0) and P_k^(M0)(m) from the definition. For each window it runs a depth-first search over concrete least-prime-factor sequences: a step of class d (mod m) uses the prime p = d if d is a prime <= m, or a prime p > m with p = d (mod m), taken from the first T primes of that class for T = 8, 40, 200, 1,000 in turn. A prefix is pruned when its conditions clash at 2, 3, a prime of m or a chosen prime (no other prime can clash because each forbids at most k <= 4 residues). The integer c comes from the Chinese remainder theorem over every prime up to the largest one used, and each claimed least prime factor is checked directly: p_j is prime (sieve), p_j divides c_j, and gcd(c_j, product of the primes below p_j) = 1. A window without a witness goes to an exact exclusion test: any realising c fixes, for every step, either a prime <= m in the right class or a prime > m in a unit class, and then for every prime q <= m the residues of c and of the large primes mod q must satisfy "q divides c_j iff p_j = q, and q does not divide c_j when p_j > q"; the test runs these conditions as a small automaton mod q for every pattern. If no pattern passes every q <= m, no admissible integer has the window. The test excludes (0, 4, 6, 0, 4) mod 7 and mod 19 and (0, 10, 12, 0, 10) mod 13 in the self test, and on a sample of every 50th realised window it never excludes one. A window that is neither realised nor excluded makes the script fail; none occurs.
+
+An earlier version took only 12 primes per class and failed on (0, 12, 0, 12) mod 17: it needs lpf 13, then a prime p = 6 (mod 17), p = 2 (mod 13), p = 1 (mod 3), then lpf 13 again; the least such p is past the first 12 primes of the class. With the staged lists it is realised.
+
+Negative control: `--wrong` adds (0, 0, 0) mod 7, which is not in P_2^105(7), and the checker fails. Runtime: about 25 s in CI mode (k <= 2 for every m, k = 3 for m <= 15); `--full` (k = 3 for every m) takes about 15 minutes on one core, witnesses up to about 1,700 digits.
+
+```sh
+python3 admissible/check_t0038.py           # last line: T-0038: all assertions passed
+python3 admissible/check_t0038.py --full    # claim 9 in full
+python3 admissible/check_t0038.py --wrong   # must fail
+```

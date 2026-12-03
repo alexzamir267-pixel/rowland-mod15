@@ -29,7 +29,7 @@ the other checkers.  Run with assertions on.
 import sys
 from math import gcd
 
-PMAX = 4000
+PMAX = 20000
 
 
 def primes_upto(n):
@@ -93,6 +93,7 @@ def lpf_trial(c, bound):
 
 
 def window_direct(c, m, k, bound):
+    """Window of c by trial division (used for small c and in the self test)."""
     assert c >= 5 and c % 2 == 1 and c % 3 != 1, "c must be admissible"
     out = [c % m]
     for _ in range(k):
@@ -101,9 +102,38 @@ def window_direct(c, m, k, bound):
     return tuple(out)
 
 
+PRIMORIAL_BELOW = {}
+_acc = 1
+for _p in PR:
+    PRIMORIAL_BELOW[_p] = _acc
+    _acc *= _p
+
+
+def window_checked(c, m, ps):
+    """Window of c along the claimed lpf sequence ps, each claim checked directly:
+    lpf(c_j) = p_j holds iff the prime p_j divides c_j and gcd(c_j, product of the
+    primes below p_j) = 1.  p_j is prime because it comes from the sieve."""
+    assert c >= 5 and c % 2 == 1 and c % 3 != 1, "c must be admissible"
+    out = [c % m]
+    for p in ps:
+        assert p in PRSET and c % p == 0 and gcd(c, PRIMORIAL_BELOW[p]) == 1, "wrong lpf claim"
+        c += p - 1
+        out.append(c % m)
+    return tuple(out)
+
+
 # ---------------------------------------------------------------- exact exclusion test
 
+_OPT = {}
+
+
 def step_options(m, d):
+    if (m, d) not in _OPT:
+        _OPT[m, d] = _step_options(m, d)
+    return _OPT[m, d]
+
+
+def _step_options(m, d):
     """Least-prime-factor options for a step of class d mod m: a prime p <= m
     with p = d (mod m), and the token 'L' (a prime > m) if d is a unit mod m."""
     opts = [p for p in PR if 3 <= p <= m and (p - d) % m == 0]
@@ -156,34 +186,56 @@ def excluded(m, w):
 
 # ---------------------------------------------------------------- witnesses
 
-def crt_witness(m, r0, ps):
-    """Least c = r0 (mod m), odd, c mod 3 != 1, with c_j divisible by p_j and by
-    no smaller prime; None if the conditions clash at some prime."""
+def _residue(q, m, r0, ps, s):
+    """Least allowed residue of c mod q (None if none) for c = r0 (mod m) with
+    lpf sequence ps: q | c_j iff p_j = q, for every j with p_j >= q; c odd and
+    c mod 3 != 1.  Here c_j = c + s[j]."""
+    forced, forbidden = None, set()
+    if q == 2:
+        forced = 1
+    if q == 3:
+        forbidden.add(1)
+    if m % q == 0:
+        if forced is not None and forced != r0 % q:
+            return None
+        forced = r0 % q
+    for j, p in enumerate(ps):
+        v = (-s[j]) % q
+        if p == q:
+            if forced is not None and forced != v:
+                return None
+            forced = v
+        elif p > q:
+            forbidden.add(v)
+    if forced is not None:
+        return None if forced in forbidden else forced
+    a = 0
+    while a in forbidden:
+        a += 1
+    return a if a < q else None
+
+
+def _sums(ps):
     s = [0]
     for p in ps:
         s.append(s[-1] + p - 1)
+    return s
+
+
+def crt_witness(m, r0, ps):
+    """Least c = r0 (mod m), odd, c mod 3 != 1, with c_j divisible by p_j and by
+    no smaller prime; None if the conditions clash at some prime."""
+    s = _sums(ps)
     top = max(max(ps), m)
     c, mod = r0 % m, m
     for q in PR:
         if q > top:
             break
-        allowed = set(range(q))
-        if q == 2:
-            allowed = {1}
-        if q == 3:
-            allowed -= {1}
-        for j, p in enumerate(ps):
-            if p == q:
-                allowed &= {(-s[j]) % q}
-            elif p > q:
-                allowed.discard((-s[j]) % q)
-        if m % q == 0:
-            if c % q not in allowed:
-                return None
-            continue
-        if not allowed:
+        a = _residue(q, m, r0, ps, s)
+        if a is None:
             return None
-        a = min(allowed)
+        if m % q == 0:
+            continue
         c += mod * (((a - c) * pow(mod, -1, q)) % q)
         mod *= q
     while c < 5:
@@ -191,40 +243,64 @@ def crt_witness(m, r0, ps):
     return c
 
 
-def find_witness(m, w, large_by_class, budget=400):
-    """Depth-first search over concrete lpf sequences; a prefix is pruned as soon
-    as its conditions clash.  Returns a directly verified c, or None."""
+def feasible(m, r0, ps):
+    """The conditions of crt_witness can only clash at 2, 3, at the primes of m and
+    at the chosen primes: any other prime q >= 5 forbids at most len(ps) <= 4
+    residues and forces none."""
+    assert len(ps) <= 4
+    s = _sums(ps)
+    for q in {2, 3} | set(prime_factors(m)) | set(ps):
+        if _residue(q, m, r0, ps, s) is None:
+            return False
+    return True
+
+
+def prime_factors(m):
+    return [q for q in PR if q <= m and m % q == 0]
+
+
+def find_witness(m, w, large_by_class):
+    """Depth-first search over concrete lpf sequences, with the large primes taken
+    from the first T primes of each class for T = 8, 40, 200, 1000; a prefix is
+    pruned as soon as its conditions clash.  Returns a directly verified c, or None."""
     ds, pats = patterns(m, w)
     k = len(w) - 1
-    calls = [0]
+    for T, budget in ((8, 600), (40, 3000), (200, 20000), (1000, 60000)):
+        calls = [0]
 
-    def dfs(pat, prefix):
-        j = len(prefix)
-        if j == k:
-            c = crt_witness(m, w[0], prefix)
-            got = window_direct(c, m, k, max(max(prefix), m))
-            assert got == w, (m, w, prefix, got)
-            return c
-        cands = [pat[j]] if pat[j] != "L" else large_by_class[ds[j]]
-        for p in cands:
-            if calls[0] >= budget:
-                return None
-            calls[0] += 1
-            if crt_witness(m, w[0], prefix + (p,)) is None:
-                continue
-            c = dfs(pat, prefix + (p,))
+        def dfs(pat, prefix):
+            j = len(prefix)
+            if j == k:
+                c = crt_witness(m, w[0], prefix)
+                assert c is not None, (m, w, prefix)
+                got = window_checked(c, m, prefix)
+                assert got == w, (m, w, prefix, got)
+                return c
+            cands = [pat[j]] if pat[j] != "L" else large_by_class[ds[j]][:T]
+            for p in cands:
+                if calls[0] >= budget:
+                    return None
+                calls[0] += 1
+                if not feasible(m, w[0], prefix + (p,)):
+                    continue
+                c = dfs(pat, prefix + (p,))
+                if c is not None:
+                    return c
+            return None
+
+        for pat in pats:
+            c = dfs(pat, ())
             if c is not None:
                 return c
-        return None
-
-    for pat in pats:
-        c = dfs(pat, ())
-        if c is not None:
-            return c
     return None
 
 
 # ---------------------------------------------------------------- driver
+
+def family_windows(m):
+    """(0, p - 1, p + 1, 0, p - 1) mod m for p >= 5, p = 2 (mod 3), m >= p + 2."""
+    return {(0, p - 1, p + 1, 0, p - 1) for p in range(5, m - 1) if p % 3 == 2}
+
 
 def self_test():
     assert window_direct(5, 7, 4, 100) == (5, 2, 4, 0, 2)  # 5, 9, 11, 21, 23
@@ -252,9 +328,7 @@ def run(ms, kmax_of, wrong=False):
         large_by_class = {}
         for p in PR:
             if p > m:
-                lst = large_by_class.setdefault(p % m, [])
-                if len(lst) < 12:
-                    lst.append(p)
+                large_by_class.setdefault(p % m, []).append(p)
         for k in range(1, K + 1):
             realised, out, unresolved = {}, set(), []
             for w in P[k - 1]:
@@ -276,6 +350,11 @@ def run(ms, kmax_of, wrong=False):
             assert set(realised) | out == P[k - 1] and not (set(realised) & out)
             big = max(len(str(c)) for c in realised.values())
             summary.append((m, M0, k, len(P[k - 1]), len(realised), sorted(out)))
+            if k == 4:
+                fam = family_windows(m) & P[3]
+                print(f"m={m} k=4: Proposition 7e windows in P_4^M0(m): {sorted(fam)}; "
+                      f"excluded windows outside that family: {sorted(out - fam)}", flush=True)
+                assert fam <= out, (m, "a Proposition 7e window was not excluded")
             total += len(realised)
             print(f"m={m:2d} M0={M0:3d} k={k}: |P|={len(P[k - 1])}, realised {len(realised)}, "
                   f"excluded {len(out)} {sorted(out)[:6]}, largest witness {big} digits", flush=True)
@@ -296,7 +375,10 @@ def main():
     only = [int(a[4:]) for a in args if a.startswith("--m=")]
     if only:
         ms = only
-    if "--full" in args:
+    k4 = "--k4" in args
+    if k4:
+        kmax = lambda m: 4  # noqa: E731
+    elif "--full" in args:
         kmax = lambda m: 3  # noqa: E731
     else:
         kmax = lambda m: 3 if m <= 15 else 2  # noqa: E731
