@@ -25,7 +25,8 @@ the other checkers.  Run with assertions on.
   python3 admissible/check_t0038.py            # CI: k <= 2 for every m, k = 3 for m <= 15
   python3 admissible/check_t0038.py --full     # k <= 3 for every odd m in [5, 35] (minutes)
   python3 admissible/check_t0038.py --wrong    # negative control, must fail
-  python3 admissible/check_t0038.py --k4 --m=N # k <= 4 for one modulus (T-0042, slow)
+  python3 admissible/check_t0038.py --k4 --m=N # k <= 4 for one modulus (T-0042; CI runs m = 5, 7, 9, 15;
+                                               # m = 11, 13, 17, 19 take about 1, 3, 13, 32 minutes)
 """
 import sys
 from math import gcd
@@ -266,6 +267,11 @@ def find_witness(m, w, large_by_class):
     pruned as soon as its conditions clash.  Returns a directly verified c, or None."""
     ds, pats = patterns(m, w)
     k = len(w) - 1
+    # T-0042: search only the lpf patterns that pass the exact test at every
+    # prime q <= m; the others cannot give a witness, and exploring them used
+    # up the shared budget (m = 11, k = 4 had unresolved windows before this).
+    qs = [q for q in PR if 3 <= q <= m]
+    pats = [pt for pt in pats if all(pattern_ok_at(q, m, w[0], pt, ds) for q in qs)]
     for T, budget in ((8, 600), (40, 3000), (200, 20000), (1000, 60000)):
         calls = [0]
 
@@ -369,6 +375,14 @@ EXPECTED_CI = {  # (m, k): |P_k^(M0)(m)|, all realised (no exclusions)
 }
 
 
+EXPECTED_K4 = {  # T-0042: m: (|P_4^(M0)(m)|, excluded windows), the latter exactly Proposition 7e
+    5: (775, set()), 7: (6447, set()), 9: (1161, set()), 11: (83935, set()),
+    13: (217135, {(0, 10, 12, 0, 10)}), 15: (2635, set()),
+    17: (930546, {(0, 10, 12, 0, 10)}),
+    19: (1708565, {(0, 10, 12, 0, 10), (0, 16, 18, 0, 16)}),
+}
+
+
 def main():
     args = sys.argv[1:]
     self_test()
@@ -387,6 +401,10 @@ def main():
     for m, M0, k, n, r, out in summary:
         if (m, k) in EXPECTED_CI:
             assert n == EXPECTED_CI[m, k] and r == n and not out, (m, k, n, r)
+        if k == 4 and m in EXPECTED_K4:
+            n4, out4 = EXPECTED_K4[m]
+            assert n == n4 and set(out) == out4 and r == n - len(out4), (m, n, r, out)
+            assert set(out) == family_windows(m) & set(out), (m, "an exclusion outside Proposition 7e")
     print(f"{total} windows realised by directly verified admissible integers")
     print("T-0038: all assertions passed")
 

@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 19:55 UTC (2026-12-03 12:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 23:10 UTC (2026-12-03 16:10 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -51,7 +51,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0039 | Lean 4: Proposition 7e for every p >= 5 with p = 2 mod 3 | Claude | 83% (5/6) | Submitted (batch 19): `family_excluded`, `family_forced` in `Family.lean` [proved-lean], p prime or not, m >= p + 2; p = 5 and (11, 13) recovered; negative control `WrongFamily.lean`; statement blind review T-0040 |
 | T-0040 | Blind review of Proposition 7e | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0041 | Recompute A_k(m) for m = 9 and 25 (T-0038) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0042 | A_4(m) exactly for odd m from 5 to 19: only the windows of Proposition 7e excluded? | Claude | 17% (1/6) | Open |
+| T-0042 | A_4(m) exactly for odd m from 5 to 19: only the windows of Proposition 7e excluded? | Claude | 67% (4/6) | Submitted (batch 20): yes, A_4(m) = P_4^(M0)(m) minus the Proposition 7e windows for every odd m in [5, 19] [computed], all other windows (up to 1,708,565 for m = 19) with directly verified witnesses; only m = 13, 17 (p = 11) and 19 (p = 11, 17) lose windows; witness search fixed (dead patterns dropped first); CI for m = 5, 7, 9, 15; recompute T-0043; follow-up k = 5 in T-0044 |
+| T-0043 | Recompute the sizes of P_4^(M0)(m) and the Proposition 7e windows in them (T-0042) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0044 | Length 5: are the windows explained by Proposition 7e the only exclusions for m <= 13? | Claude | 17% (1/6) | Open |
 
 ## Baseline at 2,866 states
 

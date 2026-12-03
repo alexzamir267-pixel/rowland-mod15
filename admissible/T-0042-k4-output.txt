@@ -1,0 +1,82 @@
+T-0042: python3 admissible/check_t0038.py --k4 --m=N, run separately for each odd m from 5 to 19 (one core each, two at a time).
+Lines starting 'exit=' give the exit status and wall-clock seconds. Runs for m = 11 to 19 used the version before EXPECTED_K4 was added; the k = 4 sizes and excluded sets in EXPECTED_K4 are copied from this output.
+
+### m = 5
+m= 5 M0= 15 k=1: |P|=18, realised 18, excluded 0 [], largest witness 7 digits
+m= 5 M0= 15 k=2: |P|=63, realised 63, excluded 0 [], largest witness 12 digits
+m= 5 M0= 15 k=3: |P|=221, realised 221, excluded 0 [], largest witness 31 digits
+m=5 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 5 M0= 15 k=4: |P|=775, realised 775, excluded 0 [], largest witness 60 digits
+1077 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=0
+
+### m = 7
+m= 7 M0=105 k=1: |P|=39, realised 39, excluded 0 [], largest witness 10 digits
+m= 7 M0=105 k=2: |P|=214, realised 214, excluded 0 [], largest witness 25 digits
+m= 7 M0=105 k=3: |P|=1175, realised 1175, excluded 0 [], largest witness 92 digits
+m=7 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 7 M0=105 k=4: |P|=6447, realised 6447, excluded 0 [], largest witness 92 digits
+7875 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=6
+
+### m = 9
+m= 9 M0= 45 k=1: |P|=21, realised 21, excluded 0 [], largest witness 8 digits
+m= 9 M0= 45 k=2: |P|=81, realised 81, excluded 0 [], largest witness 17 digits
+m= 9 M0= 45 k=3: |P|=306, realised 306, excluded 0 [], largest witness 31 digits
+m=9 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 9 M0= 45 k=4: |P|=1161, realised 1161, excluded 0 [], largest witness 74 digits
+1569 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=1
+
+### m = 11
+m=11 M0=165 k=1: |P|=104, realised 104, excluded 0 [], largest witness 17 digits
+m=11 M0=165 k=2: |P|=968, realised 968, excluded 0 [], largest witness 128 digits
+m=11 M0=165 k=3: |P|=9014, realised 9014, excluded 0 [], largest witness 187 digits
+m=11 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=11 M0=165 k=4: |P|=83935, realised 83935, excluded 0 [], largest witness 534 digits
+94021 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=69
+
+### m = 13
+m=13 M0=195 k=1: |P|=149, realised 149, excluded 0 [], largest witness 41 digits
+m=13 M0=195 k=2: |P|=1689, realised 1689, excluded 0 [], largest witness 118 digits
+m=13 M0=195 k=3: |P|=19151, realised 19151, excluded 0 [], largest witness 237 digits
+m=13 k=4: Proposition 7e windows in P_4^M0(m): [(0, 10, 12, 0, 10)]; excluded windows outside that family: []
+m=13 M0=195 k=4: |P|=217135, realised 217134, excluded 1 [(0, 10, 12, 0, 10)], largest witness 262 digits
+238123 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=196
+
+### m = 15
+m=15 M0= 15 k=1: |P|=38, realised 38, excluded 0 [], largest witness 12 digits
+m=15 M0= 15 k=2: |P|=157, realised 157, excluded 0 [], largest witness 31 digits
+m=15 M0= 15 k=3: |P|=640, realised 640, excluded 0 [], largest witness 154 digits
+m=15 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=15 M0= 15 k=4: |P|=2635, realised 2635, excluded 0 [], largest witness 154 digits
+3470 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=1
+
+### m = 17
+m=17 M0=255 k=1: |P|=262, realised 262, excluded 0 [], largest witness 41 digits
+m=17 M0=255 k=2: |P|=3997, realised 3997, excluded 0 [], largest witness 193 digits
+m=17 M0=255 k=3: |P|=60987, realised 60987, excluded 0 [], largest witness 1695 digits
+m=17 k=4: Proposition 7e windows in P_4^M0(m): [(0, 10, 12, 0, 10)]; excluded windows outside that family: []
+m=17 M0=255 k=4: |P|=930546, realised 930545, excluded 1 [(0, 10, 12, 0, 10)], largest witness 1695 digits
+995791 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=752
+
+### m = 19
+m=19 M0=285 k=1: |P|=331, realised 331, excluded 0 [], largest witness 75 digits
+m=19 M0=285 k=2: |P|=5720, realised 5720, excluded 0 [], largest witness 359 digits
+m=19 M0=285 k=3: |P|=98859, realised 98859, excluded 0 [], largest witness 1015 digits
+m=19 k=4: Proposition 7e windows in P_4^M0(m): [(0, 10, 12, 0, 10), (0, 16, 18, 0, 16)]; excluded windows outside that family: []
+m=19 M0=285 k=4: |P|=1708565, realised 1708563, excluded 2 [(0, 10, 12, 0, 10), (0, 16, 18, 0, 16)], largest witness 1862 digits
+1813473 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 secs=1926
