@@ -30,6 +30,10 @@ jobs:
         run: python3 onestep/check_onestep.py
       - name: Verify the extended certificate and coverage table (T-0002)
         run: python3 families/check_extended.py
+      - name: Separated repeated blocks W, q, W (T-0023)
+        run: python3 sepblocks/check_sep.py
+      - name: Every row of tasks/runs.csv has six fields
+        run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:
     runs-on: ubuntu-latest
     steps:

@@ -1,23 +1,26 @@
 date,task,agent,outcome,minutes,usage
 2026-12-02,T-0001,claude,submitted,25,interactive session
 2026-12-02,families,claude,submitted,20,interactive session; self-selected
-2026-12-02,T-0003,claude,submitted,15,interactive session; closed (5,2)
+2026-12-02,T-0003,claude,submitted,15,"interactive session; closed (5,2)"
 2026-12-02,T-0006,claude,submitted,15,scheduled run; self-selected; one-step exactness for odd m <= 105
 2026-12-02,T-0005,claude,submitted,20,scheduled run; paper draft; open rows asserted in CI
 2026-12-02,T-0006-review,gemini-personal,reviewed,-,delivered via Alex; Claude reran the script and diffed against onestep/NOTE.md
-2026-12-02,T-0008,claude,submitted,20,scheduled run; Lean core 4.24.0 (no Mathlib: cache host blocked here, not needed)
+2026-12-02,T-0008,claude,submitted,20,"scheduled run; Lean core 4.24.0 (no Mathlib: cache host blocked here, not needed)"
 2026-12-02,T-0009,claude,submitted,15,scheduled run; self-selected; mod 15 triple upper bound proved-lean
 2026-12-02,T-0010,claude,submitted,70,scheduled run; general window bound proved-lean; kernel Nodup for E(105) dropped (memory)
-2026-12-02,T-0011,claude,submitted,20,scheduled run; self-selected; (7,2) membership proved-lean, count 214 computed
+2026-12-02,T-0011,claude,submitted,20,"scheduled run; self-selected; (7,2) membership proved-lean, count 214 computed"
 2026-12-02,T-0012,claude,submitted,35,scheduled run; Lean 4.24.0 tarball installed directly (elan installer blocked); E(105) and P_2(5) and P_2(7) counts proved-lean
 2026-12-02,T-0013,claude,submitted,10,scheduled run; self-selected; |W_3(15)|=640 proved-lean via walksAux_nodup
 2026-12-02,T-0005-review,gemini-personal,reviewed,-,7 issues; delivered via Alex; all fixed by Claude in batch 8
 2026-12-02,T-0014,claude,submitted,95,scheduled run; Lean replay of certificate.json; Lucas test proved in core Lean; literal elaboration timed out so data packed and turned into terms by an elab command; peaks 3.2 GB per module
-2026-12-02,T-0015,claude,submitted,50,scheduled run; Lean 4.24.0 tarball installed directly; all 13 rows of Theorem 6, Theorem 7 and minimality in Theorem 5 proved-lean; first wins version was quadratic in the kernel
+2026-12-02,T-0015,claude,submitted,50,"scheduled run; Lean 4.24.0 tarball installed directly; all 13 rows of Theorem 6, Theorem 7 and minimality in Theorem 5 proved-lean; first wins version was quadratic in the kernel"
 2026-12-02,T-0016,claude,submitted,20,scheduled run; self-selected follow-up of T-0015; observed sets of six open rows proved-lean via a bit mask; witness version exceeded 6 GB
-2026-12-02,FAM-review,gemini-personal,reviewed,-,recomputed (5,2) and (9,2) from raw certificate; delivered via Alex; Claude reran: identical
+2026-12-02,FAM-review,gemini-personal,reviewed,-,"recomputed (5,2) and (9,2) from raw certificate; delivered via Alex; Claude reran: identical"
 2026-12-02,T-0017,gemini-personal,reviewed,-,3 statement gaps; paper tags fixed; Lean fixes in T-0018
 2026-12-02,T-0002,codex,submitted,-,rebased on PR 20 and verified locally
 2026-12-02,T-0007,codex,submitted,-,rebased on PR 20 and verified locally
-2026-12-02,T-0004,claude,submitted,15,scheduled deep run; 11 sources opened (arXiv, EJC, OEIS); no prior statement of residue windows found
+2026-12-02,T-0004,claude,submitted,15,"scheduled deep run; 11 sources opened (arXiv, EJC, OEIS); no prior statement of residue windows found"
 2026-12-02,T-0018,claude,submitted,20,scheduled deep run; Gaps.lean; Praw_sub_walks for m = 5 and 7 and all k; full lean check 48 s locally
+2026-12-03,T-0023,claude,submitted,25,"scheduled deep run; issue #26; Dirichlet plus CRT construction; search to 3,000,000; source fetch failed"
+2026-12-03,T-0022,claude,submitted,5,"scheduled deep run; Computation 9 added to paper Section 7"
+2026-12-03,PR4-review,claude,fixed,3,"Codex review points: check_mod105.py CLI; runs.csv quoting; CI field check"
