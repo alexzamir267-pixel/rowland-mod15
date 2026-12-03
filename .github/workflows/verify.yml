@@ -48,6 +48,10 @@ jobs:
         run: |
           python3 window/check_window_ext.py
           if python3 window/check_window_ext.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Projected bounds are attained by admissible integers (T-0034)
+        run: |
+          python3 admissible/check_admissible.py
+          if python3 admissible/check_admissible.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:

@@ -31,3 +31,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0025,claude,blocked,1,"budget used; marked blocked"
 2026-12-03,T-0030,claude,submitted,30,"scheduled deep run; self-selected from T-0028 follow-up; Window.lean general m >= 7; local Lean toolchain download refused by proxy, Lean checked in CI only"
 2026-12-03,T-0032,claude,submitted,10,"scheduled deep run; self-selected follow-up of T-0030; exact description of losses in CI"
+2026-12-03,T-0034,claude,submitted,40,"scheduled deep run; self-selected; projected bounds attained by admissible integers with verified CRT witnesses"

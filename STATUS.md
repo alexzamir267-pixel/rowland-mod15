@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 11:20 UTC (2026-12-03 04:20 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 13:50 UTC (2026-12-03 06:50 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -43,6 +43,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0031 | Blind review of T-0030 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0032 | Do the larger projections remove exactly the windows containing (0, 4, 6, 0, 4)? | Claude | 67% (4/6) | Submitted: yes for m = 7 (k <= 7, M = 105, 1155), m = 11 (k <= 5, M = 165, 1155), m = 13 (k <= 5, M = 195; k <= 4, M = 1365) [computed]; checker in CI; paper Proposition 7c; recompute T-0033 |
 | T-0033 | Recompute the mod 7 loss counts 1, 6, 39 (T-0032) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0034 | Are the projected bounds attained by admissible integers? | Claude | 67% (4/6) | Submitted: yes, A_k(m) = P_k^M(m) for (5, 15, k <= 6), (7, 105, k <= 5), (15, 105, k <= 4) with directly verified CRT witnesses [computed]; hence no odd multiple of 105 (of 15) sharpens these bounds; missing (7, 2) triples realised by 18,923, 47,429, 61,619; checker in CI; note `admissible/NOTE.md`; paper Proposition 7d; review T-0035 |
+| T-0035 | Recompute A_2(7) and its least witnesses (T-0034) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0036 | Extend T-0034 to m = 11, 13 | Claude | 17% (1/6) | Open |
 
 ## Baseline at 2,866 states
 
@@ -66,7 +69,7 @@ The table below supersedes the observed counts in the baseline for the listed ro
 | 17 | 1 | 262 / 262 | 100% | Exact, first full state 4,459 |
 | 33 | 1 | 214 / 214 | 100% | Exact, first full state 3,975 |
 | 39 | 1 | 304 / 305 | 99.7% | Pair (5, 3) missing from prefix |
-| 7 | 2 | 211 / 214 | 98.6% | Projected from modulus 21; moduli 105 and 231 give the same 214 (T-0027) |
+| 7 | 2 | 211 / 214 | 98.6% | Projected from modulus 21; every odd multiple of 105 gives the same 214, and the three missing triples are realised by admissible integers (T-0034) |
 | 45 | 1 | 303 / 306 | 99.0% | Three candidates missing from prefix |
 | 15 | 3 | 523 / 640 | 81.7% | 117 candidates missing from prefix |
 | 105 | 1 | 863 / 1,198 | 72.0% | 335 candidates missing from prefix |
