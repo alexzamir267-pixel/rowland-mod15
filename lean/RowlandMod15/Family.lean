@@ -80,7 +80,8 @@ theorem family_step {m p n : Nat} (hp5 : 5 ≤ p) (hp3 : p % 3 = 2) (hm : p + 2 
   have hlp3 := family_lpf (by omega) hm hInv3 h0' h1'
   -- p divides step³ n
   have hp3n : p ∣ step (step (step n)) := by
-    have hd := (lpf_spec _ (by have := hInv3.1; omega)).1
+    have hc3 : 2 ≤ step (step (step n)) := by have := hInv3.1; omega
+    have hd := (lpf_spec (step (step (step n))) hc3).1
     rw [hlp3] at hd
     exact hd
   -- q = lpf (step² n) divides step² n, and step³ n = n + p + q
