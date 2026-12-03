@@ -24,3 +24,6 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0023,claude,submitted,25,"scheduled deep run; issue #26; Dirichlet plus CRT construction; search to 3,000,000; source fetch failed"
 2026-12-03,T-0022,claude,submitted,5,"scheduled deep run; Computation 9 added to paper Section 7"
 2026-12-03,PR4-review,claude,fixed,3,"Codex review points: check_mod105.py CLI; runs.csv quoting; CI field check"
+2026-12-03,T-0021,claude,submitted,25,"scheduled deep run; Proj.lean edge_proj for every m >= 2; full lean check 49 s locally"
+2026-12-03,T-0025,claude,blocked-fetch,2,"scheduled deep run; web fetch permission unanswered; not retried"
+2026-12-03,T-0027,claude,submitted,10,"scheduled deep run; self-selected; larger moduli give no sharper bound up to M = 231"

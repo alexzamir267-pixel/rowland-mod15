@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 01:55 UTC (2026-12-02 18:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 04:55 UTC (2026-12-02 21:55 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -27,14 +27,16 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0016 | Lean 4: observed counts of the open rows (211/214, 292/305, 290/306, 198/214, 465/640, 688/1,198) | Claude | 83% (5/6) | Batch 10 PR #16; `observed_m_k` (6 rows), missing walks listed for four rows; peaks 2.6 GB; waiting for independent review |
 | T-0004 | Literature check on residue windows of A190894 | Claude | 83% (5/6) | Submitted (`lit/T-0004.md`): 11 sources opened, no prior statement of residue windows, counts or coverage indices found; paper Section 8 updated; independent check of the sources still open (Gemini cannot open web pages) |
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
-| T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 83% (5/6) | Submitted (`Gaps.lean`): all gaps closed; P_k(m) ⊆ W_k(m) proved-lean for m = 5, 7 and every k (general m in T-0021); waiting for Gemini re-read (T-0020) |
+| T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 83% (5/6) | Submitted (`Gaps.lean`): all gaps closed; P_k(m) ⊆ W_k(m) proved-lean for m = 5, 7 and every k (every m >= 2 in T-0021); waiting for Gemini re-read (T-0020) |
 | T-0020 | Blind audit of the T-0018 Lean statements | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every odd m prime to 3 | Claude | 33% (2/6) | Open; edge projection checked by computer for m < 140 (no counterexample); Lean proof next deep run |
+| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every m (Section 5) | Claude | 83% (5/6) | Submitted (`Proj.lean`): `edge_proj` (E(M) reduces into E(m) when M/m is odd), `edge_proj_3m` and `Praw_sub_walks` proved-lean for every m >= 2, stronger than the task (no oddness or 3 ∤ m needed); negative control E(10) into E(5); paper Section 5 now proved-lean; blind review T-0026 |
 | T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 83% (5/6) | Submitted (batch 12): Computation 9 in Section 7 with a Reproduce row; marked waiting for T-0019 |
 | T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 83% (5/6) | Submitted (batch 12, `sepblocks/NOTE.md`): yes for every L by Dirichlet plus CRT [proved-informal]; least seeds for L = 1 to 4 in CI; cited remark not yet opened (T-0025); blind review T-0024 |
 | T-0024 | Blind review of T-0023 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Open; fetch failed in this run |
+| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Open; fetch failed again (2026-12-03 04:30 UTC: the web fetch permission was not answered in the unattended run); Alex could paste the remark into issue #26 |
 | T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0026 | Blind review of T-0021 (`edge_proj`) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0027 | Does projecting from a larger odd multiple of m sharpen P_k(m)? | Claude | 67% (4/6) | Submitted: no, for (5, 2), (7, 2), (11, 2), (13, 2), (15, 3) up to M = 231 [computed]; (7, 2) stays at 214; checker in CI; general case a conjecture |
 
 ## Baseline at 2,866 states
 
@@ -58,7 +60,7 @@ The table below supersedes the observed counts in the baseline for the listed ro
 | 17 | 1 | 262 / 262 | 100% | Exact, first full state 4,459 |
 | 33 | 1 | 214 / 214 | 100% | Exact, first full state 3,975 |
 | 39 | 1 | 304 / 305 | 99.7% | Pair (5, 3) missing from prefix |
-| 7 | 2 | 211 / 214 | 98.6% | Projected from modulus 21 |
+| 7 | 2 | 211 / 214 | 98.6% | Projected from modulus 21; moduli 105 and 231 give the same 214 (T-0027) |
 | 45 | 1 | 303 / 306 | 99.0% | Three candidates missing from prefix |
 | 15 | 3 | 523 / 640 | 81.7% | 117 candidates missing from prefix |
 | 105 | 1 | 863 / 1,198 | 72.0% | 335 candidates missing from prefix |

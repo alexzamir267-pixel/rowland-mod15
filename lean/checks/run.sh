@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean checker (T-0008 to T-0018): build, confirm no sorry and only standard axioms,
+# Lean checker (T-0008 to T-0021): build, confirm no sorry and only standard axioms,
 # cross-check W2 with verify.py, and confirm that false statements are rejected.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,4 +20,4 @@ for wrong in checks/Wrong*.lean; do
     echo "negative control $wrong compiled: checker would accept a false statement" >&2; exit 1
   fi
 done
-echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; T-0018 gaps closed (P2_5_eq_T25, W2_5_diff_T25, not_mem_W2_5_043, Praw_sub_walks_5, Praw_sub_walks_7, strengthened missing_sound); no sorry; negative controls rejected"
+echo "lean: lemma1, theorem7, theorem5_upper, edge_mem_E, window_mem, theorem7_upper, row_7_2_upper, E105_size, P2_7_size, row_15_3, theorem5 (both bounds and minimality), all 13 rows of theorem6 and theorem7 closed with least states, observed sets of the six open rows proved; T-0021 edge_proj and Praw_sub_walks for every m >= 2; T-0018 gaps closed (P2_5_eq_T25, W2_5_diff_T25, not_mem_W2_5_043, Praw_sub_walks_5, Praw_sub_walks_7, strengthened missing_sound); no sorry; negative controls rejected"
