@@ -22,14 +22,12 @@ theorem seven_zero_four {n : Nat} (h : Inv n) (h0 : n % 7 = 0) (h4 : step n % 7 
   -- lpf n is odd and between 3 and 7; only 5 gives step n ≡ 4 (mod 7)
   omega
 
-/-- One-trajectory form of the exclusion: for admissible n, the residues mod 7 of
-n, step n, step² n, step³ n, step⁴ n are never 0, 4, 6, 0, 4. -/
-theorem exclusion7_step {n : Nat} (h : Inv n) (h0 : n % 7 = 0) (h4 : step n % 7 = 4)
-    (h0' : step (step (step n)) % 7 = 0) :
-    step (step (step (step n))) % 7 ≠ 4 := by
-  intro h4'
+/-- Two steps after 0 → 4 (mod 7): lpf n = 5, so step² n = n + 6, 5 ∣ n, and the least
+prime factor of step² n is prime to 5. -/
+theorem seven_two {n : Nat} (h : Inv n) (h0 : n % 7 = 0) (h4 : step n % 7 = 4) :
+    step (step n) = n + 6 ∧ n % 5 = 0 ∧ lpf (step (step n)) % 5 ≠ 0 ∧
+      2 ≤ lpf (step (step n)) := by
   have hp5 := seven_zero_four h h0 h4
-  have hInv3 : Inv (step (step (step n))) := step_inv (step_inv (step_inv h))
   obtain ⟨h5, hodd, h3⟩ := h
   have hn2 : 2 ≤ n := by omega
   have h5n : n % 5 = 0 := by
@@ -49,21 +47,34 @@ theorem exclusion7_step {n : Nat} (h : Inv n) (h0 : n % 7 = 0) (h4 : step n % 7 
   have hs2 : step (step n) = n + 6 := by
     show step n + lpf (step n) - 1 = n + 6
     omega
-  -- c2 = n + 6 is ≡ 1 (mod 5), so its least prime factor q is prime to 5
   have hc2 : 2 ≤ step (step n) := by omega
-  have hq5 : lpf (step (step n)) % 5 ≠ 0 := lpf_mod_ne hc2 (by omega)
-  have hq2 := (lpf_spec (step (step n)) hc2).2.1
-  have hs3 : step (step (step n)) = n + 6 + lpf (step (step n)) - 1 := by
-    show step (step n) + lpf (step (step n)) - 1 = n + 6 + lpf (step (step n)) - 1
-    omega
-  -- c3 ≡ q (mod 5) is prime to 5, but 0 → 4 (mod 7) at c3 forces lpf c3 = 5
-  have hp5' := seven_zero_four hInv3 h0' h4'
-  have hc3 : 2 ≤ step (step (step n)) := by omega
-  have h5c3 : step (step (step n)) % 5 = 0 := by
-    have hd := (lpf_spec _ hc3).1
-    rw [hp5'] at hd
-    exact Nat.mod_eq_zero_of_dvd hd
+  have h52 : step (step n) % 5 ≠ 0 := by omega
+  exact ⟨hs2, h5n, lpf_mod_ne (q := 5) hc2 h52, (lpf_spec _ hc2).2.1⟩
+
+/-- If lpf m = 5 then 5 ∣ m. -/
+theorem mod_five_of_lpf {m : Nat} (hm : 5 ≤ m) (hp : lpf m = 5) : m % 5 = 0 := by
+  have hd := (lpf_spec m (Nat.le_trans (by decide) hm)).1
+  rw [hp] at hd
+  exact Nat.mod_eq_zero_of_dvd hd
+
+/-- The arithmetic contradiction at the end of the exclusion. -/
+theorem seven_arith (n a q b : Nat) (ha : a = n + 6) (hb : b = a + q - 1) (h5n : n % 5 = 0)
+    (hq : q % 5 ≠ 0) (hq2 : 2 ≤ q) (hb5 : b % 5 = 0) : False := by
   omega
+
+/-- One-trajectory form of the exclusion: for admissible n, the residues mod 7 of
+n, step n, step² n, step³ n, step⁴ n are never 0, 4, 6, 0, 4. -/
+theorem exclusion7_step {n : Nat} (h : Inv n) (h0 : n % 7 = 0) (h4 : step n % 7 = 4)
+    (h0' : step (step (step n)) % 7 = 0) :
+    step (step (step (step n))) % 7 ≠ 4 := by
+  intro h4'
+  obtain ⟨hs2, h5n, hq5, hq2⟩ := seven_two h h0 h4
+  have hInv3 : Inv (step (step (step n))) := step_inv (step_inv (step_inv h))
+  -- 0 → 4 (mod 7) at c3 forces lpf c3 = 5, so 5 ∣ c3; but c3 ≡ lpf c2 ≢ 0 (mod 5)
+  have hp5' := seven_zero_four hInv3 h0' h4'
+  have h5c3 := mod_five_of_lpf hInv3.1 hp5'
+  exact seven_arith n (step (step n)) (lpf (step (step n))) (step (step (step n)))
+    hs2 rfl h5n hq5 hq2 h5c3
 
 /-- Proposition 7b (proved-lean): the window (0, 4, 6, 0, 4) mod 7 never occurs on the orbit.
 Stated as: c k ≡ 0, c (k+1) ≡ 4 and c (k+3) ≡ 0 (mod 7) imply c (k+4) ≢ 4 (mod 7). -/
