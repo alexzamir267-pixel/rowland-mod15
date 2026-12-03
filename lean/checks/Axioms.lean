@@ -67,3 +67,5 @@ import RowlandMod15
 #print axioms RowlandMod15.Praw_sub_walks_7_gen
 #print axioms RowlandMod15.prop7b
 #print axioms RowlandMod15.seven_forced
+#print axioms RowlandMod15.window_excluded
+#print axioms RowlandMod15.window_forced

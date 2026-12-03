@@ -65,3 +65,5 @@
 'RowlandMod15.Praw_sub_walks_7_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RowlandMod15.prop7b' depends on axioms: [propext, Quot.sound]
 'RowlandMod15.seven_forced' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.window_excluded' depends on axioms: [propext, Quot.sound]
+'RowlandMod15.window_forced' depends on axioms: [propext, Quot.sound]
