@@ -60,6 +60,10 @@ jobs:
         run: |
           python3 admissible/check_t0038.py
           if python3 admissible/check_t0038.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Length-4 windows for m = 5, 7, 9, 15 (T-0042)
+        run: |
+          python3 admissible/check_t0038.py --k4 --m=5 --m=7 --m=9 --m=15
+          if python3 admissible/check_t0038.py --k4 --m=7 --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:

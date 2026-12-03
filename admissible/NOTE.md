@@ -54,7 +54,7 @@ python3 admissible/check_t0036.py --k4      # claim 7, a few minutes
 
 ## Open
 
-- The conjecture A_k(m) = P_k^M(m) with M = lcm(15, m) is false: A_4(13) misses (0, 10, 12, 0, 10) of P_4^195(13) (claims 7 and 8). Is A_k(m) = P_k^M(m) when M is the product of m, 15 and every prime p < m with p ≡ 2 (mod 3)? [conjecture; true in the ranges of claims 1 to 7, and for k <= 3 and odd m <= 35 by claim 10]. Which windows of P_4^(M0)(m) are not in A_4(m) besides those of Proposition 7e? (T-0042)
+- The conjecture A_k(m) = P_k^M(m) with M = lcm(15, m) is false: A_4(13) misses (0, 10, 12, 0, 10) of P_4^195(13) (claims 7 and 8). Is A_k(m) = P_k^M(m) when M is the product of m, 15 and every prime p < m with p ≡ 2 (mod 3)? [conjecture; true in the ranges of claims 1 to 7, and for k <= 3 and odd m <= 35 by claim 10]. Which windows of P_4^(M0)(m) are not in A_4(m) besides those of Proposition 7e? None for odd m <= 19 (claim 12, T-0042); length 5 is task T-0044.
 
 ## Every odd modulus from 5 to 35, k <= 3 (T-0038)
 
@@ -89,10 +89,38 @@ Method (`admissible/check_t0038.py`, standard library, written without importing
 
 An earlier version took only 12 primes per class and failed on (0, 12, 0, 12) mod 17: it needs lpf 13, then a prime p = 6 (mod 17), p = 2 (mod 13), p = 1 (mod 3), then lpf 13 again; the least such p is past the first 12 primes of the class. With the staged lists it is realised.
 
-Negative control: `--wrong` adds (0, 0, 0) mod 7, which is not in P_2^105(7), and the checker fails. Runtime: about 25 s in CI mode (k <= 2 for every m, k = 3 for m <= 15); `--full` (k = 3 for every m) took about 20 minutes per large modulus (m = 29, 31) on one core; witnesses have up to 4,264 digits. The output of `--full`, run separately for each m, is in `admissible/T-0038-full-output.txt` (2,201,174 windows realised for k = 1, 2, 3 together).
+Negative control: `--wrong` adds (0, 0, 0) mod 7, which is not in P_2^105(7), and the checker fails. Runtime: about 25 s in CI mode (about 60 s after the T-0042 change to the witness search) (k <= 2 for every m, k = 3 for m <= 15); `--full` (k = 3 for every m) took about 20 minutes per large modulus (m = 29, 31) on one core; witnesses have up to 4,264 digits. The output of `--full`, run separately for each m, is in `admissible/T-0038-full-output.txt` (2,201,174 windows realised for k = 1, 2, 3 together).
 
 ```sh
 python3 admissible/check_t0038.py           # last line: T-0038: all assertions passed
 python3 admissible/check_t0038.py --full    # claim 9 in full
 python3 admissible/check_t0038.py --wrong   # must fail
+```
+
+## Length 4 for every odd modulus from 5 to 19 (T-0042)
+
+Let M0 = lcm(15, m) and let F(m) be the set of windows (0, p - 1, p + 1, 0, p - 1) mod m with p >= 5, p = 2 (mod 3) and m >= p + 2 (Proposition 7e).
+
+12. **[computed]** For every odd m with 5 <= m <= 19, A_4(m) = P_4^(M0)(m) minus F(m). In detail:
+
+| m | M0 | \|P_4^(M0)(m)\| | windows of F(m) in P_4^(M0)(m) | realised |
+|---|---|---|---|---|
+| 5 | 15 | 775 | none | 775 |
+| 7 | 105 | 6,447 | none | 6,447 |
+| 9 | 45 | 1,161 | none | 1,161 |
+| 11 | 165 | 83,935 | none | 83,935 |
+| 13 | 195 | 217,135 | (0, 10, 12, 0, 10) | 217,134 |
+| 15 | 15 | 2,635 | none | 2,635 |
+| 17 | 255 | 930,546 | (0, 10, 12, 0, 10) | 930,545 |
+| 19 | 285 | 1,708,565 | (0, 10, 12, 0, 10), (0, 16, 18, 0, 16) | 1,708,563 |
+
+   Every window outside F(m) has a directly verified admissible witness (up to 1,862 digits), and every window of F(m) in P_4^(M0)(m) is excluded both by the exact test of the checker and by Proposition 7e [proved-lean, `family_excluded`]. So for these m every window of P_4^(M0)(m) that no admissible integer realises is a window of Proposition 7e; no other obstruction occurs at length 4. The windows of F(m) with p = 5 are already outside P_4^(M0)(m) because 5 divides M0 (Proposition 7c); the ones that remain are those with p = 11 or 17, which do not divide M0. The rows m = 11 and 13 repeat claim 7 with a separate program.
+13. **[proved-informal, from 12 and `edge_proj`]** For these m, every odd multiple M of M0 gives P_4^M(m) between A_4(m) and P_4^(M0)(m), so the most any larger projection can remove is F(m) (at most two windows). Whether the projection from M0 times the primes p < m with p = 2 (mod 3) removes all of F(m) was checked only for m = 13 (claim 7).
+
+Method: `admissible/check_t0038.py --k4 --m=N`, the T-0038 checker with one change. Before the depth-first witness search, it now drops the least-prime-factor patterns that fail the exact test at some prime q <= m; such patterns cannot give a witness. Without this, the shared search budget ran out on dead patterns: for m = 11 and k = 4 five windows were left unresolved, for example (6, 10, 3, 7, 0), whose steps all have class 5 mod 11 and need four primes = 16 (mod 33); it is realised with least prime factors 181, 313, 379, 577. The exclusion side and the direct verification of each witness are unchanged, so the claims of T-0038 are unaffected; the CI mode was rerun with the same counts. The checker asserts the k = 4 sizes and that the excluded set equals F(m) intersected with P_4^(M0)(m) for each m in the table. Runtime on one core: under 15 s for m = 5, 7, 9, 15 (in CI, with the negative control `--wrong`); about 1, 3, 13 and 32 minutes for m = 11, 13, 17, 19. Output: `admissible/T-0042-k4-output.txt`.
+
+```sh
+python3 admissible/check_t0038.py --k4 --m=5 --m=7 --m=9 --m=15   # CI, last line: T-0038: all assertions passed
+python3 admissible/check_t0038.py --k4 --m=19                     # one row of claim 12, about 32 minutes
+python3 admissible/check_t0038.py --k4 --m=7 --wrong              # must fail
 ```
