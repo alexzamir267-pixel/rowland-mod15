@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 10:55 UTC (2026-12-03 03:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 11:20 UTC (2026-12-03 04:20 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -41,6 +41,8 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0029 | Blind review of T-0028 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0030 | The window (0, 4, 6, 0, 4) for every modulus m ≥ 7 | Claude | 83% (5/6) | Submitted: excluded for every m >= 7, proved-lean (`window_excluded`, `window_forced`); lost from P_4(m) by projecting from 15m for odd m in [7, 200] prime to 15 [computed]; for m = 5, 7, 11, 13 every loss found (k <= 6, M up to 1155) contains it [computed]; paper Proposition 7c; blind review T-0031 |
 | T-0031 | Blind review of T-0030 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0032 | Do the larger projections remove exactly the windows containing (0, 4, 6, 0, 4)? | Claude | 67% (4/6) | Submitted: yes for m = 7 (k <= 7, M = 105, 1155), m = 11 (k <= 5, M = 165, 1155), m = 13 (k <= 5, M = 195; k <= 4, M = 1365) [computed]; checker in CI; paper Proposition 7c; recompute T-0033 |
+| T-0033 | Recompute the mod 7 loss counts 1, 6, 39 (T-0032) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
