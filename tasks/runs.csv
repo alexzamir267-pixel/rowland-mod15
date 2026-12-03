@@ -32,3 +32,6 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0030,claude,submitted,30,"scheduled deep run; self-selected from T-0028 follow-up; Window.lean general m >= 7; local Lean toolchain download refused by proxy, Lean checked in CI only"
 2026-12-03,T-0032,claude,submitted,10,"scheduled deep run; self-selected follow-up of T-0030; exact description of losses in CI"
 2026-12-03,T-0034,claude,submitted,40,"scheduled deep run; self-selected; projected bounds attained by admissible integers with verified CRT witnesses"
+2026-12-03,T-0019,claude,verified,10,"scheduled deep run; processed Gemini delivery from issue #9; reran script, identical output"
+2026-12-03,T-0025,claude,blocked,5,"scheduled deep run; recorded collaborator source check from issue #26; third fetch of the source not permitted"
+2026-12-03,T-0036,claude,submitted,45,"scheduled deep run; new witness generator with concrete primes; found Proposition 7e family at (13, 4)"

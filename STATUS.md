@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 13:50 UTC (2026-12-03 06:50 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 16:45 UTC (2026-12-03 09:45 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -11,7 +11,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | — | Mod 15 triple theorem (157 triples by state 2,866) | Codex | 100% | Published; CI added in PR #3; fully proved-lean: both bounds (T-0009, T-0014) and minimality (T-0015) |
 | T-0001 | Mod 105 one-step transitions: exactly 1,198 | Claude | 100% (6/6) | Merged; proved-lean (T-0012); the general case (T-0006 claim 1) independently proved by Gemini |
 | FAM | Window coverage for small moduli: 14 exact results | Claude | 83% (5/6) | Merged in #3 plus (5, 2) in batch 2; all 14 rows with least states proved-lean (T-0015); rows (5, 2) and (9, 2) independently recomputed by Gemini (`reviews/recompute-windows.md`); other rows waiting for independent review |
-| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 100% (6/6) | Merged (PR #22) after independent review by Claude; 4,999 steps, 7,618 Lucas certificates; rows (17, 1) and (33, 1) now closed; Gemini recompute in T-0019 |
+| T-0002 | Extend certified orbit prefix to ≥ 5,000 states | Codex | 100% (6/6) | Merged (PR #22) after independent review by Claude; 4,999 steps, 7,618 Lucas certificates; rows (17, 1) and (33, 1) now closed; all eight 5,000-state rows independently recomputed by Gemini (T-0019, `reviews/T-0019.md`), rerun by Claude |
 | T-0003 | Sharper upper bound for 3 ∤ m (work mod 3m) | Claude | 100% (6/6) | Merged; (5, 2): 63 triples by state 2,173, independently recomputed by Gemini from the raw certificate (`reviews/recompute-windows.md`) |
 | T-0005 | Paper draft combining all results | Claude | 100% (6/6) | Reviewed by Gemini (`reviews/paper-draft.md`, 7 issues, all fixed in batch 8); Codex review T-0007 merged; T-0004 literature result added to Section 8; 5,000-state results added as Computation 9 (T-0022) |
 | T-0006 | One-step set E(m) is exact over admissible integers; least bounds N_m for odd m ≤ 105 | Claude | 100% (6/6) | Merged; claim 1 independently proved by Gemini (`reviews/blind-onestep.md`), no error |
@@ -30,11 +30,11 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 83% (5/6) | Submitted (`Gaps.lean`): all gaps closed; P_k(m) ⊆ W_k(m) proved-lean for m = 5, 7 and every k (every m >= 2 in T-0021); waiting for Gemini re-read (T-0020) |
 | T-0020 | Blind audit of the T-0018 Lean statements | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every m (Section 5) | Claude | 83% (5/6) | Submitted (`Proj.lean`): `edge_proj` (E(M) reduces into E(m) when M/m is odd), `edge_proj_3m` and `Praw_sub_walks` proved-lean for every m >= 2, stronger than the task (no oddness or 3 ∤ m needed); negative control E(10) into E(5); paper Section 5 now proved-lean; blind review T-0026 |
-| T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 83% (5/6) | Submitted (batch 12): Computation 9 in Section 7 with a Reproduce row; marked waiting for T-0019 |
+| T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 100% (6/6) | Done: Computation 9 in Section 7; its numbers independently recomputed in T-0019 |
 | T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 83% (5/6) | Submitted (batch 12, `sepblocks/NOTE.md`): yes for every L by Dirichlet plus CRT [proved-informal]; least seeds for L = 1 to 4 in CI; cited remark not yet opened (T-0025); blind review T-0024 |
 | T-0024 | Blind review of T-0023 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Blocked: budget of 2 runs used without access to the source; reopen when Alex pastes the remark into issue #26 or a supervised run opens the DOI |
-| T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Blocked: budget of 2 runs used without access to the source; a collaborator's source check in issue #26 reports a free-seed example of length three, consistent with T-0023's scope (recorded, not opened by Claude); third fetch not permitted; reopen when the remark's text is pasted or a supervised run opens it |
+| T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 100% (6/6) | Verified (batch 18): all 7,618 Lucas certificates, 4,999 steps and eight coverage rows match; Claude reran the script with identical output |
 | T-0026 | Blind review of T-0021 (`edge_proj`) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0027 | Does projecting from a larger odd multiple of m sharpen P_k(m)? | Claude | 67% (4/6) | Submitted: no, for (5, 2), (7, 2), (11, 2), (13, 2), (15, 3) up to M = 231 [computed]; (7, 2) stays at 214; checker in CI; the general conjecture is refuted at k = 4 by T-0028; generalized to every m >= 7 in T-0030 |
 | T-0028 | Four-step exclusion mod 7: M = 105 sharpens P_4(7) | Claude | 83% (5/6) | Submitted: P_4(7) has 6,448 windows from M = 21 and 6,447 from M = 105; the lost window (0, 4, 6, 0, 4) never occurs on the orbit, proved-lean (`prop7b`); paper Proposition 7b; blind review T-0029 |
@@ -45,7 +45,11 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0033 | Recompute the mod 7 loss counts 1, 6, 39 (T-0032) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0034 | Are the projected bounds attained by admissible integers? | Claude | 67% (4/6) | Submitted: yes, A_k(m) = P_k^M(m) for (5, 15, k <= 6), (7, 105, k <= 5), (15, 105, k <= 4) with directly verified CRT witnesses [computed]; hence no odd multiple of 105 (of 15) sharpens these bounds; missing (7, 2) triples realised by 18,923, 47,429, 61,619; checker in CI; note `admissible/NOTE.md`; paper Proposition 7d; review T-0035 |
 | T-0035 | Recompute A_2(7) and its least witnesses (T-0034) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0036 | Extend T-0034 to m = 11, 13 | Claude | 17% (1/6) | Open |
+| T-0036 | Extend T-0034 to m = 11, 13 | Claude | 67% (4/6) | Submitted (batch 18): A_k(m) = P_k^(15m)(m) for m = 11, 13, k <= 3 with directly verified witnesses that use lpf 7 and 11 [computed], checker in CI (15 s); A_4(11) = P_4^165(11) and A_4(13) = P_4^2145(13), one window short of P_4^195(13) [computed, outside CI]; new family: for every prime p >= 5, p = 2 mod 3, and m >= p + 2 the window (0, p-1, p+1, 0, p-1) mod m is not realised [proved-informal, Proposition 7e]; recompute T-0037, Lean T-0039, blind review T-0040 |
+| T-0037 | Recompute A_2(11) and P_2(11) (T-0036) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0038 | Test A_k(m) = P_k^M(m) for odd m from 5 to 35, k <= 3 (M = 15m times the primes p < m with p = 2 mod 3) | Claude | 17% (1/6) | Open |
+| T-0039 | Lean 4: Proposition 7e for every prime p = 2 mod 3 | Claude | 17% (1/6) | Open |
+| T-0040 | Blind review of Proposition 7e | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
