@@ -38,7 +38,20 @@ python3 admissible/check_admissible.py           # last line: T-0034: all assert
 python3 admissible/check_admissible.py --wrong   # must fail
 ```
 
+## Extension to m = 11 and 13 (T-0036)
+
+6. **[computed]** A_k(11) = P_k^165(11) for k <= 3 (104, 968, 9,014 windows) and A_k(13) = P_k^195(13) for k <= 3 (149, 1,689, 19,151 windows). Hence, by the argument of claim 4, P_k^M(11) = P_k^165(11) for every odd multiple M of 165 and P_k^M(13) = P_k^195(13) for every odd multiple M of 195, k <= 3 [proved-informal, from these equalities and `edge_proj`].
+7. **[computed, outside CI]** A_4(11) = P_4^165(11) (83,935 windows; largest witness 783 digits; 105 s). A_4(13) = P_4^195(13) minus the single window (0, 10, 12, 0, 10) (217,134 windows; largest witness 738 digits; about 3 min), and the projection from 2,145 = 11 · 195 is exactly this set, so A_4(13) = P_4^2145(13).
+8. **[proved-informal]** The missing window is an instance of a family (paper, Proposition 7e): for every prime p >= 5 with p ≡ 2 (mod 3) and every m >= p + 2, no admissible integer has the window (0, p - 1, p + 1, 0, p - 1) mod m. Proof: m | c gives lpf(c) <= m, and lpf(c) ≡ p (mod m) forces lpf(c) = p; then c ≡ 2 (mod 3), so 3 | c + p - 1 and c'' = c + p + 1; if c''' = c + p + q (q = lpf(c'')) is ≡ 0 and c'''' ≡ p - 1, the same argument gives lpf(c''') = p, so p | q, q = p and m | 2p, impossible for odd m >= p + 2. For p = 5 this is Proposition 7c (T-0030). The generator of claim 7 only proposes witnesses, so the absence of a witness proves nothing by itself; this argument is what shows the window is not in A_4(13).
+
+Method (`admissible/check_t0036.py`, standard library). The generator of claims 1 to 5 cannot propose a step with lpf 7 for m = 11 or lpf 7, 11 for m = 13. The new generator uses only concrete primes p <= 2,000 as least prime factors, tracks the allowed residues mod every prime q <= m as bit masks, keeps at most 64 states with distinct masks per window, and treats the last step goal-directed (for each window not yet realised, only primes in the right class mod m are tried). Each proposal becomes an integer by the Chinese remainder theorem over all primes up to the largest one used, and its window is recomputed from scratch by trial division (`window_of` of `check_admissible.py`). The checker asserts that the directly verified windows equal P_k^(15m)(m). Negative control: `--wrong` adds (0, 0, 0) mod 11, which is not in P_2^165(11) (a step 0 -> 0 mod 11 needs lpf = 1 mod 11 at a multiple of 11), and the checker fails. A first version that forbade repeating a prime within one window missed exactly (0, 2, 0, 2) and (0, 6, 0, 6) mod 11, which need lpf 3 twice; both are realised once repeats are allowed. A sanity check of claim 8 scans admissible c < 100,000 for (p, m) = (5, 7), (11, 13), (11, 15), (11, 21), (17, 19), (17, 25): 586 starts with c ≡ 0 and c' ≡ p - 1 (mod m), each followed by c'' ≡ p + 1 and none completing the window [computed]. Runtime about 15 s.
+
+```sh
+python3 admissible/check_t0036.py           # last line: T-0036: all assertions passed
+python3 admissible/check_t0036.py --wrong   # must fail
+python3 admissible/check_t0036.py --k4      # claim 7, a few minutes
+```
+
 ## Open
 
-- m = 11 and 13: the generator above omits explicit lpf 7 (and 11 for m = 13), so it is incomplete there (T-0036). Direct scans realise all 968 windows of P_2(11) by admissible c <= 2,000,000 and all 1,689 of P_2(13) by admissible c <= 20,000,000 [computed, not in CI].
-- Is A_k(m) = P_k^M(m) with M = lcm(15, m) for every odd m >= 5 and every k? [conjecture; checked only in the ranges above]
+- The conjecture A_k(m) = P_k^M(m) with M = lcm(15, m) is false: A_4(13) misses (0, 10, 12, 0, 10) of P_4^195(13) (claims 7 and 8). Is A_k(m) = P_k^M(m) when M is the product of m, 15 and every prime p < m with p ≡ 2 (mod 3)? [conjecture; true in the ranges of claims 1 to 7]
