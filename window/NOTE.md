@@ -30,6 +30,10 @@ python3 window/check_window.py --wrong   # claims the window is in P_4^165(11); 
 bash lean/checks/run.sh                  # builds Window.lean; WrongWindow.lean must fail
 ```
 
+## Exact description of the losses (T-0032)
+
+**[computed]** `window/check_window_ext.py` asserts P_k^M(m) = { w in P_k^(3m)(m) : no factor of w equals (0, 4, 6, 0, 4) } for (m, M, k) = (7, 105 or 1155, k <= 7), (11, 165 or 1155, k <= 5), (13, 195, k <= 5) and (13, 1365, k <= 4). The windows lost mod 7 number 1, 6, 39, 244 for k = 4, 5, 6, 7; mod 11 and mod 13 they number 1 at k = 4 and 10, 12 at k = 5. One inclusion is automatic (a factor of a walk is a walk, and the window is not in P_4^M(m) when 15m | M); the computation checks the other.
+
 ## Open
 
-Is every loss under a larger projection explained by this one window? Within the ranges above, yes. Untested: m = 7 at k ≥ 7; m = 11 or 13 with M divisible by 7 at k ≥ 5.
+Is every loss under a larger projection explained by this one window? Within the ranges above, yes. Untested: m = 7 at k ≥ 8; m = 11, 13 at k ≥ 6; moduli M with more prime factors (for example 15015 for m = 7).
