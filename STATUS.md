@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-03 04:55 UTC (2026-12-02 21:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-03 07:35 UTC (2026-12-03 00:35 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -33,10 +33,12 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 83% (5/6) | Submitted (batch 12): Computation 9 in Section 7 with a Reproduce row; marked waiting for T-0019 |
 | T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 83% (5/6) | Submitted (batch 12, `sepblocks/NOTE.md`): yes for every L by Dirichlet plus CRT [proved-informal]; least seeds for L = 1 to 4 in CI; cited remark not yet opened (T-0025); blind review T-0024 |
 | T-0024 | Blind review of T-0023 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Open; fetch failed again (2026-12-03 04:30 UTC: the web fetch permission was not answered in the unattended run); Alex could paste the remark into issue #26 |
+| T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Blocked: budget of 2 runs used without access to the source; reopen when Alex pastes the remark into issue #26 or a supervised run opens the DOI |
 | T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0026 | Blind review of T-0021 (`edge_proj`) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0027 | Does projecting from a larger odd multiple of m sharpen P_k(m)? | Claude | 67% (4/6) | Submitted: no, for (5, 2), (7, 2), (11, 2), (13, 2), (15, 3) up to M = 231 [computed]; (7, 2) stays at 214; checker in CI; general case a conjecture |
+| T-0027 | Does projecting from a larger odd multiple of m sharpen P_k(m)? | Claude | 67% (4/6) | Submitted: no, for (5, 2), (7, 2), (11, 2), (13, 2), (15, 3) up to M = 231 [computed]; (7, 2) stays at 214; checker in CI; the general conjecture is refuted at k = 4 by T-0028 |
+| T-0028 | Four-step exclusion mod 7: M = 105 sharpens P_4(7) | Claude | 83% (5/6) | Submitted: P_4(7) has 6,448 windows from M = 21 and 6,447 from M = 105; the lost window (0, 4, 6, 0, 4) never occurs on the orbit, proved-lean (`prop7b`); paper Proposition 7b; blind review T-0029 |
+| T-0029 | Blind review of T-0028 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 

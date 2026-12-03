@@ -36,6 +36,10 @@ jobs:
         run: |
           python3 families/check_lift.py
           if python3 families/check_lift.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Projection from modulus 105 sharpens the four-step bound mod 7 (T-0028)
+        run: |
+          python3 lift/check_deep.py
+          if python3 lift/check_deep.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:
@@ -53,5 +57,5 @@ jobs:
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full and the open-row counts (T-0008 to T-0016)
+      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full, the open-row counts and Proposition 7b (T-0008 to T-0028)
         run: bash lean/checks/run.sh

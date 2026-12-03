@@ -13,3 +13,4 @@ import RowlandMod15.ObsB
 import RowlandMod15.ObsC
 import RowlandMod15.Gaps
 import RowlandMod15.Proj
+import RowlandMod15.Seven
