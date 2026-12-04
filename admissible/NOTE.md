@@ -225,7 +225,7 @@ python3 admissible/check_t0038.py --k=6 --m=5 --wrong        # must fail (pertur
 | m | M0 | k = 4 | excluded | largest witness (k <= 4) | runtime (one core) |
 |---|---|---|---|---|---|
 | 21 | 105 | 19,280 | none | 253 digits | 23 s |
-| 25 | 75 | 1,816,775 | pending | | more than 50 min |
+| 25 | 75 | 1,816,775 | pending | | more than 75 min |
 | 27 | 135 | 166,941 | none | 420 digits | 3.7 min |
 | 33 | 165 | 222,208 | (11, 17, 9, 11, 17) | 507 digits | 6.9 min |
 | 39 | 195 | 551,131 | (26, 32, 24, 26, 32), (26, 36, 38, 26, 36) | 674 digits | 22 min |
@@ -252,7 +252,7 @@ python3 admissible/check_t0038.py --k4 --m=21                # CI (about 25 s), 
 python3 admissible/check_t0038.py --k4 --m=21 --wrong        # must fail (perturbed expected size)
 python3 admissible/check_t0038.py --k4 --m=27 --m=33         # about 11 minutes
 python3 admissible/check_t0038.py --k4 --m=39                # about 22 minutes
-python3 admissible/check_t0038.py --k4 --m=25                # more than 50 minutes (pending)
+python3 admissible/check_t0038.py --k4 --m=25                # more than 75 minutes (pending, T-0062)
 python3 admissible/check_t0058.py                            # CI (about 6 s), m <= 99, last line: T-0058: all assertions passed
 python3 admissible/check_t0058.py --mmax=405                 # about 1 minute
 python3 admissible/check_t0058.py --wrong                    # must fail (a realised window added to the family)
