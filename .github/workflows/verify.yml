@@ -64,6 +64,14 @@ jobs:
         run: |
           python3 admissible/check_t0038.py --k4 --m=5 --m=7 --m=9 --m=15
           if python3 admissible/check_t0038.py --k4 --m=7 --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Length-4 windows for m = 21 (T-0058)
+        run: |
+          python3 admissible/check_t0038.py --k4 --m=21
+          if python3 admissible/check_t0038.py --k4 --m=21 --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Second family of excluded windows, Proposition 7f (T-0058)
+        run: |
+          python3 admissible/check_t0058.py
+          if python3 admissible/check_t0058.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Length-5 windows for m = 5, 9 (T-0044)
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9
