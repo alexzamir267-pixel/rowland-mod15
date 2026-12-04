@@ -74,3 +74,10 @@ import RowlandMod15
 #print axioms RowlandMod15.family_step
 #print axioms RowlandMod15.family_excluded
 #print axioms RowlandMod15.family_forced
+#print axioms RowlandMod15.walksAux_succ_inv
+#print axioms RowlandMod15.walk4_inv
+#print axioms RowlandMod15.walk4_of_edges
+#print axioms RowlandMod15.step_rule
+#print axioms RowlandMod15.family_proj
+#print axioms RowlandMod15.walk195
+#print axioms RowlandMod15.family_proj_needs_p
