@@ -12,7 +12,7 @@ Notation as in `paper/residue-windows.md`: c_1 = 5, c_(k+1) = c_k + lpf(c_k) - 1
 4. **[computed]** For m = 5 (k <= 5) and m = 15 (k <= 4), modulus 105 gives the same sets as modulus 15: 18, 63, 221, 775, 2,718 and 38, 157, 640, 2,635.
 5. **[computed(N=5,000 states)]** On the certified 5,000-state prefix the orbit shows 1,674 of the 6,447 windows of P_4^105(7), and all its 4-step windows mod 7 lie in P_4^105(7).
 
-Exploratory runs not in CI: M = 147 and M = 231 give 6,448 for (7, 4), the same as M = 21; at k = 5, M = 21 gives 35,383 and M = 105 gives 35,377.
+Exploratory runs not in CI [computed, confirmed by the review T-0029]: M = 147 and M = 231 give 6,448 for (7, 4), the same as M = 21; at k = 5, M = 21 gives 35,383 and M = 105 gives 35,377.
 
 ## Proof of claim 2
 
