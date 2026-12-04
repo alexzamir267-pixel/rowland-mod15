@@ -16,7 +16,7 @@ Notation as in `paper/residue-windows.md` and `lift/NOTE.md`: c_1 = 5, c_(k+1) =
 
 The proof of Proposition 7b (`lift/NOTE.md`) works verbatim. Let c be a state with m | c and c' ≡ 4 (mod m). Since c ≥ 5 is odd and m | c, the least divisor ≥ 2 of c is at most m, so 3 ≤ lpf(c) ≤ m and c' - c = lpf(c) - 1 lies in [2, m - 1]; it is ≡ 4 (mod m), so lpf(c) = 5. Then 5 | c, 3 ∤ c, c ≡ 2 (mod 3), c' = c + 4 ≡ 0 (mod 3), c'' = c + 6 ≡ 6 (mod m) and c'' ≡ 1 (mod 5). With q = lpf(c''), 5 ∤ q, so c''' = c'' + q - 1 ≢ 0 (mod 5). If c''' ≡ 0 and c'''' ≡ 4 (mod m), the first step applied to c''' gives lpf(c''') = 5, a contradiction. ∎
 
-Primality of m is not used. For m = 5 the statement fails as written for the forced residue (c_1, c_2, c_3 = 5, 9, 11 and 11 ≢ 6 mod 5), which is the negative control `lean/checks/WrongWindow.lean`.
+Primality of m is not used. For m = 5 the Lean remainder equality c (k + 2) % m = 6 fails because 6 is not reduced mod 5 (c_1, c_2, c_3 = 5, 9, 11 has 11 % 5 = 1 ≠ 6, although 11 ≡ 6 mod 5 as a congruence); this is the negative control `lean/checks/WrongWindow.lean`. (Corrected after the review T-0031, which found that an earlier wording claimed 11 ≢ 6 mod 5.)
 
 ## Method of claims 2 to 4
 
