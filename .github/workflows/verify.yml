@@ -72,6 +72,10 @@ jobs:
         run: |
           python3 admissible/check_t0058.py
           if python3 admissible/check_t0058.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Projections that keep the claim-27 windows (T-0064)
+        run: |
+          python3 admissible/check_t0064.py
+          if python3 admissible/check_t0064.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Length-5 windows for m = 5, 9 (T-0044)
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9

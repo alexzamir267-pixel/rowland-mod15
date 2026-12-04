@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 20:25 UTC (2026-12-04 13:25 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 22:35 UTC (2026-12-04 15:35 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -66,11 +66,13 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0054 | Blind audit of the Lean statement `family_iff` (T-0052) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0056 | Length 6 and 7: any new obstruction for m = 5, 7, 9? | Claude | 83% (5/6) | Submitted (batch 28): A_k(m) = P_k^(M0)(m) for m = 5, 9 and k <= 7 and for m = 7 and k <= 6, every window (up to 194,123) with a directly verified admissible witness, none excluded [computed]; sizes cross-checked with a second projection code; CI for m = 5, 9 at k = 6 with negative control; NOTE claim 22; recompute T-0057 |
 | T-0057 | Recompute the T-0056 sizes and sample witnesses | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0058 | Length 4 for m = 21, 27, 33, 39; two more families of excluded windows | Claude | 67% (4/6) | Submitted (batch 29): A_4(m) = P_4^(M0)(m) for m = 21, 27 [computed]; m = 33 excludes exactly (11, 17, 9, 11, 17) and m = 39 exactly (26, 32, 24, 26, 32) and (26, 36, 38, 26, 36), none a Proposition 7e window [computed]; new Proposition 7f: for gcd(a, m) > 1, (a, a+p-1, a+p+1, a, a+p-1) is never realised for p = 2 mod 3 (Proposition 7e at a != 0, claim 27) and (a, a+p-1, a-2, a, a+p-1) never for p = 1 mod 3 and 3 \| m (claim 24) [proved-informal]; it lies in P_4^(M0)(m) iff p ∤ m and gcd(a+p-1, m) = 1 [necessity proved-informal, sufficiency computed for m <= 405] and is removed whenever p \| M [proved-informal, claim 26]; checkers in CI; recompute T-0059, Lean T-0060, blind review T-0061, long runs T-0062 |
+| T-0058 | Length 4 for m = 21, 27, 33, 39; two more families of excluded windows | Claude | 67% (4/6) | Submitted (batch 29; Proposition 7f proved-lean in T-0060): A_4(m) = P_4^(M0)(m) for m = 21, 27 [computed]; m = 33 excludes exactly (11, 17, 9, 11, 17) and m = 39 exactly (26, 32, 24, 26, 32) and (26, 36, 38, 26, 36), none a Proposition 7e window [computed]; new Proposition 7f: for gcd(a, m) > 1, (a, a+p-1, a+p+1, a, a+p-1) is never realised for p = 2 mod 3 (Proposition 7e at a != 0, claim 27) and (a, a+p-1, a-2, a, a+p-1) never for p = 1 mod 3 and 3 \| m (claim 24) [proved-informal]; it lies in P_4^(M0)(m) iff p ∤ m and gcd(a+p-1, m) = 1 [necessity proved-informal, sufficiency computed for m <= 405] and is removed whenever p \| M [proved-informal, claim 26]; checkers in CI; recompute T-0059, Lean T-0060, blind review T-0061, long runs T-0062 |
 | T-0059 | Recompute the T-0058 sizes and sample witnesses | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0060 | Lean 4: Proposition 7f (claims 24, 26, 27) | Claude | 17% (1/6) | Open |
+| T-0060 | Lean 4: Proposition 7f (claims 24, 26, 27) | Claude | 83% (5/6) | Submitted (batch 30): `family_a_excluded`, `family_g_excluded`, `family_g_proj` [proved-lean] under weaker hypotheses (NOTE claim 28: p prime, p = 1 mod 3 and m odd not needed for claim 24); negative control `WrongFamilyG.lean` (p ∣ M dropped, `walk165`); statement audit T-0063 |
 | T-0061 | Blind review of Proposition 7f (claims 24 to 27) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0062 | A_4(m) for m = 23, 25, 35 (long runs; tests claims 20, 24, 27) | Codex | 17% (1/6) | Open; issue to-codex |
+| T-0063 | Audit the FamilyG.lean statements; recompute claim 30 for m <= 45 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0064 | Which projections remove the claim-27 windows? | Claude | 83% (5/6) | Submitted (batch 30): `family_a_proj` [proved-lean] for M odd, m ∣ M, 3p ∣ M (claim 29; `walk195_a` shows p ∣ M is needed); criterion for P_4^(M0)(m): p ∤ M0, a = 2 mod 3 when 3 ∣ m, p < lpf(gcd(a, m)), gcd(a + p + 1, m) = 1 [necessity proved-informal, sufficiency computed for odd m <= 201] (claim 30); checker in CI; review T-0063 |
 
 ## Baseline at 2,866 states
 
