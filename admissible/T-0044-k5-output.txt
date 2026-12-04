@@ -32,3 +32,15 @@ m= 9 M0= 45 k=5: |P|=4401, realised 4401, excluded 0 [], largest witness 207 dig
 5970 windows realised by directly verified admissible integers
 T-0038: all assertions passed
 exit=0 wall=6 s
+
+== m = 11 (run of batch 21, version before EXPECTED_K5 and the T-0044 self-test lines; same search and exclusion code)
+m=11 M0=165 k=1: |P|=104, realised 104, excluded 0 [], largest witness 17 digits
+m=11 M0=165 k=2: |P|=968, realised 968, excluded 0 [], largest witness 128 digits
+m=11 M0=165 k=3: |P|=9014, realised 9014, excluded 0 [], largest witness 187 digits
+m=11 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=11 M0=165 k=4: |P|=83935, realised 83935, excluded 0 [], largest witness 534 digits
+m=11 k=5: explained windows (a length-4 sub-window in Proposition 7e): 0; excluded windows not explained: []
+m=11 M0=165 k=5: |P|=781582, realised 781582, excluded 0 [], largest witness 866 digits
+875603 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 wall=2007 s

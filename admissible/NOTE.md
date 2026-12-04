@@ -136,9 +136,10 @@ Call a window of length 5 explained if its first or its last length-4 sub-window
 | 5 | 15 | 2,718 | 0 | 2,718 | 73 digits |
 | 7 | 105 | 35,377 | 0 | 35,377 | 161 digits |
 | 9 | 45 | 4,401 | 0 | 4,401 | 207 digits |
+| 11 | 165 | 781,582 | 0 | 781,582 | 866 digits (claim 15) |
 
    F(m) has no window in P_4^(M0)(m) for these m (claim 12), so no length-5 window is explained, and none is excluded: at length 5 no new obstruction appears for m <= 9. Separate check for m = 5 [computed]: the admissible c <= 10^6 realise 2,249 distinct length-5 windows mod 5, all in P_5^15(5) (Claude, scratch script, own sieve). The value 35,377 = |P_5^105(7)| agrees with the independent Codex recomputation for T-0033 (PR #37, |B_5|).
-15. **[open]** m = 11 and 13. By the counting method of `reviews/T-0043.md` (PR #41), |P_5^165(11)| = 781,582 and |P_5^195(13)| = 2,461,885 [computed]. The checker did not finish k = 5 for these moduli within one run (m = 11 was still searching witnesses after 25 minutes; m = 13 needs about 2.4 GB just for the projected sets). Moved to T-0046.
+15. **[computed]** m = 11: A_5(11) = P_5^165(11), all 781,582 windows realised by directly verified admissible integers (largest witness 866 digits), none excluded or explained; one core, 2,007 s (about 33 minutes). The size agrees with the counting method of `reviews/T-0043.md` (PR #41). **[open]** m = 13: |P_5^195(13)| = 2,461,885 by the same counting method [computed]; the checker run (about 2.4 GB for the projected sets) did not finish within the session. Moved to T-0046.
 
 Method: `admissible/check_t0038.py --k5 --m=N`, the T-0042 checker with two changes. (a) The feasibility pruning in the witness search no longer assumes at most four steps: it also tests every prime q <= k, because a prime q forbids at most k residues and can only clash when q <= k (for k = 5 this adds q = 5; the CRT construction asserts that no clash is missed, and every witness is still checked directly). (b) At k = 5 the checker computes the explained windows, asserts that they are all excluded, and prints the excluded windows that are not explained. The self test checks the explained-window rule on two windows mod 13. Runtime on one core: 7 s (m = 5), 6 s (m = 9), 106 s (m = 7). CI runs m = 5 and 9, and the negative control `--k5 --m=7 --wrong`. Output: `admissible/T-0044-k5-output.txt`.
 

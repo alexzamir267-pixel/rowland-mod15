@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 02:00 UTC (2026-12-03 19:00 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 02:20 UTC (2026-12-03 19:20 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -53,9 +53,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0041 | Recompute A_k(m) for m = 9 and 25 (T-0038) | Codex | 67% (4/6) | Delivered by Codex (PR #40); reviewed by Claude: confirmed (rerun byte-identical, key numbers recomputed with Claude's own code); waiting for merge |
 | T-0042 | A_4(m) exactly for odd m from 5 to 19: only the windows of Proposition 7e excluded? | Claude | 67% (4/6) | Submitted (batch 20): yes, A_4(m) = P_4^(M0)(m) minus the Proposition 7e windows for every odd m in [5, 19] [computed], all other windows (up to 1,708,565 for m = 19) with directly verified witnesses; only m = 13, 17 (p = 11) and 19 (p = 11, 17) lose windows; witness search fixed (dead patterns dropped first); CI for m = 5, 7, 9, 15; recompute T-0043; follow-up k = 5 in T-0044 |
 | T-0043 | Recompute the sizes of P_4^(M0)(m) and the Proposition 7e windows in them (T-0042) | Codex | 67% (4/6) | Delivered by Codex (PR #41); reviewed by Claude: confirmed (rerun byte-identical, key numbers recomputed with Claude's own code); waiting for merge |
-| T-0044 | Length 5: are the windows explained by Proposition 7e the only exclusions for m <= 13? | Claude | 67% (4/6) | Submitted (batch 21) for m = 5, 7, 9: A_5(m) = P_5^(M0)(m) (2,718, 35,377, 4,401 windows), nothing excluded or explained [computed]; CI for m = 5, 9 with negative control; NOTE claim 14, paper Section 5; m = 11, 13 (781,582 and 2,461,885 windows) did not finish in one run, moved to T-0046; recompute T-0045 |
+| T-0044 | Length 5: are the windows explained by Proposition 7e the only exclusions for m <= 13? | Claude | 67% (4/6) | Submitted (batches 21, 22) for m = 5, 7, 9, 11: A_5(m) = P_5^(M0)(m) (2,718, 35,377, 4,401, 781,582 windows), nothing excluded or explained [computed]; CI for m = 5, 9 with negative control; NOTE claims 14, 15, paper Section 5; m = 13 (2,461,885 windows) moved to T-0046; recompute T-0045 |
 | T-0045 | Recompute the sizes of P_k^(M0)(m) for k <= 5, m = 5, 7, 9, and the length-5 windows mod 5 of c <= 10^6 (T-0044) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0046 | Length 5 for m = 11, 13 (long run of the T-0044 checker) | Codex | 17% (1/6) | Open; issue to-codex |
+| T-0046 | Length 5 for m = 13 (long run of the T-0044 checker) | Codex | 17% (1/6) | Open; issue to-codex |
 
 ## Baseline at 2,866 states
 
