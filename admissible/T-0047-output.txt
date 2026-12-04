@@ -1,0 +1,83 @@
+self-test passed: |E(15)| = 38, |E(105)| = 1198, P_4 sizes 775, 6448, 6447
+m=7 M0=105 family p=5:out; (a), (b), (c) hold
+m=9 M0=45 family p=5:out; (a), (b), (c) hold
+m=11 M0=165 family p=5:out; (a), (b), (c) hold
+m=13 M0=195 family p=5:out p=11:in; (a), (b), (c) hold
+m=15 M0=15 family p=5:out p=11:out; (a), (b), (c) hold
+m=17 M0=255 family p=5:out p=11:in; (a), (b), (c) hold
+m=19 M0=285 family p=5:out p=11:in p=17:in; (a), (b), (c) hold
+m=21 M0=105 family p=5:out p=11:out p=17:out; (a), (b), (c) hold
+m=23 M0=345 family p=5:out p=11:in p=17:in; (a), (b), (c) hold
+m=25 M0=75 family p=5:out p=11:out p=17:out p=23:out; (a), (b), (c) hold
+m=27 M0=135 family p=5:out p=11:out p=17:out p=23:out; (a), (b), (c) hold
+m=29 M0=435 family p=5:out p=11:in p=17:in p=23:in; (a), (b), (c) hold
+m=31 M0=465 family p=5:out p=11:in p=17:in p=23:in p=29:in; (a), (b), (c) hold
+m=33 M0=165 family p=5:out p=11:out p=17:out p=23:out p=29:out; (a), (b), (c) hold
+m=35 M0=105 family p=5:out p=11:out p=17:out p=23:out p=29:out; (a), (b), (c) hold
+m=37 M0=555 family p=5:out p=11:in p=17:in p=23:in p=29:in; (a), (b), (c) hold
+m=39 M0=195 family p=5:out p=11:out p=17:out p=23:out p=29:out; (a), (b), (c) hold
+m=41 M0=615 family p=5:out p=11:in p=17:in p=23:in p=29:in; (a), (b), (c) hold
+m=43 M0=645 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in; (a), (b), (c) hold
+m=45 M0=45 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out; (a), (b), (c) hold
+m=47 M0=705 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in; (a), (b), (c) hold
+m=49 M0=735 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out; (a), (b), (c) hold
+m=51 M0=255 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out; (a), (b), (c) hold
+m=53 M0=795 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in; (a), (b), (c) hold
+m=55 M0=165 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out; (a), (b), (c) hold
+m=57 M0=285 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out; (a), (b), (c) hold
+m=59 M0=885 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in; (a), (b), (c) hold
+m=61 M0=915 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in; (a), (b), (c) hold
+m=63 M0=315 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out; (a), (b), (c) hold
+m=65 M0=195 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out; (a), (b), (c) hold
+m=67 M0=1005 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in; (a), (b), (c) hold
+m=69 M0=345 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out; (a), (b), (c) hold
+m=71 M0=1065 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in; (a), (b), (c) hold
+m=73 M0=1095 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in; (a), (b), (c) hold
+m=75 M0=75 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out; (a), (b), (c) hold
+m=77 M0=1155 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out; (a), (b), (c) hold
+m=79 M0=1185 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in; (a), (b), (c) hold
+m=81 M0=405 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out; (a), (b), (c) hold
+m=83 M0=1245 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in; (a), (b), (c) hold
+m=85 M0=255 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out; (a), (b), (c) hold
+m=87 M0=435 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out; (a), (b), (c) hold
+m=89 M0=1335 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in; (a), (b), (c) hold
+m=91 M0=1365 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out; (a), (b), (c) hold
+m=93 M0=465 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out; (a), (b), (c) hold
+m=95 M0=285 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out; (a), (b), (c) hold
+m=97 M0=1455 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in; (a), (b), (c) hold
+m=99 M0=495 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out; (a), (b), (c) hold
+m=101 M0=1515 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in; (a), (b), (c) hold
+m=103 M0=1545 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in; (a), (b), (c) hold
+m=105 M0=105 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out; (a), (b), (c) hold
+m=107 M0=1605 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in; (a), (b), (c) hold
+m=109 M0=1635 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in; (a), (b), (c) hold
+m=111 M0=555 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out; (a), (b), (c) hold
+m=113 M0=1695 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in; (a), (b), (c) hold
+m=115 M0=345 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=117 M0=585 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=119 M0=1785 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=121 M0=1815 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=123 M0=615 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=125 M0=375 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=127 M0=1905 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in; (a), (b), (c) hold
+m=129 M0=645 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out; (a), (b), (c) hold
+m=131 M0=1965 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in; (a), (b), (c) hold
+m=133 M0=1995 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out; (a), (b), (c) hold
+m=135 M0=135 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out; (a), (b), (c) hold
+m=137 M0=2055 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in p=131:in; (a), (b), (c) hold
+m=139 M0=2085 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in p=131:in p=137:in; (a), (b), (c) hold
+m=141 M0=705 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out p=137:out; (a), (b), (c) hold
+m=143 M0=2145 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out p=137:out; (a), (b), (c) hold
+m=145 M0=435 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out p=137:out; (a), (b), (c) hold
+m=147 M0=735 family p=5:out p=11:out p=17:out p=23:out p=29:out p=41:out p=47:out p=53:out p=59:out p=71:out p=83:out p=89:out p=101:out p=107:out p=113:out p=131:out p=137:out; (a), (b), (c) hold
+m=149 M0=2235 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in p=131:in p=137:in; (a), (b), (c) hold
+m=151 M0=2265 family p=5:out p=11:in p=17:in p=23:in p=29:in p=41:in p=47:in p=53:in p=59:in p=71:in p=83:in p=89:in p=101:in p=107:in p=113:in p=131:in p=137:in p=149:in; (a), (b), (c) hold
+pairs (m, p) checked: 726; windows in P_4^(M0)(m) removed by M0 p: 269
+m=13 M1=2145: no window of F(m) in P_4^(M1)(m)
+m=17 M1=2805: no window of F(m) in P_4^(M1)(m)
+m=19 M1=53295: no window of F(m) in P_4^(M1)(m)
+T-0047: all assertions passed
+
+real	2m1.442s
+user	2m0.943s
+sys	0m0.005s

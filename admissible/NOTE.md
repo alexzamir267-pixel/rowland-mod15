@@ -115,7 +115,7 @@ Let M0 = lcm(15, m) and let F(m) be the set of windows (0, p - 1, p + 1, 0, p - 
 | 19 | 285 | 1,708,565 | (0, 10, 12, 0, 10), (0, 16, 18, 0, 16) | 1,708,563 |
 
    Every window outside F(m) has a directly verified admissible witness (up to 1,862 digits), and every window of F(m) in P_4^(M0)(m) is excluded both by the exact test of the checker and by Proposition 7e [proved-lean, `family_excluded`]. So for these m every window of P_4^(M0)(m) that no admissible integer realises is a window of Proposition 7e; no other obstruction occurs at length 4. The windows of F(m) with p = 5 are already outside P_4^(M0)(m) because 5 divides M0 (Proposition 7c); the ones that remain are those with p = 11 or 17, which do not divide M0. The rows m = 11 and 13 repeat claim 7 with a separate program.
-13. **[proved-informal, from 12 and `edge_proj`]** For these m, every odd multiple M of M0 gives P_4^M(m) between A_4(m) and P_4^(M0)(m), so the most any larger projection can remove is F(m) (at most two windows). Whether the projection from M0 times the primes p < m with p = 2 (mod 3) removes all of F(m) was checked only for m = 13 (claim 7).
+13. **[proved-informal, from 12 and `edge_proj`]** For these m, every odd multiple M of M0 gives P_4^M(m) between A_4(m) and P_4^(M0)(m), so the most any larger projection can remove is F(m) (at most two windows). Whether the projection from M0 times the primes p < m with p = 2 (mod 3) removes all of F(m) was checked only for m = 13 (claim 7). Answered in claims 17 to 19 (T-0047): yes, for every odd multiple of M1.
 
 Method: `admissible/check_t0038.py --k4 --m=N`, the T-0038 checker with one change. Before the depth-first witness search, it now drops the least-prime-factor patterns that fail the exact test at some prime q <= m; such patterns cannot give a witness. Without this, the shared search budget ran out on dead patterns: for m = 11 and k = 4 five windows were left unresolved, for example (6, 10, 3, 7, 0), whose steps all have class 5 mod 11 and need four primes = 16 (mod 33); it is realised with least prime factors 181, 313, 379, 577. The exclusion side and the direct verification of each witness are unchanged, so the claims of T-0038 are unaffected; the CI mode was rerun with the same counts. The checker asserts the k = 4 sizes and that the excluded set equals F(m) intersected with P_4^(M0)(m) for each m in the table. Runtime on one core: under 15 s for m = 5, 7, 9, 15 (in CI, with the negative control `--wrong`); about 1, 3, 13 and 32 minutes for m = 11, 13, 17, 19. Output: `admissible/T-0042-k4-output.txt`.
 
@@ -147,4 +147,27 @@ Method: `admissible/check_t0038.py --k5 --m=N`, the T-0042 checker with two chan
 python3 admissible/check_t0038.py --k5 --m=5 --m=9   # CI, last line: T-0038: all assertions passed
 python3 admissible/check_t0038.py --k5 --m=7         # about 2 minutes
 python3 admissible/check_t0038.py --k5 --m=7 --wrong # must fail
+```
+
+## Which projections remove the windows of Proposition 7e (T-0047)
+
+Claim 16 is reserved for the m = 13 result of T-0046. For a prime p >= 5 with p = 2 (mod 3) and an odd m >= p + 2, write w_p(m) = (0, p - 1, p + 1, 0, p - 1) mod m, and call p free for m if p does not divide M0 = lcm(15, m).
+
+17. **[computed]** For every odd m with 7 <= m <= 151 and every such p (726 pairs):
+    - w_p(m) lies in P_4^(M0)(m) if and only if p is free, 3 does not divide m and p < lpf(m) (269 pairs). The other cases are immediate: for 3 | m the residue p - 1 = 1 (mod 3) is not admissible, and when m | c the least prime factor of c is at most lpf(m), so a step of p - 1 from residue 0 needs p <= lpf(m).
+    - w_p(m) lies neither in P_4^(M0 p)(m) nor in P_4^(L)(m), L = lcm(3p, m).
+    - If w_p(m) lies in P_4^(M0)(m), it also lies in P_4^(M0 p')(m) for every other free prime p'. So each window of Proposition 7e is removed by its own prime and by no other free prime.
+    - For m = 13, 17, 19 and M1 = M0 times the free primes of the family (M1 = 2,145, 2,805, 53,295), no window of F(m) lies in P_4^(M1)(m).
+18. **[proved-informal]** Let p >= 5 be a prime with p = 2 (mod 3), m odd with m >= p + 2, and M an odd multiple of lcm(3p, m). Then w_p(m) is not in P_4^M(m).
+    *Proof.* Step rule: let r = 0 (mod m) and let (r, s) be an edge of E(M) with s = r + p - 1 (mod m). Since m divides r and M, m divides g = gcd(r, M), so g > 1 and s = r + q - 1 (mod M) for a prime q with q <= q0 = lpf(g) <= lpf(m) <= m. Then q = p (mod m) and 3 <= q <= m, p < m give q = p. As p divides M, p is not one of the primes below q0 that do not divide M, so p = q0: p divides r, and 3 does not divide g, so 3 does not divide r and r = 2 (mod 3) (residues = 1 (mod 3) have no successors since 3 | M).
+    Suppose (r0, ..., r4) is a walk of E(M) that reduces to w_p(m). By the step rule p | r0 and r0 = 2 (mod 3), so r1 = r0 + p - 1 = 0 (mod 3). Then 3 divides gcd(r1, M), its least prime is 3, and r1 has the single successor r2 = r1 + 2 = r0 + p + 1, so r2 = 1 (mod p). The next step is r3 = r2 + u - 1 (mod M) where u is a unit mod M or a prime other than p (the least prime of gcd(r2, M) divides r2 = 1 (mod p), and the other allowed primes do not divide M). In both cases p does not divide u, so r3 = u (mod p) is not 0. But r3 = 0 and r4 = r3 + p - 1 (mod m), so the step rule gives p | r3, a contradiction. ∎
+    This is the proof of Proposition 7e run inside E(M); it uses 3 | M for the middle step and p | M for the last one. The checker confirms it for M = M0 p and M = L in the range of claim 17.
+19. **[proved-informal, from claims 12, 18 and `edge_proj`]** For every odd m with 5 <= m <= 19 and every odd multiple M of M1, P_4^M(m) = A_4(m). Indeed A_4(m) ⊆ P_4^M(m) ⊆ P_4^(M0)(m) (`edge_proj`), P_4^(M0)(m) minus A_4(m) is F(m) by claim 12, and claim 18 removes every window of F(m) because each prime of F(m) divides M. (For m <= 11 and m = 15 already M0 works, since F(m) has no window in P_4^(M0)(m).) This answers the question of claim 13: the projection from M1 removes all of F(m). Among the projections from M0 p' with one free prime p', only p' = p removes w_p(m) (claim 17); whether some other multiple of M0 not divisible by p removes it is not decided here.
+
+Method: `admissible/check_t0047.py`, written from the definition of E(M) in the paper without the T-0038 checker. It decides membership of a single window in P_4^M(m) by following the sets of lifts mod M layer by layer, and only lists the successors in the required residue class mod m. Self test: |E(15)| = 38, |E(105)| = 1,198, |P_4^15(5)| = 775, |P_4^21(7)| = 6,448, |P_4^105(7)| = 6,447, Proposition 7b, and an orbit window. Outside CI, its projection code also gives |P_4^(M0)(m)| = 83,935, 217,135 and 930,546 for m = 11, 13, 17, as in claim 12. Runtime on one core: under a second for m <= 45 (CI), about 2 minutes for m <= 151. Negative control `--wrong` (it negates the rule of the first item of claim 17). Output: `admissible/T-0047-output.txt`.
+
+```sh
+python3 admissible/check_t0047.py              # CI, last line: T-0047: all assertions passed
+python3 admissible/check_t0047.py --mmax=151   # claim 17 in full, about 2 minutes
+python3 admissible/check_t0047.py --wrong      # must fail
 ```
