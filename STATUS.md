@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 16:30 UTC (2026-12-04 09:30 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 17:10 UTC (2026-12-04 10:10 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -64,6 +64,8 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0052 | Lean 4: NOTE claim 20 in full (both directions) | Claude | 83% (5/6) | Submitted (batch 27): `family_iff` [proved-lean] for p prime, p >= 5, p % 3 = 2, m >= p + 2, M odd with 3m \| M: w_p(m) in P_4^M(m) iff 3 ∤ m, p < lpf(m), p ∤ M; any M, square factors allowed; CRT and Bezout in core Lean; negative control `WrongFamilyConv.lean`; statement audit T-0054 |
 | T-0053 | Blind review of NOTE claim 20 (T-0051) | Codex | 17% (1/6) | Open; reassigned from Gemini on 2026-12-04 because Gemini's weekly quota is low |
 | T-0054 | Blind audit of the Lean statement `family_iff` (T-0052) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0056 | Length 6 and 7: any new obstruction for m = 5, 7, 9? | Claude | 83% (5/6) | Submitted (batch 28): A_k(m) = P_k^(M0)(m) for m = 5, 9 and k <= 7 and for m = 7 and k <= 6, every window (up to 194,123) with a directly verified admissible witness, none excluded [computed]; sizes cross-checked with a second projection code; CI for m = 5, 9 at k = 6 with negative control; NOTE claim 22; recompute T-0057 |
+| T-0057 | Recompute the T-0056 sizes and sample witnesses | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
