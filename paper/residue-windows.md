@@ -103,6 +103,8 @@ Below length 4 no such window exists for small moduli: for every odd m with 5 �
 
 At length 4 the windows of Proposition 7e are the only obstruction for small moduli: for every odd m with 5 ≤ m ≤ 19, A₄(m) is P₄^M(m), M = lcm(15, m), minus the windows of Proposition 7e [computed: `admissible/check_t0038.py --k4 --m=N`, task T-0042; in CI for m = 5, 7, 9, 15]. Only m = 13, 17 (one window, p = 11) and m = 19 (two windows, p = 11 and 17) lose anything; the windows with p = 5 are already outside P₄^M(m) because 5 divides M. The sizes |P₄^M(m)| run from 775 (m = 5) to 1,708,565 (m = 19); they are in `admissible/NOTE.md`, claim 12.
 
+At length 5 no new obstruction appears for m = 5, 7, 9: A₅(m) = P₅^M(m), M = lcm(15, m), with 2,718, 35,377 and 4,401 windows, all realised by directly verified admissible integers [computed: `admissible/check_t0038.py --k5 --m=N`, task T-0044; in CI for m = 5, 9; claim 14 of `admissible/NOTE.md`]. The moduli 11 and 13, where |P₅^M(m)| is 781,582 and 2,461,885, are open (task T-0046).
+
 ## 6. Modulo 105
 
 **Computation 8** [proved-lean: `observed_105_1` in `lean/RowlandMod15/ObsC.lean`; also computed(N=2,866 states) by `mod105/check_mod105.py`]. The certified prefix exhibits 688 of the 1,198 edges of E(105).

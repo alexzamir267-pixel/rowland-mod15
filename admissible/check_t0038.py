@@ -27,6 +27,8 @@ the other checkers.  Run with assertions on.
   python3 admissible/check_t0038.py --wrong    # negative control, must fail
   python3 admissible/check_t0038.py --k4 --m=N # k <= 4 for one modulus (T-0042; CI runs m = 5, 7, 9, 15;
                                                # m = 11, 13, 17, 19 take about 1, 3, 13, 32 minutes)
+  python3 admissible/check_t0038.py --k5 --m=N # k <= 5 for one modulus (T-0044; CI runs m = 5, 9;
+                                               # m = 7 takes about 2 minutes, m = 11, 13 see NOTE)
 """
 import sys
 from math import gcd
@@ -246,12 +248,13 @@ def crt_witness(m, r0, ps):
 
 
 def feasible(m, r0, ps):
-    """The conditions of crt_witness can only clash at 2, 3, at the primes of m and
-    at the chosen primes: any other prime q >= 5 forbids at most len(ps) <= 4
-    residues and forces none."""
-    assert len(ps) <= 4
+    """The conditions of crt_witness can only clash at 2, 3, at the primes of m,
+    at the chosen primes and at the primes q <= len(ps): any other prime q forbids
+    at most len(ps) < q residues and forces none.  (T-0044: for k = 5 this adds
+    q = 5; before, len(ps) <= 4 was asserted.)"""
     s = _sums(ps)
-    for q in {2, 3} | set(prime_factors(m)) | set(ps):
+    small = {q for q in PR if q <= len(ps)}
+    for q in {2, 3} | small | set(prime_factors(m)) | set(ps):
         if _residue(q, m, r0, ps, s) is None:
             return False
     return True
@@ -309,6 +312,12 @@ def family_windows(m):
     return {(0, p - 1, p + 1, 0, p - 1) for p in range(5, m - 1) if p % 3 == 2}
 
 
+def explained5(m, P5):
+    """T-0044: length-5 windows whose first or last length-4 sub-window is in F(m)."""
+    fam = family_windows(m)
+    return {w for w in P5 if w[:5] in fam or w[1:] in fam}
+
+
 def self_test():
     assert window_direct(5, 7, 4, 100) == (5, 2, 4, 0, 2)  # 5, 9, 11, 21, 23
     assert window_direct(18923, 7, 2, 1000) == (2, 2, 2)
@@ -323,6 +332,10 @@ def self_test():
     assert excluded(19, (0, 4, 6, 0, 4))
     # and a realised window is not
     assert not excluded(7, (5, 2, 4, 0, 2))
+    # T-0044: explained length-5 windows (prefix or suffix in Proposition 7e)
+    assert explained5(13, {(0, 10, 12, 0, 10, 1), (1, 0, 10, 12, 0, 10), (1, 2, 3, 4, 5, 6)}) == \
+        {(0, 10, 12, 0, 10, 1), (1, 0, 10, 12, 0, 10)}
+    assert excluded(13, (0, 10, 12, 0, 10, 1)) and excluded(13, (1, 0, 10, 12, 0, 10))
 
 
 def run(ms, kmax_of, wrong=False):
@@ -357,6 +370,11 @@ def run(ms, kmax_of, wrong=False):
             assert set(realised) | out == P[k - 1] and not (set(realised) & out)
             big = max(len(str(c)) for c in realised.values())
             summary.append((m, M0, k, len(P[k - 1]), len(realised), sorted(out)))
+            if k == 5:
+                fam5 = explained5(m, P[4])
+                print(f"m={m} k=5: explained windows (a length-4 sub-window in Proposition 7e): "
+                      f"{len(fam5)}; excluded windows not explained: {sorted(out - fam5)}", flush=True)
+                assert fam5 <= out, (m, "an explained window was not excluded")
             if k == 4:
                 fam = family_windows(m) & P[3]
                 print(f"m={m} k=4: Proposition 7e windows in P_4^M0(m): {sorted(fam)}; "
@@ -383,6 +401,11 @@ EXPECTED_K4 = {  # T-0042: m: (|P_4^(M0)(m)|, excluded windows), the latter exac
 }
 
 
+EXPECTED_K5 = {  # T-0044: m: (|P_5^(M0)(m)|, excluded windows); no window is excluded for these m
+    5: (2718, set()), 7: (35377, set()), 9: (4401, set()),
+}
+
+
 def main():
     args = sys.argv[1:]
     self_test()
@@ -390,8 +413,9 @@ def main():
     only = [int(a[4:]) for a in args if a.startswith("--m=")]
     if only:
         ms = only
-    k4 = "--k4" in args
-    if k4:
+    if "--k5" in args:
+        kmax = lambda m: 5  # noqa: E731
+    elif "--k4" in args:
         kmax = lambda m: 4  # noqa: E731
     elif "--full" in args:
         kmax = lambda m: 3  # noqa: E731
@@ -405,6 +429,9 @@ def main():
             n4, out4 = EXPECTED_K4[m]
             assert n == n4 and set(out) == out4 and r == n - len(out4), (m, n, r, out)
             assert set(out) == family_windows(m) & set(out), (m, "an exclusion outside Proposition 7e")
+        if k == 5 and m in EXPECTED_K5:
+            n5, out5 = EXPECTED_K5[m]
+            assert n == n5 and set(out) == out5 and r == n - len(out5), (m, n, r, out)
     print(f"{total} windows realised by directly verified admissible integers")
     print("T-0038: all assertions passed")
 
