@@ -81,3 +81,10 @@ import RowlandMod15
 #print axioms RowlandMod15.family_proj
 #print axioms RowlandMod15.walk195
 #print axioms RowlandMod15.family_proj_needs_p
+#print axioms RowlandMod15.bezout
+#print axioms RowlandMod15.crt_zero_neg_one
+#print axioms RowlandMod15.split
+#print axioms RowlandMod15.family_conv
+#print axioms RowlandMod15.conv_three
+#print axioms RowlandMod15.conv_lpf
+#print axioms RowlandMod15.family_iff
