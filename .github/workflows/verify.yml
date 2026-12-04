@@ -93,5 +93,5 @@ jobs:
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full, the open-row counts and Propositions 7b, 7c and 7e (T-0008 to T-0039)
+      - name: Lean proofs of Lemma 1, the window bounds and sizes, the certified prefix, Theorems 5 to 7 in full, the open-row counts and Propositions 7b, 7c and 7e (T-0008 to T-0052)
         run: bash lean/checks/run.sh
