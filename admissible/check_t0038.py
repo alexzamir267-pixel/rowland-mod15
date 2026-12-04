@@ -26,7 +26,8 @@ the other checkers.  Run with assertions on.
   python3 admissible/check_t0038.py --full     # k <= 3 for every odd m in [5, 35] (minutes)
   python3 admissible/check_t0038.py --wrong    # negative control, must fail
   python3 admissible/check_t0038.py --k4 --m=N # k <= 4 for one modulus (T-0042; CI runs m = 5, 7, 9, 15;
-                                               # m = 11, 13, 17, 19 take about 1, 3, 13, 32 minutes)
+                                               # m = 11, 13, 17, 19 take about 1, 3, 13, 32 minutes;
+                                               # T-0058: CI runs m = 21; m = 25, 27, 33, 39 see NOTE)
   python3 admissible/check_t0038.py --k5 --m=N # k <= 5 for one modulus (T-0044; CI runs m = 5, 9;
                                                # m = 7 takes about 2 minutes, m = 11, 13 see NOTE)
   python3 admissible/check_t0038.py --k=N --m=N  # k <= N for one modulus (T-0056; CI runs k = 6 for
@@ -314,6 +315,40 @@ def family_windows(m):
     return {(0, p - 1, p + 1, 0, p - 1) for p in range(5, m - 1) if p % 3 == 2}
 
 
+def family_g_windows(m):
+    """T-0058, NOTE claim 24: (a, a + p - 1, a - 2, a, a + p - 1) mod m for 3 | m, p >= 7 prime,
+    p = 1 (mod 3), a = 2 (mod 3), gcd(a, m) > 1 with every prime factor of gcd(a, m) above p."""
+    if m % 3:
+        return set()
+    out = set()
+    for p in PR:
+        if p >= m:
+            break
+        if p < 7 or p % 3 != 1:
+            continue
+        for a in range(m):
+            g = gcd(a, m)
+            if a % 3 == 2 and g > 1 and min(prime_factors(g)) > p:
+                out.add((a, (a + p - 1) % m, (a - 2) % m, a, (a + p - 1) % m))
+    return out
+
+
+def family_a_windows(m):
+    """T-0058, NOTE claim 27: Proposition 7e moved to a residue a with gcd(a, m) > 1,
+    (a, a + p - 1, a + p + 1, a, a + p - 1) mod m for primes 5 <= p < m with p = 2 (mod 3),
+    and a = 2 (mod 3) when 3 | m (otherwise no admissible c has c = a)."""
+    out = set()
+    for p in PR:
+        if p >= m:
+            break
+        if p < 5 or p % 3 != 2:
+            continue
+        for a in range(m):
+            if gcd(a, m) > 1 and (m % 3 or a % 3 == 2):
+                out.add((a, (a + p - 1) % m, (a + p + 1) % m, a, (a + p - 1) % m))
+    return out
+
+
 def explained5(m, P5):
     """T-0044: length-5 windows whose first or last length-4 sub-window is in F(m)."""
     fam = family_windows(m)
@@ -332,6 +367,11 @@ def self_test():
     # Proposition 7c/7e windows are excluded by the exact test
     assert excluded(7, (0, 4, 6, 0, 4)) and excluded(13, (0, 10, 12, 0, 10))
     assert excluded(19, (0, 4, 6, 0, 4))
+    # T-0058: the second family (claim 24), m = 33 and 39
+    assert family_g_windows(33) == {(11, 17, 9, 11, 17)} and family_g_windows(39) == {(26, 32, 24, 26, 32)}
+    assert excluded(33, (11, 17, 9, 11, 17)) and excluded(39, (26, 32, 24, 26, 32))
+    assert (26, 36, 38, 26, 36) in family_a_windows(39) and excluded(39, (26, 36, 38, 26, 36))
+    assert {(0, 4, 6, 0, 4), (0, 10, 12, 0, 10)} <= family_windows(13) & family_a_windows(13)
     # and a realised window is not
     assert not excluded(7, (5, 2, 4, 0, 2))
     # T-0044: explained length-5 windows (prefix or suffix in Proposition 7e)
@@ -382,6 +422,14 @@ def run(ms, kmax_of, wrong=False):
                 print(f"m={m} k=4: Proposition 7e windows in P_4^M0(m): {sorted(fam)}; "
                       f"excluded windows outside that family: {sorted(out - fam)}", flush=True)
                 assert fam <= out, (m, "a Proposition 7e window was not excluded")
+                famg = family_g_windows(m) & P[3]
+                print(f"m={m} k=4: claim-24 windows in P_4^M0(m): {sorted(famg)}; "
+                      f"excluded windows outside both families: {sorted(out - fam - famg)}", flush=True)
+                assert famg <= out, (m, "a claim-24 window was not excluded")
+                fama = family_a_windows(m) & P[3]
+                print(f"m={m} k=4: claim-27 windows in P_4^M0(m): {sorted(fama)}; "
+                      f"excluded windows outside the three families: {sorted(out - fam - famg - fama)}", flush=True)
+                assert fama <= out, (m, "a claim-27 window was not excluded")
             total += len(realised)
             print(f"m={m:2d} M0={M0:3d} k={k}: |P|={len(P[k - 1])}, realised {len(realised)}, "
                   f"excluded {len(out)} {sorted(out)[:6]}, largest witness {big} digits", flush=True)
@@ -400,6 +448,11 @@ EXPECTED_K4 = {  # T-0042: m: (|P_4^(M0)(m)|, excluded windows), the latter exac
     13: (217135, {(0, 10, 12, 0, 10)}), 15: (2635, set()),
     17: (930546, {(0, 10, 12, 0, 10)}),
     19: (1708565, {(0, 10, 12, 0, 10), (0, 16, 18, 0, 16)}),
+    # T-0058: m = 21, 25, 27 nothing excluded; m = 33 one window of the second family (claim 24)
+    21: (19280, set()), 27: (166941, set()),
+    33: (222208, {(11, 17, 9, 11, 17)}),
+    # m = 39: one window of claim 24 and one of claim 27 (Proposition 7e moved to a = 26)
+    39: (551131, {(26, 32, 24, 26, 32), (26, 36, 38, 26, 36)}),
 }
 
 
@@ -435,13 +488,17 @@ def main():
     exp67 = dict(EXPECTED_K67)
     if "--wrong" in args:
         exp67[5, 6] += 1  # T-0056 negative control: --k=6 --m=5 --wrong must fail here
+    exp4 = dict(EXPECTED_K4)
+    if "--wrong" in args:
+        exp4[21] = (19281, set())  # T-0058 negative control: --k4 --m=21 --wrong must fail here
     for m, M0, k, n, r, out in summary:
         if (m, k) in EXPECTED_CI:
             assert n == EXPECTED_CI[m, k] and r == n and not out, (m, k, n, r)
-        if k == 4 and m in EXPECTED_K4:
-            n4, out4 = EXPECTED_K4[m]
+        if k == 4 and m in exp4:
+            n4, out4 = exp4[m]
             assert n == n4 and set(out) == out4 and r == n - len(out4), (m, n, r, out)
-            assert set(out) == family_windows(m) & set(out), (m, "an exclusion outside Proposition 7e")
+            assert set(out) <= family_windows(m) | family_g_windows(m) | family_a_windows(m), (
+                m, "an exclusion outside the three families")
         if k == 5 and m in EXPECTED_K5:
             n5, out5 = EXPECTED_K5[m]
             assert n == n5 and set(out) == out5 and r == n - len(out5), (m, n, r, out)

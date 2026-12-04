@@ -1,0 +1,130 @@
+# T-0058 output (Claude, 2026-12-04), one core each
+
+## python3 admissible/check_t0038.py --k4 --m=21
+m=21 M0=105 k=1: |P|=81, realised 81, excluded 0 [], largest witness 25 digits
+m=21 M0=105 k=2: |P|=505, realised 505, excluded 0 [], largest witness 49 digits
+m=21 M0=105 k=3: |P|=3116, realised 3116, excluded 0 [], largest witness 188 digits
+m=21 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=21 M0=105 k=4: |P|=19280, realised 19280, excluded 0 [], largest witness 253 digits
+22982 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+
+real	0m23.090s
+user	0m22.846s
+sys	0m0.032s
+
+## python3 admissible/check_t0038.py --k4 --m=27 --m=33 (checker with the claim-24 family)
+m=27 M0=135 k=1: |P|=171, realised 171, excluded 0 [], largest witness 46 digits
+m=27 M0=135 k=2: |P|=1701, realised 1701, excluded 0 [], largest witness 100 digits
+m=27 M0=135 k=3: |P|=16848, realised 16848, excluded 0 [], largest witness 420 digits
+m=27 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=27 k=4: claim-24 windows in P_4^M0(m): []; excluded windows outside both families: []
+m=27 M0=135 k=4: |P|=166941, realised 166941, excluded 0 [], largest witness 420 digits
+m=33 M0=165 k=1: |P|=214, realised 214, excluded 0 [], largest witness 73 digits
+m=33 M0=165 k=2: |P|=2172, realised 2172, excluded 0 [], largest witness 128 digits
+m=33 M0=165 k=3: |P|=21963, realised 21963, excluded 0 [], largest witness 455 digits
+m=33 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: [(11, 17, 9, 11, 17)]
+m=33 k=4: claim-24 windows in P_4^M0(m): [(11, 17, 9, 11, 17)]; excluded windows outside both families: []
+m=33 M0=165 k=4: |P|=222208, realised 222207, excluded 1 [(11, 17, 9, 11, 17)], largest witness 507 digits
+432217 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+
+real	10m52.976s
+user	10m16.010s
+sys	0m0.228s
+
+## python3 admissible/check_t0038.py --k4 --m=39 (first run, with the checker before the claim-27 family and the m = 39 row were added)
+m=39 M0=195 k=1: |P|=305, realised 305, excluded 0 [], largest witness 94 digits
+m=39 M0=195 k=2: |P|=3722, realised 3722, excluded 0 [], largest witness 149 digits
+m=39 M0=195 k=3: |P|=45284, realised 45284, excluded 0 [], largest witness 522 digits
+m=39 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: [(26, 32, 24, 26, 32), (26, 36, 38, 26, 36)]
+m=39 k=4: claim-24 windows in P_4^M0(m): [(26, 32, 24, 26, 32)]; excluded windows outside both families: [(26, 36, 38, 26, 36)]
+m=39 M0=195 k=4: |P|=551131, realised 551129, excluded 2 [(26, 32, 24, 26, 32), (26, 36, 38, 26, 36)], largest witness 674 digits
+600440 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+
+real	21m38.691s
+user	21m21.138s
+sys	0m0.422s
+
+## python3 admissible/check_t0038.py --k4 --m=39 (rerun with the final checker: claim-27 family and EXPECTED_K4 row asserted)
+m=39 M0=195 k=1: |P|=305, realised 305, excluded 0 [], largest witness 94 digits
+m=39 M0=195 k=2: |P|=3722, realised 3722, excluded 0 [], largest witness 149 digits
+m=39 M0=195 k=3: |P|=45284, realised 45284, excluded 0 [], largest witness 522 digits
+m=39 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: [(26, 32, 24, 26, 32), (26, 36, 38, 26, 36)]
+m=39 k=4: claim-24 windows in P_4^M0(m): [(26, 32, 24, 26, 32)]; excluded windows outside both families: [(26, 36, 38, 26, 36)]
+m=39 k=4: claim-27 windows in P_4^M0(m): [(26, 36, 38, 26, 36)]; excluded windows outside the three families: []
+m=39 M0=195 k=4: |P|=551131, realised 551129, excluded 2 [(26, 32, 24, 26, 32), (26, 36, 38, 26, 36)], largest witness 674 digits
+600440 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+
+real	22m11.607s
+user	20m14.362s
+sys	0m0.435s
+
+## python3 admissible/check_t0058.py --mmax=405
+m=33: 1 windows of the family; in P_4^(M0)(m): 1; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=39: 1 windows of the family; in P_4^(M0)(m): 1; e.g. (26, 32, 24, 26, 32) (p = 7)
+m=51: 2 windows of the family; in P_4^(M0)(m): 2; e.g. (17, 23, 15, 17, 23) (p = 7)
+m=57: 2 windows of the family; in P_4^(M0)(m): 2; e.g. (38, 44, 36, 38, 44) (p = 7)
+m=69: 3 windows of the family; in P_4^(M0)(m): 3; e.g. (23, 29, 21, 23, 29) (p = 7)
+m=87: 3 windows of the family; in P_4^(M0)(m): 3; e.g. (29, 35, 27, 29, 35) (p = 7)
+m=93: 3 windows of the family; in P_4^(M0)(m): 3; e.g. (62, 68, 60, 62, 68) (p = 7)
+m=99: 3 windows of the family; in P_4^(M0)(m): 3; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=111: 4 windows of the family; in P_4^(M0)(m): 4; e.g. (74, 80, 72, 74, 80) (p = 7)
+m=117: 3 windows of the family; in P_4^(M0)(m): 3; e.g. (26, 32, 24, 26, 32) (p = 7)
+m=123: 5 windows of the family; in P_4^(M0)(m): 5; e.g. (41, 47, 39, 41, 47) (p = 7)
+m=129: 5 windows of the family; in P_4^(M0)(m): 5; e.g. (86, 92, 84, 86, 92) (p = 7)
+m=141: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (47, 53, 45, 47, 53) (p = 7)
+m=153: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (17, 23, 15, 17, 23) (p = 7)
+m=159: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (53, 59, 51, 53, 59) (p = 7)
+m=165: 4 windows of the family; in P_4^(M0)(m): 3; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=171: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (38, 44, 36, 38, 44) (p = 7)
+m=177: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (59, 65, 57, 59, 65) (p = 7)
+m=183: 6 windows of the family; in P_4^(M0)(m): 6; e.g. (122, 128, 120, 122, 128) (p = 7)
+m=195: 4 windows of the family; in P_4^(M0)(m): 3; e.g. (26, 32, 24, 26, 32) (p = 7)
+m=201: 7 windows of the family; in P_4^(M0)(m): 7; e.g. (134, 140, 132, 134, 140) (p = 7)
+m=207: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (23, 29, 21, 23, 29) (p = 7)
+m=213: 8 windows of the family; in P_4^(M0)(m): 8; e.g. (71, 77, 69, 71, 77) (p = 7)
+m=219: 8 windows of the family; in P_4^(M0)(m): 8; e.g. (146, 152, 144, 146, 152) (p = 7)
+m=231: 6 windows of the family; in P_4^(M0)(m): 0; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=237: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (158, 164, 156, 158, 164) (p = 7)
+m=249: 10 windows of the family; in P_4^(M0)(m): 10; e.g. (83, 89, 81, 83, 89) (p = 7)
+m=255: 8 windows of the family; in P_4^(M0)(m): 6; e.g. (17, 23, 15, 17, 23) (p = 7)
+m=261: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (29, 35, 27, 29, 35) (p = 7)
+m=267: 10 windows of the family; in P_4^(M0)(m): 10; e.g. (89, 95, 87, 89, 95) (p = 7)
+m=273: 6 windows of the family; in P_4^(M0)(m): 0; e.g. (26, 32, 24, 26, 32) (p = 7)
+m=279: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (62, 68, 60, 62, 68) (p = 7)
+m=285: 8 windows of the family; in P_4^(M0)(m): 6; e.g. (38, 44, 36, 38, 44) (p = 7)
+m=291: 10 windows of the family; in P_4^(M0)(m): 10; e.g. (194, 200, 192, 194, 200) (p = 7)
+m=297: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=303: 11 windows of the family; in P_4^(M0)(m): 11; e.g. (101, 107, 99, 101, 107) (p = 7)
+m=309: 11 windows of the family; in P_4^(M0)(m): 11; e.g. (206, 212, 204, 206, 212) (p = 7)
+m=321: 12 windows of the family; in P_4^(M0)(m): 12; e.g. (107, 113, 105, 107, 113) (p = 7)
+m=327: 12 windows of the family; in P_4^(M0)(m): 12; e.g. (218, 224, 216, 218, 224) (p = 7)
+m=333: 12 windows of the family; in P_4^(M0)(m): 12; e.g. (74, 80, 72, 74, 80) (p = 7)
+m=339: 13 windows of the family; in P_4^(M0)(m): 13; e.g. (113, 119, 111, 113, 119) (p = 7)
+m=345: 12 windows of the family; in P_4^(M0)(m): 9; e.g. (23, 29, 21, 23, 29) (p = 7)
+m=351: 9 windows of the family; in P_4^(M0)(m): 9; e.g. (26, 32, 24, 26, 32) (p = 7)
+m=357: 12 windows of the family; in P_4^(M0)(m): 5; e.g. (17, 23, 15, 17, 23) (p = 7)
+m=363: 11 windows of the family; in P_4^(M0)(m): 11; e.g. (11, 17, 9, 11, 17) (p = 7)
+m=369: 15 windows of the family; in P_4^(M0)(m): 15; e.g. (41, 47, 39, 41, 47) (p = 7)
+m=381: 13 windows of the family; in P_4^(M0)(m): 13; e.g. (254, 260, 252, 254, 260) (p = 7)
+m=387: 15 windows of the family; in P_4^(M0)(m): 15; e.g. (86, 92, 84, 86, 92) (p = 7)
+m=393: 14 windows of the family; in P_4^(M0)(m): 14; e.g. (131, 137, 129, 131, 137) (p = 7)
+m=399: 12 windows of the family; in P_4^(M0)(m): 5; e.g. (38, 44, 36, 38, 44) (p = 7)
+m=33: 10989 distinct length-4 windows of admissible c <= 200000, none in the family
+m=39: 13330 distinct length-4 windows of admissible c <= 200000, none in the family
+m=51: 17902 distinct length-4 windows of admissible c <= 200000, none in the family
+family windows checked: 389; in P_4^(M0)(m) and removed only by M0 * p: 354
+family windows not in P_4^(M0)(m) (m, p, a): [(165, 7, 44), (195, 7, 104), (231, 7, 11), (231, 7, 44), (231, 7, 110), (231, 7, 143), (231, 7, 176), (231, 7, 209), (255, 7, 119), (255, 13, 68), (273, 7, 26), (273, 7, 65), (273, 7, 104), (273, 7, 143), (273, 7, 221), (273, 7, 260), (285, 7, 209), (285, 13, 38), (345, 7, 299), (345, 13, 23), (345, 19, 92), (357, 7, 17), (357, 7, 68), (357, 7, 170), (357, 7, 221), (357, 7, 272), (357, 7, 323), (357, 13, 170), (399, 7, 38), (399, 7, 95), (399, 7, 152), (399, 7, 209), (399, 7, 323), (399, 7, 380), (399, 13, 380)]
+T-0058: all assertions passed
+
+real	1m18.385s
+user	0m50.527s
+sys	0m3.087s
+
+## m = 25 (python3 admissible/check_t0038.py --k4 --m=25): unfinished after more than 75 minutes; partial output
+m=25 M0= 75 k=1: |P|=410, realised 410, excluded 0 [], largest witness 58 digits
+m=25 M0= 75 k=2: |P|=6755, realised 6755, excluded 0 [], largest witness 181 digits
+m=25 M0= 75 k=3: |P|=110725, realised 110725, excluded 0 [], largest witness 429 digits

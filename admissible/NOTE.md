@@ -217,3 +217,43 @@ python3 admissible/check_t0038.py --k=7 --m=5 --m=9          # about 9 minutes
 python3 admissible/check_t0038.py --k=6 --m=7                # about 18 minutes
 python3 admissible/check_t0038.py --k=6 --m=5 --wrong        # must fail (perturbed expected size)
 ```
+
+## Length 4 for m = 21, 27, 33, 39 and two more families of excluded windows (T-0058)
+
+23. **[computed]** For m = 21 and 27 and every k <= 4, A_k(m) = P_k^(M0)(m), M0 = lcm(15, m): every window has a directly verified admissible witness and none is excluded. For m = 33, A_k(33) = P_k^165(33) for k <= 3, and A_4(33) = P_4^165(33) minus the single window (11, 17, 9, 11, 17), which the exact test excludes and which is **not** a window of Proposition 7e. No window of Proposition 7e lies in P_4^(M0)(m) for these m, as claim 20 predicts (3 | m for 21, 27, 33). For m = 39, A_k(39) = P_k^195(39) for k <= 3, and A_4(39) = P_4^195(39) minus exactly two windows, (26, 32, 24, 26, 32) (claim 24) and (26, 36, 38, 26, 36) (claim 27); again neither is a window of Proposition 7e as stated (that needs c = 0 (mod m)). **[running]** m = 25 (1,816,775 windows) was still running at the time of this note; it moves to T-0062 if it does not finish.
+
+| m | M0 | k = 4 | excluded | largest witness (k <= 4) | runtime (one core) |
+|---|---|---|---|---|---|
+| 21 | 105 | 19,280 | none | 253 digits | 23 s |
+| 25 | 75 | 1,816,775 | pending | | more than 75 min |
+| 27 | 135 | 166,941 | none | 420 digits | 3.7 min |
+| 33 | 165 | 222,208 | (11, 17, 9, 11, 17) | 507 digits | 6.9 min |
+| 39 | 195 | 551,131 | (26, 32, 24, 26, 32), (26, 36, 38, 26, 36) | 674 digits | 22 min |
+   The k = 4 sizes agree with the second projection code `projections` in `window/check_window.py`, which gives [81, 505, 3,116, 19,280], [410, 6,755, 110,725, 1,816,775], [171, 1,701, 16,848, 166,941], [214, 2,172, 21,963, 222,208] and [305, 3,722, 45,284, 551,131] (m = 39) for k = 1 to 4 [computed]; the k <= 3 sizes for m <= 33 repeat claim 9. Sanity check [computed, Claude, scratch script with its own sieve and trial division]: the admissible c <= 10^6 realise 8,352 distinct windows of length 4 mod 21, 25,670 mod 27 and 27,413 mod 33, all inside the bound sets.
+
+24. **[proved-informal]** (Second family.) Let m be odd with 3 | m, p >= 7 a prime with p = 1 (mod 3), and a a residue mod m with a = 2 (mod 3), gcd(a, m) > 1 and every prime factor of gcd(a, m) larger than p. Then no admissible integer has the window
+
+    g_{p,a}(m) = (a, a + p - 1, a - 2, a, a + p - 1) (mod m).
+
+   Proof. Let l be the least prime factor of gcd(a, m); p < l < m (l = m would make m prime, but 3 | m and l > 7). Write c, c', c'', c''', c'''' for five consecutive states. If c = a (mod m) then l | c and 3 does not divide c, so lpf(c) <= l, and c' - c = lpf(c) - 1 = p - 1 (mod m) gives lpf(c) = p (mod m); both are below m, so lpf(c) = p. Then c' = c + p - 1 = 2 (mod 3), and q = lpf(c') satisfies q - 1 = c'' - c' = -p - 1 (mod m), so q = -p (mod m). Next c'' = a - 2 = 0 (mod 3), so lpf(c'') = 3 and c''' = c'' + 2 = c + p + q. Now c''' = a (mod m) and c'''' - c''' = p - 1 (mod m), so the same argument gives lpf(c''') = p. Hence p divides c''' - c = p + q, so p | q and q = p; then 2p = 0 (mod m), so m | p (m odd), impossible since 3 | m and p >= 7 is prime. The smallest instance is m = 33, p = 7, a = 11, the window of claim 23; for m = 39 it is (26, 32, 24, 26, 32). The structure mirrors Proposition 7e: there the lpf sequence is p, 3, q, p with p = 2 (mod 3); here it is p, q, 3, p with p = 1 (mod 3) (for p = 2 (mod 3), c' = 0 (mod 3) and the second step would be 3).
+
+25. **[necessity proved-informal; sufficiency computed for odd m <= 405, 389 windows]** A window g_{p,a}(m) of claim 24 lies in P_4^(M0)(m) if and only if p does not divide m and gcd(a + p - 1, m) = 1. Necessity: in E(M0) a vertex r = a (mod m) is not a unit (l divides it), so its steps are q0 = lpf(gcd(r, M0)) <= l and the odd primes below q0 not dividing M0; a step of class p (mod m) must then be p itself (both below m), which is not allowed when p | M0, since p does not divide r (p does not divide a because l > p). If a prime r' divides gcd(a + p - 1, m), then r' is neither 3 (a + p - 1 = 2 (mod 3)) nor m (m is not prime), every step from a vertex = a + p - 1 (mod m) uses a prime <= r' < m, and the class -p (mod m) would need the prime m - p, which is even. In the range checked, every window of the family lies in P_4^(M0)(m) for m <= 99 (18 windows, m = 33, 39, 51, 57, 69, 87, 93, 99); the first exceptions are m = 165, 195 (5 divides gcd(a + p - 1, m)) and 231 (7 | m).
+
+26. **[proved-informal; computed for the same range]** If M is odd, m | M, M/m is odd and p | M, then g_{p,a}(m) is not in P_4^M(m). In a walk r_0 -> ... -> r_4 of E(M) with this window, r_0 is not a unit (l divides it) and its steps are primes <= q0 <= l < m, so the first step is the prime p, which requires q0 = p, that is p | r_0; likewise p | r_3. The third step is 3 (3 | r_2, so q0 = 3). The second step adds s - 1 where s is a unit mod M or a prime other than p, so p does not divide s. Then r_3 = r_0 + p + s (mod M) and p | M give p | s, a contradiction. Computed check: every window of the family in P_4^(M0)(m) (354 for odd m <= 405) is removed by the projection from M0 p and kept by the projections M0 r for the first three to six other primes r < m not dividing M0. So, as for Proposition 7e (claims 18 and 20), the prime p must divide the working modulus to see this exclusion.
+
+27. **[proved-informal]** (Proposition 7e at a residue other than 0.) Let m be odd, p a prime with 5 <= p < m and p = 2 (mod 3), and a a residue mod m with gcd(a, m) > 1. Then no admissible integer has the window (a, a + p - 1, a + p + 1, a, a + p - 1) (mod m). For a = 0 this is Proposition 7e. Proof. Let l be the least prime factor of gcd(a, m), so l <= m. If c = a (mod m) then lpf(c) <= l, and lpf(c) = p (mod m) with p < m and lpf(c) <= m forces lpf(c) = p (lpf(c) = m would need m prime and m = p (mod m)). So 3 does not divide c, hence c = 2 (mod 3) (the orbit never meets 1 (mod 3)), c' = c + p - 1 = 0 (mod 3), lpf(c') = 3 and c'' = c + p + 1. With q = lpf(c''), c''' = c + p + q = a (mod m), and the last step gives lpf(c''') = p as before; so p | q, q = p, and m | 2p, impossible for odd m > p. The instance of claim 23 is m = 39, p = 11, a = 26. In claim 24 the hypothesis "every prime factor of gcd(a, m) larger than p" can be dropped in the same way: when it fails, the window is not realised for the trivial reason that lpf(c) <= l < p, or p | m. The checker `check_t0038.py` now asserts, for every k = 4 run, that every excluded window lies in Proposition 7e, claim 24 or claim 27, and that every window of these families in P_4^(M0)(m) is excluded. Whether a window of claim 27 lies in P_4^M(m), and which M remove it, is not settled here.
+
+**[open]** The prime moduli 23, 29, 31 and m = 35 at k = 4 (millions of windows; for m = 23, claim 20 predicts exactly two excluded windows, w_11(23) and w_17(23)). Whether Proposition 7e and claims 24 and 27 account for every exclusion at length 4 for every odd m. Lean versions of claims 24, 26 and 27 (task T-0060).
+
+Method: claim 23 uses `admissible/check_t0038.py --k4 --m=N`, extended by the second family (`family_g_windows`: every exclusion must lie in one of the two families, and the claim-24 windows in P_4^(M0)(m) must be excluded) and by the new rows of EXPECTED_K4. Claims 25 and 26 use `admissible/check_t0058.py` (standard library, does not import the other checkers): it builds E(M) from the definition, tests membership of each window of the family layer by layer, checks the criterion of claim 25, the removal by M0 p and the non-removal by other primes, and finds none of these windows among the admissible c <= 200,000 for m = 33, 39, 51. Output: `admissible/T-0058-output.txt`.
+
+```sh
+python3 admissible/check_t0038.py --k4 --m=21                # CI (about 25 s), last line: T-0038: all assertions passed
+python3 admissible/check_t0038.py --k4 --m=21 --wrong        # must fail (perturbed expected size)
+python3 admissible/check_t0038.py --k4 --m=27 --m=33         # about 11 minutes
+python3 admissible/check_t0038.py --k4 --m=39                # about 22 minutes
+python3 admissible/check_t0038.py --k4 --m=25                # more than 75 minutes (pending, T-0062)
+python3 admissible/check_t0058.py                            # CI (about 6 s), m <= 99, last line: T-0058: all assertions passed
+python3 admissible/check_t0058.py --mmax=405                 # about 1 minute
+python3 admissible/check_t0058.py --wrong                    # must fail (a realised window added to the family)
+```
