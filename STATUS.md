@@ -64,6 +64,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0052 | Lean 4: NOTE claim 20 in full (both directions) | Claude | 83% (5/6) | Submitted (batch 27): `family_iff` [proved-lean] for p prime, p >= 5, p % 3 = 2, m >= p + 2, M odd with 3m \| M: w_p(m) in P_4^M(m) iff 3 ∤ m, p < lpf(m), p ∤ M; any M, square factors allowed; CRT and Bezout in core Lean; negative control `WrongFamilyConv.lean`; statement audit T-0054 |
 | T-0053 | Blind review of NOTE claim 20 (T-0051) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0054 | Blind audit of the Lean statement `family_iff` (T-0052) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0055 | Standalone paper on separated repeated prime blocks | Codex | 83% (5/6) | PDF and LaTeX source submitted; construction reviewed in T-0024; editorial review pending |
 
 ## Baseline at 2,866 states
 

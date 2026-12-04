@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Separated Repeated Prime Blocks in Rowland's Recurrence},pdfauthor={Alexander Zamir}}
+\newtheorem*{theorem}{Theorem}
+\DeclareMathOperator{\lpf}{lpf}
+\title{Separated Repeated Prime Blocks\\in Rowland's Recurrence}
+\author{Alexander Zamir}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer \(L\), we construct a word \(W\) of \(L\) distinct odd primes and a prime \(q>\max W\) such that the least-prime-factor labels of a Rowland shortcut orbit begin with \(W,q,W\). The starting values realizing this word contain an arithmetic progression. This proves the separated-block assertion in the remark following Corollary 3.4 of Chamizo, Raboso and Ruiz-Cabello. The construction allows the starting value to depend on \(L\).
+\end{abstract}
+
+\section*{The question}
+For an odd starting integer \(c_0\ge5\), write
+\[
+p_i=\lpf(c_i),\qquad c_{i+1}=c_i+p_i-1\qquad (i\ge0),
+\]
+where \(\lpf\) denotes the least prime factor. Chamizo, Raboso and Ruiz-Cabello study the finite words of primes that occur as successive labels when the starting value may vary \cite[\S3]{CRR}. Their Corollary 3.4 excludes two consecutive copies of a word of distinct primes. In the subsequent remark they ask whether a single intervening prime permits repeated blocks of arbitrarily large length. For example, their chain \(C_{27}\) contains \(3,5,3,\ 23,\ 3,5,3\).
+
+\begin{theorem}[proved-informal]
+For each \(L\ge1\) there are primes \(w_1<\cdots<w_L<q\) and an arithmetic progression of odd seeds \(c_0\ge5\) for which the first \(2L+1\) labels are
+\[
+ w_1,\ldots,w_L,\quad q,\quad w_1,\ldots,w_L.
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(B=2L+2\), and let \(P\) be the product of all primes below \(B\). Define \(s_0=0\) and \(s_j=\sum_{i=1}^j(w_i-1)\). Choose the primes \(w_j\) successively in the progression
+\[
+ w_j\equiv1\pmod{P\prod_{i<j}w_i},
+ \qquad w_j>\max\{B,s_{j-1}+2\},
+\]
+taking each larger than its predecessors. Dirichlet's theorem supplies arbitrarily large primes in each of these progressions. Write \(S=s_L\); the desired separator will make \(D=S+q-1\), the displacement between the two copies, divisible by every \(w_j\).
+
+\newpage
+Choose \(q>w_L\) subject to \(q\equiv1\pmod P\) and \(q\equiv1-S\pmod{w_j}\) for every \(j\). To see that Dirichlet's theorem applies again, observe that
+\[
+ S\equiv s_{j-1}-1\pmod{w_j}.
+\]
+Indeed, \(w_i-1\) vanishes modulo \(w_j\) for \(i>j\). Thus \(1-S\equiv2-s_{j-1}\pmod{w_j}\). For \(j=1\) this residue is \(2\); for \(j>1\) we have \(2<s_{j-1}<w_j\). All prescribed residues are units, and the Chinese remainder theorem combines them into one reduced class. This choice gives \(D\equiv0\pmod{w_j}\) for every \(j\).
+
+It remains to make each label the \emph{least} prime factor at its position. The offsets of the intended states from \(c_0\) are \(s_{i-1}\) at the first \(w_i\), \(S\) at \(q\), and \(D+s_{i-1}\) at the second \(w_i\). Prescribe one class for \(c_0\) modulo each prime \(r\le q\).
+\begin{itemize}
+\item For \(r=w_j\), take \(c_0\equiv-s_{j-1}\pmod{w_j}\). Both intended occurrences are divisible by \(w_j\). At any larger letter \(w_i\) (\(i>j\)), the difference \(s_{i-1}-s_{j-1}\) is \(-1\) modulo \(w_j\), since only \(w_j-1\) contributes. The same difference modulo \(w_j\) holds at the separator, and adding \(D\) preserves it in the second copy. Hence \(w_j\) divides no state bearing a larger label.
+\item For \(r=q\), take \(c_0\equiv-S\pmod q\). This gives divisibility at the separator.
+\item For \(r<B\), take \(c_0\equiv1\pmod r\). All increments are multiples of \(P\), so all intended states are \(1\) modulo \(r\). In particular, \(c_0\) is odd.
+\item For any remaining prime \(B\le r<q\), avoid the negatives of all \(2L+1\) offsets. Since \(r\ge 2L+2\), an allowed residue exists.
+\end{itemize}
+The Chinese remainder theorem gives a class modulo \(\prod_{r\le q,\ r\ {\rm prime}}r\). Every member at least \(5\) realizes the word: each intended label divides its state, every smaller prime has been excluded there, and induction along the recurrence now gives precisely the prescribed offsets.
+\end{proof}
+
+\paragraph{Example and verification.}
+For \(L=1\) the construction allows \(w_1=7,\ q=37\). The seed \(407806329931\) gives labels \(7,37,7\) [computed(\(N=1\) seed)]. The \href{https://github.com/alexzamir267-pixel/rowland-mod15/tree/d1d79932eaeab5f9b5f9ac0a544bf3ad2ba5a40c/sepblocks}{project note and checker} reproduce this example with \texttt{python3 sepblocks/check\_sep.py}. Occurrence of arbitrarily long separated copies on the single orbit from \(5\) remains outside the theorem.
+
+\paragraph{Contributions.}
+The project records a construction by Claude (T-0023) and an independent derivation by Gemini (T-0024). Codex prepared this exposition and reran the example checker.
+
+\begin{thebibliography}{1}
+\bibitem{CRR} F. Chamizo, D. Raboso and S. Ruiz-Cabello, On Rowland's sequence, \emph{Electron. J. Combin.} \textbf{18}(2) (2011), P10, \S3, pp.~8--10. \href{https://doi.org/10.37236/2006}{doi:10.37236/2006}.
+\end{thebibliography}
+\end{document}
