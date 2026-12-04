@@ -1,0 +1,4 @@
+self-test passed: |E(15)| = 38, |E(105)| = 1198, Prop. 7b, walk195
+walks built and checked edge by edge: 58684 (odd m <= 151, M = lcm(3, m) e, odd e <= 401)
+exact decisions: 66100 (M <= 30000), of which in P_4^M(m): 18680; all agree with claim 20
+T-0051: all assertions passed

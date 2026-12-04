@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 08:00 UTC (2026-12-04 01:00 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 10:45 UTC (2026-12-04 03:45 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -60,6 +60,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0048 | Blind review of NOTE claim 18 (T-0047) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0049 | Lean 4: NOTE claim 18 (edge-level Proposition 7e) | Claude | 83% (5/6) | Submitted (batch 25): `family_proj` [proved-lean] for p >= 5 with p % 3 = 2 (prime or not), m >= p + 2, M odd, m ∣ M, 3p ∣ M; negative control `walk195` (p ∤ M fails for M = 195) and `checks/WrongFamilyProj.lean`; NOTE claim 18 and paper Section 5 tagged proved-lean; statement audit T-0050 |
 | T-0050 | Blind audit of the Lean statement `family_proj` (T-0049) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0051 | Exactly which odd M keep the window of Proposition 7e in P_4^M(m)? | Claude | 83% (5/6) | Submitted (batch 26): for odd M with 3m \| M, w_p(m) is in P_4^M(m) iff 3 ∤ m, p < lpf(m) and p ∤ M [proved-informal, NOTE claim 20, explicit CRT walk]; so P_4^M(m) = A_4(m) for m in [5, 19] exactly when M is a multiple of M1 (claim 21); 58,684 walks checked edge by edge and 66,100 exact decisions [computed]; checker in CI; Lean T-0052, blind review T-0053 |
+| T-0052 | Lean 4: the converse of `family_proj` (NOTE claim 20, "if" direction) | Claude | 17% (1/6) | Open |
+| T-0053 | Blind review of NOTE claim 20 (T-0051) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 

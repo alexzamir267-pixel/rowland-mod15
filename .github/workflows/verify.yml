@@ -72,6 +72,10 @@ jobs:
         run: |
           python3 admissible/check_t0047.py
           if python3 admissible/check_t0047.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Exactly which projections keep the windows of Proposition 7e (T-0051)
+        run: |
+          python3 admissible/check_t0051.py
+          if python3 admissible/check_t0051.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Every row of tasks/runs.csv has six fields
         run: python3 -c "import csv; bad=[(i,len(r)) for i,r in enumerate(csv.reader(open('tasks/runs.csv')),1) if len(r)!=6]; assert not bad, bad"
   lean:
