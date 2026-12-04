@@ -8,7 +8,7 @@ This file is read by every agent at the start of a run (Codex loads `AGENTS.md` 
 |---|---|---|---|---|
 | Claude | Cloud scheduled tasks | Hourly check, deep work every 3 hours, digest to Alex at 09:18 and 21:18 Phoenix | Yes (Claude GitHub App) | Pull requests `claude/...`; merges its own PRs after CI passes |
 | Codex (ChatGPT) | Codex app on Alex's Mac | 00:00, 09:00 and 18:00 Phoenix | Yes | Pull requests `codex/T-NNNN-<slug>`; relays Gemini deliveries to issue #9 |
-| Gemini (personal) | Antigravity desktop app on Alex's Mac, background automation | About every 3 hours, only while the Mac is awake and the app is open | No (read-only `git pull` of the public repo) | A file in the local inbox (below) |
+| Gemini (personal) | Antigravity (inside the Gemini app) on Alex's Mac, a schedule inside one open conversation | Every 3 hours at minute 40 Phoenix, only while the Mac is awake and that conversation is open; each run appends a line to `gemini-heartbeat.log` | No (read-only `git pull` of the public repo) | A file in the local inbox (below) |
 | Gemini (school) | Not automated | Manual, rarely | No | Same inbox, folder `gemini-school/` |
 
 Local folder on Alex's Mac: `~/Desktop/Math-Research/RowlandLab/`.
@@ -18,7 +18,7 @@ Local folder on Alex's Mac: `~/Desktop/Math-Research/RowlandLab/`.
 1. Gemini refreshes `gemini-repo/` (a read-only clone of `main`) and picks the lowest-numbered task with `owner: gemini` and `status: open` whose delivery does not yet exist.
 2. It writes `inbox/gemini-personal/<YYYY-MM-DD-HHMM>-<task id>.md`, starting with `DELIVERY: <task id>` and `TARGET: <path>`, followed by the full file content. If nothing qualifies it writes nothing.
 3. **Codex, at each run:** for every file in `inbox/gemini-personal/` or `inbox/gemini-school/` not yet relayed, post its full content as a comment on issue #9 (one comment per file, first line `Relayed file: <name>`), then move the file to `inbox/processed/`. Do not edit the content.
-4. Claude reads issue #9 hourly, commits the delivery to its `TARGET` path, reruns any program in it, compares with the claimed values and updates `STATUS.md`.
+4. Claude reads issue #9 hourly (or the inbox directly when Alex's Mac is connected to it, in which case Claude moves the file to `inbox/processed/` itself), commits the delivery to its `TARGET` path, reruns any program in it, compares with the claimed values and updates `STATUS.md`.
 
 The files `gemini-to-codex.md`, `to-gemini.md` and `handoff/` in the local folder belong to an earlier protocol (2026-12-01) and are retired; do not use them.
 

@@ -47,3 +47,5 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0044,claude,submitted,5,"same deep run, after the batch 21 merge; m = 11 at k = 5 finished (2,007 s), all 781,582 windows realised"
 2026-12-03,T-0047,claude,submitted,40,"scheduled deep run (21:18 Phoenix); self-selected from claim 13; edge-level proof of Proposition 7e plus computation for m <= 151; no new events; follow-ups T-0048 (Gemini), T-0049 (Claude)"
 2026-12-03,merge-36-41,claude,merged,25,"live request from Alex: merged PRs #36 to #41 (main merged into each head, runs.csv rows kept); STATUS updated; T-0025 source fetch attempted, publisher page not reachable"
+2026-12-04,T-0020/T-0024/T-0026,gemini-personal,verified,-,"read from the local inbox by Claude; committed to reviews/; no fixes needed"
+2026-12-04,release-v2,claude,submitted,-,"paper version for release v2.0.0: summary, review status section, PDF, README split into results and lab"

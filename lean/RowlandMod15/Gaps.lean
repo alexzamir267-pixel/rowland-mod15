@@ -9,7 +9,7 @@ T-0018: close the statement gaps found in the T-0017 review (`reviews/T-0017.md`
 4. `walks_proj`: if every edge of E(M) reduces mod m to an edge of E(m), then every walk of
    E(M) reduces to a walk of E(m), for every length. `Praw_sub_walks_5`, `Praw_sub_walks_7`
    apply it with M = 3m, so P_k(m) ⊆ W_k(m) for m = 5 and m = 7 and every k (proved-lean);
-   the general odd m prime to 3 stays proved-informal.
+   the general case, every m >= 2, is `Praw_sub_walks` in `Proj.lean` (T-0021).
 -/
 namespace RowlandMod15
 

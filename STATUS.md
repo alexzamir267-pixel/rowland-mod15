@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 05:40 UTC (2026-12-03 22:40 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 07:10 UTC (2026-12-04 00:10 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -27,15 +27,15 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0016 | Lean 4: observed counts of the open rows (211/214, 292/305, 290/306, 198/214, 465/640, 688/1,198) | Claude | 83% (5/6) | Batch 10 PR #16; `observed_m_k` (6 rows), missing walks listed for four rows; peaks 2.6 GB; waiting for independent review |
 | T-0004 | Literature check on residue windows of A190894 | Claude | 83% (5/6) | Submitted (`lit/T-0004.md`): 11 sources opened, no prior statement of residue windows, counts or coverage indices found; paper Section 8 updated; independent check of the sources still open (Gemini cannot open web pages) |
 | T-0017 | Review: do the Lean statements of T-0014 to T-0016 match the paper? | Gemini | 100% (6/6) | Done (`reviews/T-0017.md`): Theorems 5, 6, Computation 8 match; three statement gaps found, paper tags corrected, Lean fixes in T-0018 |
-| T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 83% (5/6) | Submitted (`Gaps.lean`): all gaps closed; P_k(m) ⊆ W_k(m) proved-lean for m = 5, 7 and every k (every m >= 2 in T-0021); waiting for Gemini re-read (T-0020) |
-| T-0020 | Blind audit of the T-0018 Lean statements | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every m (Section 5) | Claude | 83% (5/6) | Submitted (`Proj.lean`): `edge_proj` (E(M) reduces into E(m) when M/m is odd), `edge_proj_3m` and `Praw_sub_walks` proved-lean for every m >= 2, stronger than the task (no oddness or 3 ∤ m needed); negative control E(10) into E(5); paper Section 5 now proved-lean; blind review T-0026 |
+| T-0018 | Lean 4: close the T-0017 gaps (P₂(5) = T25, W₂(5) minus T25, P_k(m) ⊆ W_k(m), stronger missing_sound) | Claude | 100% (6/6) | Done: all T-0017 gaps closed (`Gaps.lean`); statements audited blind by Gemini in T-0020, no fixes needed |
+| T-0020 | Blind audit of the T-0018 Lean statements | Gemini | 100% (6/6) | Done (`reviews/T-0020.md`): every audited T-0018 statement matches or generalizes the paper; outputs agree with the repository |
+| T-0021 | Lean 4: P_k(m) ⊆ W_k(m) for every m (Section 5) | Claude | 100% (6/6) | Done: `edge_proj`, `edge_proj_3m`, `Praw_sub_walks` proved-lean for every m >= 2; blind review by Gemini in T-0026, no errors |
 | T-0022 | Add the 5,000-state results (T-0002) to the paper | Claude | 100% (6/6) | Done: Computation 9 in Section 7; its numbers independently recomputed in T-0019 |
-| T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 83% (5/6) | Submitted (batch 12, `sepblocks/NOTE.md`): yes for every L by Dirichlet plus CRT [proved-informal]; least seeds for L = 1 to 4 in CI; cited remark not yet opened (T-0025); blind review T-0024 |
-| T-0024 | Blind review of T-0023 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0023 | Separated repeated blocks W, q, W (issue #26) | Claude | 100% (6/6) | Done (`sepblocks/NOTE.md`): yes for every L [proved-informal]; blind review by Gemini in T-0024 reached the same construction and matched every seed |
+| T-0024 | Blind review of T-0023 | Gemini | 100% (6/6) | Done (`reviews/T-0024.md`): construction and all seeds confirmed, no errors |
 | T-0025 | Read the remark after Cor. 3.4 of Chamizo et al. cited in issue #26 | Claude | 17% (1/6) | Blocked: budget of 2 runs used without access to the source; a collaborator's source check in issue #26 reports a free-seed example of length three, consistent with T-0023's scope (recorded, not opened by Claude); third fetch not permitted; reopen when the remark's text is pasted or a supervised run opens it |
 | T-0019 | Independent recompute of the 5,000-state certificate and coverage (T-0002) | Gemini | 100% (6/6) | Verified (batch 18): all 7,618 Lucas certificates, 4,999 steps and eight coverage rows match; Claude reran the script with identical output |
-| T-0026 | Blind review of T-0021 (`edge_proj`) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0026 | Blind review of T-0021 (`edge_proj`) | Gemini | 100% (6/6) | Done (`reviews/T-0026.md`): statements match or are stronger than the paper; negative control genuine |
 | T-0027 | Does projecting from a larger odd multiple of m sharpen P_k(m)? | Claude | 67% (4/6) | Submitted: no, for (5, 2), (7, 2), (11, 2), (13, 2), (15, 3) up to M = 231 [computed]; (7, 2) stays at 214; checker in CI; the general conjecture is refuted at k = 4 by T-0028; generalized to every m >= 7 in T-0030 |
 | T-0028 | Four-step exclusion mod 7: M = 105 sharpens P_4(7) | Claude | 83% (5/6) | Submitted: P_4(7) has 6,448 windows from M = 21 and 6,447 from M = 105; the lost window (0, 4, 6, 0, 4) never occurs on the orbit, proved-lean (`prop7b`); paper Proposition 7b; blind review T-0029 |
 | T-0029 | Blind review of T-0028 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
