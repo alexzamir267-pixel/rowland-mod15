@@ -402,7 +402,7 @@ EXPECTED_K4 = {  # T-0042: m: (|P_4^(M0)(m)|, excluded windows), the latter exac
 
 
 EXPECTED_K5 = {  # T-0044: m: (|P_5^(M0)(m)|, excluded windows); no window is excluded for these m
-    5: (2718, set()), 7: (35377, set()), 9: (4401, set()),
+    5: (2718, set()), 7: (35377, set()), 9: (4401, set()), 11: (781582, set()),
 }
 
 
