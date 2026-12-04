@@ -1,23 +1,48 @@
-# Two-step residue patterns in the Rowland recurrence modulo 15
+# Residue patterns in the Rowland prime-generating recurrence
 
-Alex Zamir · Computational note · 30 November 2026
+Alex Zamir
 
-[Read the paper](Rowland-Mod15.pdf)
+Starting at 5, add one less than the least prime factor at each step: 5, 9, 11, 21, 23, 45, 47, … (OEIS A190894). This repository studies which patterns of consecutive residues modulo small numbers this orbit produces, and when the last one first appears. Every result is either checked by the Lean 4 proof kernel or replayed by a script in continuous integration, and every result was reviewed by a second AI model.
 
-Starting at 5, add one less than the least prime factor at each step. Exactly 157 distinct triples of consecutive residues modulo 15 occur. The last new triple, (14, 2, 5), first ends at term 2866 (counting from 1).
+## Results
 
-## Reproduce the computation
+| Release | Paper | Main results |
+|---|---|---|
+| v2.0.0 (4 December 2026) | [Residue windows of the Rowland shortcut orbit for small moduli](paper/residue-windows.pdf) ([source](paper/residue-windows.md)) | One-step transitions mod m are exactly an explicit graph E(m); 13 window sets determined exactly with their first-coverage states; 63 triples mod 5 by a projection from mod 15; a family of excluded length-4 windows |
+| v1.0.0 (30 November 2026) | [Two-step residue patterns modulo 15](Rowland-Mod15.pdf) | Exactly 157 triples of consecutive residues mod 15 occur; the last, (14, 2, 5), first ends at state 2,866 |
 
-From this directory run the following with Python 3.8 or newer, using the standard library and assertions enabled.
+Each claim in the papers carries a label: `proved-lean` (checked by the Lean 4 kernel), `proved-informal` (a written proof), `computed(N=...)` (an exact finite computation), or `conjecture`. Results whose independent review is still pending are marked in the text.
+
+## Reproduce
+
+Python 3.8 or newer, standard library only:
 
 ```sh
-python3 verify.py
+python3 verify.py                     # mod 15 theorem: states=2866 edges=38 triples=157 previous=156 last=(14,2,5)
+python3 families/check_families.py    # window theorems verified: 14; open rows checked: 5
+python3 mod105/check_mod105.py        # edges=1198 sieve_first_full=508247 orbit_states=2866 orbit_edges=688
+bash lean/checks/run.sh               # all Lean proofs (Lean 4.24.0, core only, no sorry)
 ```
 
-Expected output:
+The full list of commands with expected outputs is in Section 9 of the v2.0.0 paper. All of them run on every commit in `.github/workflows/verify.yml`. The orbit is rebuilt from `certificate.json` (2,866 states) and `certificate_ext.json` (5,000 states), which hold primality certificates for every least prime factor.
 
-```text
-states=2866 edges=38 triples=157 previous=156 last=(14,2,5)
-```
+## Repository layout
 
-The proof of the global upper bound appears in the paper. The verifier replays the fixed orbit using certificate.json and compares the observed triples with the entire candidate set. The paper documents AI contributions and related work. Historical priority remains open.
+**Results** (what a reader needs):
+
+- `paper/`, `Rowland-Mod15.pdf`: the papers.
+- `verify.py`, `certificate.json`, `certificate_ext.json`: the certified orbit.
+- `lean/`: Lean 4 proofs.
+- `onestep/`, `mod105/`, `families/`, `lift/`, `window/`, `admissible/`, `sepblocks/`: checkers, each with a `NOTE.md` stating its claims.
+- `lit/`: literature check.
+
+**Lab** (how the results were produced; not needed to read or check them):
+
+- `AGENTS.md`: how Claude, Codex and Gemini work together.
+- `tasks/`: the task queue, one file per task, and `tasks/runs.csv`, a log of agent runs.
+- `reviews/`: independent reviews and recomputations by a model other than the author.
+- `STATUS.md`: progress on every task.
+
+## How this was made
+
+The work was done by AI models (OpenAI Codex, Anthropic Claude, Google Gemini) through the task queue above, directed by Alex Zamir. Each result is produced by one model and reviewed or recomputed by another; Section 11 of the v2.0.0 paper lists who did what. No result is claimed to be new; see Section 8 of the paper for related work.
