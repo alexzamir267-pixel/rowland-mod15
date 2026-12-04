@@ -29,6 +29,8 @@ the other checkers.  Run with assertions on.
                                                # m = 11, 13, 17, 19 take about 1, 3, 13, 32 minutes)
   python3 admissible/check_t0038.py --k5 --m=N # k <= 5 for one modulus (T-0044; CI runs m = 5, 9;
                                                # m = 7 takes about 2 minutes, m = 11, 13 see NOTE)
+  python3 admissible/check_t0038.py --k=N --m=N  # k <= N for one modulus (T-0056; CI runs k = 6 for
+                                               # m = 5, 9; m = 7 at k = 6 and m = 5, 9 at k = 7 see NOTE)
 """
 import sys
 from math import gcd
@@ -406,6 +408,11 @@ EXPECTED_K5 = {  # T-0044: m: (|P_5^(M0)(m)|, excluded windows); no window is ex
 }
 
 
+EXPECTED_K67 = {  # T-0056: (m, k): |P_k^(M0)(m)|; every window realised, none excluded
+    (5, 6): 9530, (5, 7): 33414, (7, 6): 194123, (9, 6): 16686, (9, 7): 63261,
+}
+
+
 def main():
     args = sys.argv[1:]
     self_test()
@@ -413,7 +420,10 @@ def main():
     only = [int(a[4:]) for a in args if a.startswith("--m=")]
     if only:
         ms = only
-    if "--k5" in args:
+    kk = [int(a[4:]) for a in args if a.startswith("--k=")]
+    if kk:
+        kmax = lambda m: kk[0]  # noqa: E731
+    elif "--k5" in args:
         kmax = lambda m: 5  # noqa: E731
     elif "--k4" in args:
         kmax = lambda m: 4  # noqa: E731
@@ -422,6 +432,9 @@ def main():
     else:
         kmax = lambda m: 3 if m <= 15 else 2  # noqa: E731
     summary, total = run(ms, kmax, wrong="--wrong" in args)
+    exp67 = dict(EXPECTED_K67)
+    if "--wrong" in args:
+        exp67[5, 6] += 1  # T-0056 negative control: --k=6 --m=5 --wrong must fail here
     for m, M0, k, n, r, out in summary:
         if (m, k) in EXPECTED_CI:
             assert n == EXPECTED_CI[m, k] and r == n and not out, (m, k, n, r)
@@ -432,6 +445,8 @@ def main():
         if k == 5 and m in EXPECTED_K5:
             n5, out5 = EXPECTED_K5[m]
             assert n == n5 and set(out) == out5 and r == n - len(out5), (m, n, r, out)
+        if (m, k) in exp67:
+            assert n == exp67[m, k] and r == n and not out, (m, k, n, r, out)
     print(f"{total} windows realised by directly verified admissible integers")
     print("T-0038: all assertions passed")
 

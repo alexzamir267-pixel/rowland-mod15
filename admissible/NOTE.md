@@ -196,3 +196,24 @@ python3 admissible/check_t0051.py           # CI, last line: T-0051: all asserti
 python3 admissible/check_t0051.py --full    # about 2 minutes
 python3 admissible/check_t0051.py --wrong   # must fail
 ```
+
+## Lengths 6 and 7 for m = 5, 7, 9 (T-0056)
+
+22. **[computed]** For m = 5 and 9 and every k <= 7, and for m = 7 and every k <= 6, A_k(m) = P_k^(M0)(m), M0 = lcm(15, m): every window has a directly verified admissible witness and none is excluded. So up to these lengths no obstruction beyond the projected bound appears for these moduli, and by `edge_proj` no odd multiple of M0 sharpens P_k(m) there [proved-informal, from the computation].
+
+| m | M0 | k = 6 | largest witness | k = 7 | largest witness |
+|---|---|---|---|---|---|
+| 5 | 15 | 9,530 | 85 digits | 33,414 | 99 digits |
+| 7 | 105 | 194,123 | 223 digits | not run | |
+| 9 | 45 | 16,686 | 366 digits | 63,261 | 507 digits |
+
+   The sizes agree with a second projection code, `projections` in `window/check_window.py` (which also gives 194,123 for m = 7 in `window/check_window_ext.py`) [computed]. Sanity check [computed, Claude, scratch script with its own sieve]: the admissible c <= 10^6 realise 12,902 distinct windows of length 7 mod 5, 27,165 of length 6 mod 7 and 20,325 of length 7 mod 9, all inside the bound sets. For m = 7 the length-4 window (0, 4, 6, 0, 4) of Proposition 7c is already outside P_4^105(7), so no window of P_6^105(7) contains it; that every remaining window is realised is the content of the claim. **[open]** m = 7 at k = 7 (1,065,205 windows), m = 11 at k = 6.
+
+Method: `admissible/check_t0038.py --k=N --m=N`, the T-0044 checker unchanged except for the option `--k=N` and the asserted sizes; the witness search and the exact exclusion test already handle any length (the feasibility pruning tests every prime q <= k). Runtimes on one core: m = 5 and 9 to k = 7 together 9 minutes; m = 7 to k = 6 18 minutes (this run used the option before the size table EXPECTED_K67 was added; its size 194,123 is also asserted by `window/check_window_ext.py`). Output: `admissible/T-0056-output.txt`.
+
+```sh
+python3 admissible/check_t0038.py --k=6 --m=5 --m=9          # CI (about 90 s), last line: T-0038: all assertions passed
+python3 admissible/check_t0038.py --k=7 --m=5 --m=9          # about 9 minutes
+python3 admissible/check_t0038.py --k=6 --m=7                # about 18 minutes
+python3 admissible/check_t0038.py --k=6 --m=5 --wrong        # must fail (perturbed expected size)
+```
