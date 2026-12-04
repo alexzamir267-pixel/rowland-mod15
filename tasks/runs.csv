@@ -38,3 +38,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0038,claude,submitted,30,"scheduled deep run; new checker with exact exclusion test; k <= 3 for all odd m <= 35, no exclusions"
 2026-12-03,T-0039,claude,submitted,10,"scheduled deep run; Lean Proposition 7e for every p = 2 mod 3; first CI attempt failed on an implicit argument, fixed"
 2026-12-03,T-0042,claude,submitted,45,"scheduled deep run; k = 4 for every odd m in [5, 19]; fixed witness-search budget on dead patterns; only Proposition 7e windows excluded"
+2026-12-03,T-0043,codex,submitted,3,Independent four-step counts for eight moduli
