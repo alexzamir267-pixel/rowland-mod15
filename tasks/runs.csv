@@ -49,3 +49,4 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,merge-36-41,claude,merged,25,"live request from Alex: merged PRs #36 to #41 (main merged into each head, runs.csv rows kept); STATUS updated; T-0025 source fetch attempted, publisher page not reachable"
 2026-12-04,T-0020/T-0024/T-0026,gemini-personal,verified,-,"read from the local inbox by Claude; committed to reviews/; no fixes needed"
 2026-12-04,release-v2,claude,submitted,-,"paper version for release v2.0.0: summary, review status section, PDF, README split into results and lab"
+2026-12-04,T-0049,claude,submitted,40,"deep run (00:18 Phoenix): family_proj proved-lean (claim 18, p not assumed prime), negative control walk195 and WrongFamilyProj.lean; Lean toolchain installed from the GitHub zip; audit T-0050 for Gemini"

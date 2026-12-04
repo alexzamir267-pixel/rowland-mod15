@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 07:10 UTC (2026-12-04 00:10 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-04 08:00 UTC (2026-12-04 01:00 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -56,9 +56,10 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0044 | Length 5: are the windows explained by Proposition 7e the only exclusions for m <= 13? | Claude | 67% (4/6) | Submitted (batches 21, 22) for m = 5, 7, 9, 11: A_5(m) = P_5^(M0)(m) (2,718, 35,377, 4,401, 781,582 windows), nothing excluded or explained [computed]; CI for m = 5, 9 with negative control; NOTE claims 14, 15, paper Section 5; m = 13 (2,461,885 windows) moved to T-0046; recompute T-0045 |
 | T-0045 | Recompute the sizes of P_k^(M0)(m) for k <= 5, m = 5, 7, 9, and the length-5 windows mod 5 of c <= 10^6 (T-0044) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0046 | Length 5 for m = 13 (long run of the T-0044 checker) | Codex | 17% (1/6) | Open; issue to-codex |
-| T-0047 | Which projections remove the windows of Proposition 7e? | Claude | 83% (5/6) | Submitted (batch 23): removed from P_4^M(m) for every odd multiple M of lcm(3p, m) [proved-informal, NOTE claim 18]; for odd m <= 151 the window is in P_4^(M0)(m) iff p ∤ M0, 3 ∤ m, p < lpf(m), and no other free prime removes it [computed]; so P_4^M(m) = A_4(m) for m <= 19 and every odd multiple M of M1 (2,145, 2,805, 53,295 for m = 13, 17, 19), answering claim 13; checker in CI; blind review T-0048, Lean T-0049 |
+| T-0047 | Which projections remove the windows of Proposition 7e? | Claude | 83% (5/6) | Submitted (batch 23): removed from P_4^M(m) for every odd multiple M of lcm(3p, m) [proved-informal, NOTE claim 18; proved-lean in T-0049]; for odd m <= 151 the window is in P_4^(M0)(m) iff p ∤ M0, 3 ∤ m, p < lpf(m), and no other free prime removes it [computed]; so P_4^M(m) = A_4(m) for m <= 19 and every odd multiple M of M1 (2,145, 2,805, 53,295 for m = 13, 17, 19), answering claim 13; checker in CI; blind review T-0048, Lean T-0049 |
 | T-0048 | Blind review of NOTE claim 18 (T-0047) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0049 | Lean 4: NOTE claim 18 (edge-level Proposition 7e) | Claude | 17% (1/6) | Open |
+| T-0049 | Lean 4: NOTE claim 18 (edge-level Proposition 7e) | Claude | 83% (5/6) | Submitted (batch 25): `family_proj` [proved-lean] for p >= 5 with p % 3 = 2 (prime or not), m >= p + 2, M odd, m ∣ M, 3p ∣ M; negative control `walk195` (p ∤ M fails for M = 195) and `checks/WrongFamilyProj.lean`; NOTE claim 18 and paper Section 5 tagged proved-lean; statement audit T-0050 |
+| T-0050 | Blind audit of the Lean statement `family_proj` (T-0049) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
