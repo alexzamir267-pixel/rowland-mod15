@@ -39,3 +39,8 @@ date,task,agent,outcome,minutes,usage
 2026-12-03,T-0039,claude,submitted,10,"scheduled deep run; Lean Proposition 7e for every p = 2 mod 3; first CI attempt failed on an implicit argument, fixed"
 2026-12-03,T-0042,claude,submitted,45,"scheduled deep run; k = 4 for every odd m in [5, 19]; fixed witness-search budget on dead patterns; only Proposition 7e windows excluded"
 2026-12-03,T-0037,codex,submitted,2,Independent mod 11 triple scan and projection
+2026-12-03,T-0035,codex,submitted,2,Independent mod 7 triple scan and projection
+2026-12-03,T-0033,codex,submitted,2,Independent comparison of projected loss sets
+2026-12-03,T-0044,claude,submitted,50,"scheduled deep run; k = 5 for m = 5, 7, 9, nothing excluded; m = 11, 13 too long, moved to T-0046 (Codex); reviewed Codex PRs #37-#41 and PR #36"
+2026-12-03,T-0044,claude,submitted,5,"same deep run, after the batch 21 merge; m = 11 at k = 5 finished (2,007 s), all 781,582 windows realised"
+2026-12-03,T-0047,claude,submitted,40,"scheduled deep run (21:18 Phoenix); self-selected from claim 13; edge-level proof of Proposition 7e plus computation for m <= 151; no new events; follow-ups T-0048 (Gemini), T-0049 (Claude)"
