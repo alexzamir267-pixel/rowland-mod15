@@ -1,0 +1,46 @@
+T-0044: python3 admissible/check_t0038.py --k5 --m=N, run separately for m = 5, 7, 9 (one core each). Lines starting 'exit=' give the exit status and wall-clock seconds. Runs for m = 7, 9 used the version before EXPECTED_K5 and the T-0044 self-test lines were added; the m = 5 run (and the CI run for m = 5, 9) uses the final version, its wall time is from an earlier run of the same command.
+== m = 5
+m= 5 M0= 15 k=1: |P|=18, realised 18, excluded 0 [], largest witness 7 digits
+m= 5 M0= 15 k=2: |P|=63, realised 63, excluded 0 [], largest witness 12 digits
+m= 5 M0= 15 k=3: |P|=221, realised 221, excluded 0 [], largest witness 31 digits
+m=5 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 5 M0= 15 k=4: |P|=775, realised 775, excluded 0 [], largest witness 60 digits
+m=5 k=5: explained windows (a length-4 sub-window in Proposition 7e): 0; excluded windows not explained: []
+m= 5 M0= 15 k=5: |P|=2718, realised 2718, excluded 0 [], largest witness 73 digits
+3795 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 wall=7 s
+== m = 7
+m= 7 M0=105 k=1: |P|=39, realised 39, excluded 0 [], largest witness 10 digits
+m= 7 M0=105 k=2: |P|=214, realised 214, excluded 0 [], largest witness 25 digits
+m= 7 M0=105 k=3: |P|=1175, realised 1175, excluded 0 [], largest witness 92 digits
+m=7 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 7 M0=105 k=4: |P|=6447, realised 6447, excluded 0 [], largest witness 92 digits
+m=7 k=5: explained windows (a length-4 sub-window in Proposition 7e): 0; excluded windows not explained: []
+m= 7 M0=105 k=5: |P|=35377, realised 35377, excluded 0 [], largest witness 161 digits
+43252 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 wall=106 s
+== m = 9
+m= 9 M0= 45 k=1: |P|=21, realised 21, excluded 0 [], largest witness 8 digits
+m= 9 M0= 45 k=2: |P|=81, realised 81, excluded 0 [], largest witness 17 digits
+m= 9 M0= 45 k=3: |P|=306, realised 306, excluded 0 [], largest witness 31 digits
+m=9 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m= 9 M0= 45 k=4: |P|=1161, realised 1161, excluded 0 [], largest witness 74 digits
+m=9 k=5: explained windows (a length-4 sub-window in Proposition 7e): 0; excluded windows not explained: []
+m= 9 M0= 45 k=5: |P|=4401, realised 4401, excluded 0 [], largest witness 207 digits
+5970 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 wall=6 s
+
+== m = 11 (run of batch 21, version before EXPECTED_K5 and the T-0044 self-test lines; same search and exclusion code)
+m=11 M0=165 k=1: |P|=104, realised 104, excluded 0 [], largest witness 17 digits
+m=11 M0=165 k=2: |P|=968, realised 968, excluded 0 [], largest witness 128 digits
+m=11 M0=165 k=3: |P|=9014, realised 9014, excluded 0 [], largest witness 187 digits
+m=11 k=4: Proposition 7e windows in P_4^M0(m): []; excluded windows outside that family: []
+m=11 M0=165 k=4: |P|=83935, realised 83935, excluded 0 [], largest witness 534 digits
+m=11 k=5: explained windows (a length-4 sub-window in Proposition 7e): 0; excluded windows not explained: []
+m=11 M0=165 k=5: |P|=781582, realised 781582, excluded 0 [], largest witness 866 digits
+875603 windows realised by directly verified admissible integers
+T-0038: all assertions passed
+exit=0 wall=2007 s
