@@ -80,6 +80,10 @@ jobs:
         run: |
           python3 admissible/check_t0065.py
           if python3 admissible/check_t0065.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: One-vertex cycles behind family_a_mem and family_g_mem (T-0067)
+        run: |
+          python3 admissible/check_t0067.py
+          if python3 admissible/check_t0067.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Length-5 windows for m = 5, 9 (T-0044)
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9

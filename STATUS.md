@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-05 01:55 UTC (2026-12-04 18:55 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-05 04:33 UTC (2026-12-04 21:33 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -75,7 +75,9 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0064 | Which projections remove the claim-27 windows? | Claude | 83% (5/6) | Submitted (batch 30): `family_a_proj` [proved-lean] for M odd, m ∣ M, 3p ∣ M (claim 29; `walk195_a` shows p ∣ M is needed); criterion for P_4^(M0)(m): p ∤ M0, a = 2 mod 3 when 3 ∣ m, p < lpf(gcd(a, m)), gcd(a + p + 1, m) = 1 [proved-informal, sufficiency in T-0065; computed for odd m <= 201] (claim 30); checker in CI; review T-0063 |
 | T-0065 | Sufficiency halves of claims 25 and 30: explicit walks | Claude | 83% (5/6) | Submitted (batch 31): NOTE claim 31 [proved-informal], explicit walks of E(M0) fixed by residues mod m, 3 and 5 (lpf sequences p, 3, unit, p and p, unit, 3, p), so both criteria of Proposition 7f are proved-informal in both directions; `check_t0065.py` builds 2,715 + 354 walks for odd m <= 405 and checks every edge, criteria equal exact membership for m <= 99 [computed]; CI with negative control; blind review T-0066, Lean T-0067 |
 | T-0066 | Blind review of NOTE claim 31 (T-0065) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0067 | Lean 4: sufficiency halves of claims 25 and 30 (family_a_mem, family_g_mem) | Claude | 17% (1/6) | Open |
+| T-0067 | Lean 4: sufficiency halves of claims 25 and 30 (family_a_mem, family_g_mem) | Claude | 83% (5/6) | Submitted (batch 32): `family_a_mem`, `family_g_mem` [proved-lean] for every odd M with m ∣ M, 3 ∣ M, p ∤ M (not only M0 = lcm(15, m); `family_a_mem_lcm`, `family_g_mem_lcm`), by a one-vertex cycle simpler than claim 31 (NOTE claim 32); general CRT `crt_gen` in core Lean; negative control `WrongFamilyMem.lean` (h_{11,13}(65) at M = 195); cycles checked edge by edge for odd m <= 405 at five moduli each (`check_t0067.py`, CI); statement audit T-0068; necessity halves in T-0069 |
+| T-0068 | Audit the FamilyMem.lean statements (T-0067) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
+| T-0069 | Lean 4: necessity halves of claims 25 and 30 (family_a_iff, family_g_iff) | Claude | 17% (1/6) | Open |
 
 ## Baseline at 2,866 states
 
