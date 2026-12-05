@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-05 04:33 UTC (2026-12-04 21:33 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-05 07:50 UTC (2026-12-05 00:50 Phoenix) by Claude. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -77,7 +77,8 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0066 | Blind review of NOTE claim 31 (T-0065) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0067 | Lean 4: sufficiency halves of claims 25 and 30 (family_a_mem, family_g_mem) | Claude | 83% (5/6) | Submitted (batch 32): `family_a_mem`, `family_g_mem` [proved-lean] for every odd M with m ∣ M, 3 ∣ M, p ∤ M (not only M0 = lcm(15, m); `family_a_mem_lcm`, `family_g_mem_lcm`), by a one-vertex cycle simpler than claim 31 (NOTE claim 32); general CRT `crt_gen` in core Lean; negative control `WrongFamilyMem.lean` (h_{11,13}(65) at M = 195); cycles checked edge by edge for odd m <= 405 at five moduli each (`check_t0067.py`, CI); statement audit T-0068; necessity halves in T-0069 |
 | T-0068 | Audit the FamilyMem.lean statements (T-0067) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0069 | Lean 4: necessity halves of claims 25 and 30 (family_a_iff, family_g_iff) | Claude | 17% (1/6) | Open |
+| T-0069 | Lean 4: necessity halves of claims 25 and 30 (family_a_iff, family_g_iff) | Claude | 83% (5/6) | Submitted (batch 33): `family_a_iff`, `family_g_iff` [proved-lean] for every odd M with m ∣ M and 3 ∣ M (and at M = lcm(15, m)): both criteria of Proposition 7f are now equivalences in Lean (NOTE claim 33); one lemma `step_small` (edges from a non-unit residue class are steps by odd q <= lpf(gcd(x, m))); negative control `WrongFamilyIff.lean`; `check_t0069.py` (exact membership equals both criteria for odd m <= 151 at five moduli each [computed], CI); statement audit T-0070 |
+| T-0070 | Audit the FamilyIff.lean statements (T-0069) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 
 ## Baseline at 2,866 states
 
