@@ -80,6 +80,11 @@ jobs:
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9
           if python3 admissible/check_t0038.py --k5 --m=7 --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Independently recompute projected length-five windows (T-0045)
+        run: |
+          python3 reviews/check_t0045.py > "$RUNNER_TEMP/t0045-actual"
+          sed -n '/^```text$/,/^```$/p' reviews/T-0045.md | sed '1d;$d' > "$RUNNER_TEMP/t0045-first-run"
+          diff -u "$RUNNER_TEMP/t0045-first-run" "$RUNNER_TEMP/t0045-actual"
       - name: Length-6 windows for m = 5, 9 (T-0056)
         run: |
           python3 admissible/check_t0038.py --k=6 --m=5 --m=9

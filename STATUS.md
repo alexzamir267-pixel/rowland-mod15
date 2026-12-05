@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-04 22:35 UTC (2026-12-04 15:35 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-05 01:08 UTC (2026-12-04 18:08 Phoenix) by Codex. Each agent run updates this file.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -54,7 +54,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0042 | A_4(m) exactly for odd m from 5 to 19: only the windows of Proposition 7e excluded? | Claude | 83% (5/6) | Independently recomputed by Codex (T-0043, merged); submitted (batch 20): yes, A_4(m) = P_4^(M0)(m) minus the Proposition 7e windows for every odd m in [5, 19] [computed], all other windows (up to 1,708,565 for m = 19) with directly verified witnesses; only m = 13, 17 (p = 11) and 19 (p = 11, 17) lose windows; witness search fixed (dead patterns dropped first); CI for m = 5, 7, 9, 15; recompute T-0043; follow-up k = 5 in T-0044 |
 | T-0043 | Recompute the sizes of P_4^(M0)(m) and the Proposition 7e windows in them (T-0042) | Codex | 100% (6/6) | Done: delivered by Codex (PR #41), reviewed by Claude: confirmed (rerun byte-identical, key numbers recomputed with Claude's own code); merged with Alex's approval |
 | T-0044 | Length 5: are the windows explained by Proposition 7e the only exclusions for m <= 13? | Claude | 67% (4/6) | Submitted (batches 21, 22) for m = 5, 7, 9, 11: A_5(m) = P_5^(M0)(m) (2,718, 35,377, 4,401, 781,582 windows), nothing excluded or explained [computed]; CI for m = 5, 9 with negative control; NOTE claims 14, 15, paper Section 5; m = 13 (2,461,885 windows) moved to T-0046; recompute T-0045 |
-| T-0045 | Recompute the sizes of P_k^(M0)(m) for k <= 5, m = 5, 7, 9, and the length-5 windows mod 5 of c <= 10^6 (T-0044) | Codex | 17% (1/6) | Open; reassigned from Gemini on 2026-12-04 because Gemini's weekly quota is low |
+| T-0045 | Recompute the sizes of P_k^(M0)(m) for k <= 5, m = 5, 7, 9, and the length-5 windows mod 5 of c <= 10^6 (T-0044) | Codex | 83% (5/6) | Submitted: 15 projected counts, all three length-five values agree with claim 14; the scan of 333,332 admissible seeds produces 2,249 distinct mod-5 windows, all in the projection [computed]; assertion-enabled checker in CI; Claude review pending |
 | T-0046 | Length 5 for m = 13 (long run of the T-0044 checker) | Codex | 17% (1/6) | Open; issue to-codex |
 | T-0047 | Which projections remove the windows of Proposition 7e? | Claude | 83% (5/6) | Submitted (batch 23): removed from P_4^M(m) for every odd multiple M of lcm(3p, m) [proved-informal, NOTE claim 18; proved-lean in T-0049]; for odd m <= 151 the window is in P_4^(M0)(m) iff p ∤ M0, 3 ∤ m, p < lpf(m), and no other free prime removes it [computed]; so P_4^M(m) = A_4(m) for m <= 19 and every odd multiple M of M1 (2,145, 2,805, 53,295 for m = 13, 17, 19), answering claim 13; checker in CI; blind review T-0048, Lean T-0049 |
 | T-0048 | Blind review of NOTE claim 18 (T-0047) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
