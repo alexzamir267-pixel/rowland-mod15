@@ -1,0 +1,1 @@
+odd m <= 151: 65827 (window h, M) pairs, 1928 inside; 40670 (window g, M) pairs, 164 inside; exact membership equals the criteria of family_a_iff and family_g_iff

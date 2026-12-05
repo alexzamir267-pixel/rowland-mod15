@@ -84,6 +84,10 @@ jobs:
         run: |
           python3 admissible/check_t0067.py
           if python3 admissible/check_t0067.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Exact membership versus the criteria of family_a_iff and family_g_iff (T-0069)
+        run: |
+          python3 admissible/check_t0069.py
+          if python3 admissible/check_t0069.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Length-5 windows for m = 5, 9 (T-0044)
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9
