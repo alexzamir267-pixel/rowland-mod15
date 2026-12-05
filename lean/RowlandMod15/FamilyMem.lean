@@ -140,6 +140,7 @@ theorem step_3_edge {M r : Nat} (hMpos : 0 < M) (hodd : M % 2 = 1) (h3M : 3 ∣ 
 theorem step_unit_edge {p M r : Nat} (hprime : isPrimeB p = true) (hpM : M % p ≠ 0)
     (hpltM : p < M) (hrM : r < M) (hr3 : r % 3 ≠ 1) (hcop : Nat.gcd r M = 1) :
     (r, (r + (M - p) + M - 1) % M) ∈ E M := by
+  obtain ⟨hp2, _⟩ := isPrimeB_lpf hprime
   apply mem_E_of_succs hrM
   unfold succs
   have hA : ¬ (M % 3 = 0 ∧ r % 3 = 1) := by omega
@@ -177,7 +178,7 @@ theorem eq_of_dvd_prime {p q : Nat} (hprime : isPrimeB p = true) (hq2 : 2 ≤ q)
   omega
 
 /-- The successor r + c - 1 reduced mod M, modulo a divisor q of M. -/
-theorem shift_mod {M q : Nat} (r c : Nat) (hq : q ∣ M) (hc : 1 ≤ c) :
+theorem shift_modM {M q : Nat} (r c : Nat) (hq : q ∣ M) (hc : 1 ≤ c) :
     (r + c + M - 1) % M % q = (r + (c - 1)) % q := by
   rw [Nat.mod_mod_of_dvd _ hq]
   have e : r + c + M - 1 = (r + (c - 1)) + M := by omega
@@ -240,7 +241,7 @@ theorem family_a_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp5 : 5 ≤ p
   have hr1q : ∀ q, q ∣ M → r1 % q = (r0 + (p - 1)) % q := by
     intro q hq
     rw [hr1]
-    exact shift_mod r0 p hq (by omega)
+    exact shift_modM r0 p hq (by omega)
   have hr13 : r1 % 3 = 0 := by
     rw [hr1q 3 h3M]; omega
   -- edge r1 → r2, the forced step by 3
@@ -250,7 +251,7 @@ theorem family_a_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp5 : 5 ≤ p
   have hr2M : r2 < M := hr2 ▸ Nat.mod_lt _ hMpos
   have hr2q : ∀ q, q ∣ M → r2 % q = (r0 + (p + 1)) % q := by
     intro q hq
-    rw [hr2, shift_mod r1 3 hq (by omega), add_mod_congr _ (hr1q q hq)]
+    rw [hr2, shift_modM r1 3 hq (by omega), add_mod_congr _ (hr1q q hq)]
     have e : r0 + (p - 1) + (3 - 1) = r0 + (p + 1) := by omega
     rw [e]
   have hm2 : (r0 + (p + 1)) % m = (a + p + 1) % m := by
@@ -278,7 +279,7 @@ theorem family_a_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp5 : 5 ≤ p
   -- edge r2 → r0, the unit step u = M - p
   have e20 := step_unit_edge hprime hpM hpltM hr2M hr23 hr2cop
   have hT : (r2 + (M - p) + M - 1) % M = r0 := by
-    have h1 := shift_mod r2 (M - p) (Nat.dvd_refl M) (by omega)
+    have h1 := shift_modM r2 (M - p) (Nat.dvd_refl M) (by omega)
     rw [Nat.mod_mod] at h1
     rw [h1, add_mod_congr _ (hr2q M (Nat.dvd_refl M))]
     have e : r0 + (p + 1) + (M - p - 1) = r0 + M := by omega
@@ -332,7 +333,7 @@ theorem family_g_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp3 : p % 3 =
   have hr1q : ∀ q, q ∣ M → r1 % q = (r0 + (p - 1)) % q := by
     intro q hq
     rw [hr1]
-    exact shift_mod r0 p hq (by omega)
+    exact shift_modM r0 p hq (by omega)
   have hm1 : (r0 + (p - 1)) % m = (a + p - 1) % m := by
     rw [add_mod_congr _ h0]
     have e : a + (p - 1) = a + p - 1 := by omega
@@ -365,7 +366,7 @@ theorem family_g_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp3 : p % 3 =
   have hr2M : r2 < M := hr2 ▸ Nat.mod_lt _ hMpos
   have hr2q : ∀ q, q ∣ M → r2 % q = (r0 + (M - 2)) % q := by
     intro q hq
-    rw [hr2, shift_mod r1 (M - p) hq (by omega), add_mod_congr _ (hr1q q hq)]
+    rw [hr2, shift_modM r1 (M - p) hq (by omega), add_mod_congr _ (hr1q q hq)]
     have e : r0 + (p - 1) + (M - p - 1) = r0 + (M - 2) := by omega
     rw [e]
   have hr23 : r2 % 3 = 0 := by
@@ -373,7 +374,7 @@ theorem family_g_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp3 : p % 3 =
   -- edge r2 → r0, the forced step by 3
   have e23 := step_3_edge hMpos hodd h3M hr2M hr23
   have hT : (r2 + 3 + M - 1) % M = r0 := by
-    have h1 := shift_mod r2 3 (Nat.dvd_refl M) (by omega)
+    have h1 := shift_modM r2 3 (Nat.dvd_refl M) (by omega)
     rw [Nat.mod_mod] at h1
     rw [h1, add_mod_congr _ (hr2q M (Nat.dvd_refl M))]
     have e : r0 + (M - 2) + (3 - 1) = r0 + M := by omega
@@ -385,9 +386,9 @@ theorem family_g_mem (p m M a : Nat) (hprime : isPrimeB p = true) (hp3 : p % 3 =
     rw [hr1q m hmM]; exact hm1
   have h2m : r2 % m = (a + m - 2) % m := by
     rw [hr2q m hmM, add_mod_congr _ h0]
-    obtain ⟨k, hk⟩ : m ∣ M - m := Nat.dvd_sub' hmM (Nat.dvd_refl m)
-    have e : a + (M - 2) = (a + m - 2) + m * k := by omega
-    rw [e, Nat.add_mul_mod_self_left]
+    rw [← Nat.add_mod_right (a + (M - 2)) m]
+    have e : a + (M - 2) + m = (a + m - 2) + M := by omega
+    rw [e, add_dvd_mod _ hmM]
   simp only [List.map_cons, List.map_nil, h0, h1m, h2m]
 
 /-- lcm 15 m is odd for odd m. -/
