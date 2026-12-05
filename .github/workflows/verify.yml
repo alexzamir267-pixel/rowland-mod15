@@ -76,6 +76,10 @@ jobs:
         run: |
           python3 admissible/check_t0064.py
           if python3 admissible/check_t0064.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Explicit walks for the sufficiency halves of claims 25 and 30 (T-0065)
+        run: |
+          python3 admissible/check_t0065.py
+          if python3 admissible/check_t0065.py --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
       - name: Length-5 windows for m = 5, 9 (T-0044)
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9

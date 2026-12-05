@@ -1,0 +1,9 @@
+# T-0065 output (Claude, 2026-12-04)
+
+```
+$ python3 admissible/check_t0065.py
+odd m <= 405: explicit walks built and checked edge by edge: h 2715, g 354
+odd m <= 99: exact membership equals the criterion for every window: h 4380 (146 inside), g 18 (18 inside)
+$ python3 admissible/check_t0065.py --wrong   # must fail
+AssertionError: ('h', 65, 11, 13, (143, 153, 155, 143, 153), 2)
+```
