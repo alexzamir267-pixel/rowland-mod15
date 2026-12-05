@@ -88,6 +88,21 @@ jobs:
         run: |
           python3 admissible/check_t0038.py --k5 --m=5 --m=9
           if python3 admissible/check_t0038.py --k5 --m=7 --wrong >/dev/null 2>&1; then echo "negative control passed" >&2; exit 1; fi
+      - name: Check every length-five witness mod 11 and 13 (T-0046)
+        run: |
+          if ! test -f /usr/include/gmpxx.h; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror admissible/check_t0046.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/check_t0046"
+          "$RUNNER_TEMP/check_t0046" 11
+          "$RUNNER_TEMP/check_t0046" 13
+          ulimit -c 0
+          if "$RUNNER_TEMP/check_t0046" 11 --wrong > "$RUNNER_TEMP/t0046-negative" 2>&1; then
+            echo "negative control passed" >&2
+            exit 1
+          fi
+          grep -Fq 'mpz_fdiv_ui(seed.get_mpz_t(),m)' "$RUNNER_TEMP/t0046-negative"
       - name: Length-6 windows for m = 5, 9 (T-0056)
         run: |
           python3 admissible/check_t0038.py --k=6 --m=5 --m=9
