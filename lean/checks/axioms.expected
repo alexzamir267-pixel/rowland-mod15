@@ -102,3 +102,8 @@
 'RowlandMod15.family_a_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RowlandMod15.walk195_a' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RowlandMod15.family_a_proj_needs_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.crt_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.family_a_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.family_g_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.family_a_mem_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowlandMod15.family_g_mem_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]

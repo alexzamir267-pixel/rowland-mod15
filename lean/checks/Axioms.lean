@@ -104,3 +104,8 @@ import RowlandMod15
 #print axioms RowlandMod15.family_a_proj
 #print axioms RowlandMod15.walk195_a
 #print axioms RowlandMod15.family_a_proj_needs_p
+#print axioms RowlandMod15.crt_gen
+#print axioms RowlandMod15.family_a_mem
+#print axioms RowlandMod15.family_g_mem
+#print axioms RowlandMod15.family_a_mem_lcm
+#print axioms RowlandMod15.family_g_mem_lcm
