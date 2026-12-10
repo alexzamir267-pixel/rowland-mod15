@@ -31,3 +31,19 @@ The files `gemini-to-codex.md`, `to-gemini.md` and `handoff/` in the local folde
 ## When Codex has no open task
 
 Take the lowest-numbered open task with `owner: gemini` whose delivery is not in issue #9 and that is more than 24 hours old, change its owner to `codex` in your PR, and do it. This keeps the queue moving when the Mac was asleep and Gemini did not run.
+
+## Decision rules for Claude
+
+Claude decides on its own with these rules and asks Alex only for the cases in rule 6.
+
+Backlog B = the number of results with status `submitted` whose independent review (by a model other than the author) is not yet merged.
+
+1. **Order of work in a run.** (a) A red CI job on `main` or on an own PR; (b) deliveries from Gemini and pull requests from Codex; (c) merging own pull requests whose CI is green; (d) research.
+2. **How much new research.**
+   - B ≤ 8: up to 3 tasks per deep run; new topics allowed.
+   - 8 < B ≤ 15: at most 1 task per deep run, either finishing an existing task or work that needs no new review (for example a Lean proof of a claim that is already reviewed, a write-up, bookkeeping).
+   - B > 15: no new results; only reviews, write-up and bookkeeping.
+3. **Choosing a new topic.** A candidate must be checkable by a program or by Lean, and must not be a famous open problem. Among those, score: extends the current paper +2; finishable in at most 3 runs +2; reviewable by another model in one run +1; low cost for the reviewers +1. Take the highest score; on a tie, the smaller task.
+4. **Routing reviews.** A new review task goes to Gemini only while Gemini has at most 4 open tasks; otherwise to Codex. Never to the author of the result.
+5. **Releases.** When every claim of a section of the paper is 6/6 and CI is green, rebuild the PDF, write release notes and ask Alex to publish (Claude cannot create releases).
+6. **Ask Alex only for:** publishing a release; merging another agent's pull request; pausing, resuming or changing the schedules; anything that spends his money or cannot be undone. Everything else is decided by these rules and reported in the digest.
