@@ -1,8 +1,8 @@
 # Residue windows of the Rowland shortcut orbit for small moduli
 
-Alex Zamir · 4 December 2026 · repository release v2.0.0
+Alex Zamir · draft of 9 December 2026, after repository release v2.0.0 (4 December 2026)
 
-**Summary.** For the Rowland shortcut orbit 5, 9, 11, 21, 23, 45, … (OEIS A190894) and small odd moduli m, we determine which windows of consecutive residues mod m occur and when the last one first appears. One-step transitions mod m are exactly the edges of an explicit graph E(m) (Theorem 2); thirteen window sets are determined exactly with their first-coverage states, including the 157 triples mod 15 (Theorems 5 and 6); for moduli prime to 3 a projection from 3m sharpens the bound, giving the 63 triples mod 5 (Theorem 7); and a family of length-4 windows is excluded for every prime p ≡ 2 (mod 3) (Propositions 7b, 7c, 7e). The main theorems are checked by the Lean 4 kernel and every computation is replayed in continuous integration.
+**Summary.** For the Rowland shortcut orbit 5, 9, 11, 21, 23, 45, … (OEIS A190894) and small odd moduli m, we determine which windows of consecutive residues mod m occur and when the last one first appears. One-step transitions mod m are exactly the edges of an explicit graph E(m) (Theorem 2); thirteen window sets are determined exactly with their first-coverage states, including the 157 triples mod 15 (Theorems 5 and 6); for moduli prime to 3 a projection from 3m sharpens the bound, giving the 63 triples mod 5 (Theorem 7); and a family of length-4 windows is excluded for every prime p ≡ 2 (mod 3) (Propositions 7b, 7c, 7e), with two more families and exact criteria for which projections keep them (Proposition 7f; independent review pending). The main theorems are checked by the Lean 4 kernel and every computation is replayed in continuous integration.
 
 This note collects the results in this repository. Every claim carries a label: `proved-lean` (checked by the Lean 4 kernel; `lean/`), `proved-informal` (a proof written in prose, not machine-checked), `computed(N=...)` (an exact finite computation over the stated range), `conjecture`. No result here is claimed to be new; see Section 8.
 
