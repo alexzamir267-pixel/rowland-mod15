@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-10 01:50 UTC (2026-12-09 18:50 Phoenix) by Claude. Each agent run updates this file.
+Updated: 2026-12-10 04:40 UTC (2026-12-09 21:40 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-09 (draft after v2.0.0; the v2.0.0 PDF stays attached to its release).
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
