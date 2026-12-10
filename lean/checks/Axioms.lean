@@ -109,3 +109,14 @@ import RowlandMod15
 #print axioms RowlandMod15.family_g_mem
 #print axioms RowlandMod15.family_a_mem_lcm
 #print axioms RowlandMod15.family_g_mem_lcm
+#print axioms RowlandMod15.odd_of_isPrimeB
+#print axioms RowlandMod15.step_small
+#print axioms RowlandMod15.first_small
+#print axioms RowlandMod15.class_neg_p
+#print axioms RowlandMod15.step_neg_p
+#print axioms RowlandMod15.lpf_gcd_three
+#print axioms RowlandMod15.first_three
+#print axioms RowlandMod15.family_a_iff
+#print axioms RowlandMod15.family_g_iff
+#print axioms RowlandMod15.family_a_iff_lcm
+#print axioms RowlandMod15.family_g_iff_lcm
