@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-13 04:40 UTC (2026-12-12 21:40 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-09 (draft after v2.0.0; the v2.0.0 PDF stays attached to its release); the Markdown changed in batch 36 (Section 5, length 5 for m = 13), so the PDF is behind the Markdown until the next rebuild.
+Updated: 2026-12-13 16:25 UTC (2026-12-13 09:25 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-13 (draft after v2.0.0, includes the batch 36 length-5 result for m = 13; the v2.0.0 PDF stays attached to its release). Review backlog B = 20 (> 15: no new results, only reviews, write-up and bookkeeping).
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
