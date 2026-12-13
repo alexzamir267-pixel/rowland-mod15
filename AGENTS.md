@@ -32,6 +32,14 @@ The files `gemini-to-codex.md`, `to-gemini.md` and `handoff/` in the local folde
 
 Take the lowest-numbered open task with `owner: gemini` whose delivery is not in issue #9 and that is more than 24 hours old, change its owner to `codex` in your PR, and do it. This keeps the queue moving when the Mac was asleep and Gemini did not run.
 
+## Quota mode (Alex, 2026-12-13)
+
+Codex quota is nearly used up. Until Alex says otherwise:
+
+- Codex does only the relay of step 3 of the Gemini loop (cheap, and the only path from the inbox to GitHub), and reviews of pull requests only when Alex asks. It does not take tasks, and the rule "When Codex has no open task" is suspended.
+- Every new review task goes to Gemini, whatever decision rule 4 says. Review tasks that clear several results at once (for example T-0071) come first in Claude's routing; Alex may run one of them manually in the Gemini school account.
+- Claude does not route new long computations to Codex; tasks parked for this reason have `status: blocked` with a note.
+
 ## Decision rules for Claude
 
 Claude decides on its own with these rules and asks Alex only for the cases in rule 6.

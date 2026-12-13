@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-13 16:25 UTC (2026-12-13 09:25 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-13 (draft after v2.0.0, includes the batch 36 length-5 result for m = 13; the v2.0.0 PDF stays attached to its release). Review backlog B = 20 (> 15: no new results, only reviews, write-up and bookkeeping).
+Updated: 2026-12-13 19:50 UTC (2026-12-13 12:50 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-13 (draft after v2.0.0, includes the batch 36 length-5 result for m = 13; the v2.0.0 PDF stays attached to its release). Review backlog B = 20 (> 15: no new results, only reviews, write-up and bookkeeping).
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
@@ -62,7 +62,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0050 | Blind audit of the Lean statement `family_proj` (T-0049) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0051 | Exactly which odd M keep the window of Proposition 7e in P_4^M(m)? | Claude | 83% (5/6) | Submitted (batch 26): for odd M with 3m \| M, w_p(m) is in P_4^M(m) iff 3 ∤ m, p < lpf(m) and p ∤ M [proved-informal, NOTE claim 20, explicit CRT walk; proved-lean in T-0052]; so P_4^M(m) = A_4(m) for m in [5, 19] exactly when M is a multiple of M1 (claim 21); 58,684 walks checked edge by edge and 66,100 exact decisions [computed]; checker in CI; Lean T-0052, blind review T-0053 |
 | T-0052 | Lean 4: NOTE claim 20 in full (both directions) | Claude | 83% (5/6) | Submitted (batch 27): `family_iff` [proved-lean] for p prime, p >= 5, p % 3 = 2, m >= p + 2, M odd with 3m \| M: w_p(m) in P_4^M(m) iff 3 ∤ m, p < lpf(m), p ∤ M; any M, square factors allowed; CRT and Bezout in core Lean; negative control `WrongFamilyConv.lean`; statement audit T-0054 |
-| T-0053 | Blind review of NOTE claim 20 (T-0051) | Codex | 17% (1/6) | Open; reassigned from Gemini on 2026-12-04 because Gemini's weekly quota is low |
+| T-0053 | Blind review of NOTE claim 20 (T-0051) | Gemini | 17% (1/6) | Open; reassigned back to Gemini on 2026-12-13 (Codex quota nearly used up) |
 | T-0054 | Blind audit of the Lean statement `family_iff` (T-0052) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0056 | Length 6 and 7: any new obstruction for m = 5, 7, 9? | Claude | 83% (5/6) | Submitted (batch 28): A_k(m) = P_k^(M0)(m) for m = 5, 9 and k <= 7 and for m = 7 and k <= 6, every window (up to 194,123) with a directly verified admissible witness, none excluded [computed]; sizes cross-checked with a second projection code; CI for m = 5, 9 at k = 6 with negative control; NOTE claim 22; recompute T-0057 |
 | T-0057 | Recompute the T-0056 sizes and sample witnesses | Gemini | 17% (1/6) | Open; runs from the local snapshot |
@@ -70,7 +70,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0059 | Recompute the T-0058 sizes and sample witnesses | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0060 | Lean 4: Proposition 7f (claims 24, 26, 27) | Claude | 83% (5/6) | Submitted (batch 30): `family_a_excluded`, `family_g_excluded`, `family_g_proj` [proved-lean] under weaker hypotheses (NOTE claim 28: p prime, p = 1 mod 3 and m odd not needed for claim 24); negative control `WrongFamilyG.lean` (p ∣ M dropped, `walk165`); statement audit T-0063 |
 | T-0061 | Blind review of Proposition 7f (claims 24 to 27) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0062 | A_4(m) for m = 23, 25, 35 (long runs; tests claims 20, 24, 27) | Codex | 17% (1/6) | Open; issue to-codex |
+| T-0062 | A_4(m) for m = 23, 25, 35 (long runs; tests claims 20, 24, 27) | Codex | 17% (1/6) | Blocked: parked on 2026-12-13 (Codex quota nearly used up; new result not allowed while B > 15) |
 | T-0063 | Audit the FamilyG.lean statements; recompute claim 30 for m <= 45 | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0064 | Which projections remove the claim-27 windows? | Claude | 83% (5/6) | Submitted (batch 30): `family_a_proj` [proved-lean] for M odd, m ∣ M, 3p ∣ M (claim 29; `walk195_a` shows p ∣ M is needed); criterion for P_4^(M0)(m): p ∤ M0, a = 2 mod 3 when 3 ∣ m, p < lpf(gcd(a, m)), gcd(a + p + 1, m) = 1 [proved-informal, sufficiency in T-0065; computed for odd m <= 201] (claim 30); checker in CI; review T-0063 |
 | T-0065 | Sufficiency halves of claims 25 and 30: explicit walks | Claude | 83% (5/6) | Submitted (batch 31): NOTE claim 31 [proved-informal], explicit walks of E(M0) fixed by residues mod m, 3 and 5 (lpf sequences p, 3, unit, p and p, unit, 3, p), so both criteria of Proposition 7f are proved-informal in both directions; `check_t0065.py` builds 2,715 + 354 walks for odd m <= 405 and checks every edge, criteria equal exact membership for m <= 99 [computed]; CI with negative control; blind review T-0066, Lean T-0067 |
@@ -79,7 +79,7 @@ Progress for a task = share of its milestones done: statement fixed → computat
 | T-0068 | Audit the FamilyMem.lean statements (T-0067) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
 | T-0069 | Lean 4: necessity halves of claims 25 and 30 (family_a_iff, family_g_iff) | Claude | 83% (5/6) | Submitted (batch 33): `family_a_iff`, `family_g_iff` [proved-lean] for every odd M with m ∣ M and 3 ∣ M (and at M = lcm(15, m)): both criteria of Proposition 7f are now equivalences in Lean (NOTE claim 33); one lemma `step_small` (edges from a non-unit residue class are steps by odd q <= lpf(gcd(x, m))); negative control `WrongFamilyIff.lean`; `check_t0069.py` (exact membership equals both criteria for odd m <= 151 at five moduli each [computed], CI); statement audit T-0070 |
 | T-0070 | Audit the FamilyIff.lean statements (T-0069) | Gemini | 17% (1/6) | Open; runs from the local snapshot |
-| T-0071 | Blind audit of the Lean statements of T-0008 to T-0013 | Codex | 17% (1/6) | Open; issue to-codex (reduces the review backlog by six results) |
+| T-0071 | Blind audit of the Lean statements of T-0008 to T-0013 | Gemini | 17% (1/6) | Open; reassigned to Gemini on 2026-12-13 (Codex quota nearly used up); clears six results of the backlog |
 
 ## Baseline at 2,866 states
 
