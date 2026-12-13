@@ -1,0 +1,69 @@
+Assertion-enabled compiled checker, base 2878fbf.
+Build: c++ -O3 -std=c++17 -Wall -Wextra -Werror admissible/check_t0046.cpp -lgmpxx -lgmp -o check_t0046
+
+./check_t0046 11
+m=11 start=0 checked=18027 unresolved=0
+m=11 start=1 checked=100027 unresolved=0
+m=11 start=2 checked=175156 unresolved=0
+m=11 start=3 checked=251023 unresolved=0
+m=11 start=4 checked=326812 unresolved=0
+m=11 start=5 checked=402607 unresolved=0
+m=11 start=6 checked=478402 unresolved=0
+m=11 start=7 checked=554197 unresolved=0
+m=11 start=8 checked=629992 unresolved=0
+m=11 start=9 checked=705787 unresolved=0
+m=11 start=10 checked=781582 unresolved=0
+m=11 k=1 projected=104 exact_test_excluded=0
+m=11 k=2 projected=968 exact_test_excluded=0
+m=11 k=3 projected=9014 exact_test_excluded=0
+m=11 k=4 projected=83935 exact_test_excluded=0
+m=11 k=5 projected=781582 exact_test_excluded=0
+m=11 explained=0 excluded windows not explained: 0
+m=11 realised=781582 excluded=0 unresolved=0 largest_witness_digits=741
+T-0046: all assertions passed
+
+real	0m5.583s
+user	0m5.569s
+sys	0m0.008s
+
+./check_t0046 13
+excluded 0 10 12 0 10 12
+m=13 start=0 checked=55800 unresolved=0
+m=13 start=1 checked=268013 unresolved=0
+excluded 2 0 10 12 0 10
+m=13 start=2 checked=466431 unresolved=0
+excluded 3 0 10 12 0 10
+m=13 start=3 checked=666065 unresolved=0
+excluded 4 0 10 12 0 10
+m=13 start=4 checked=865593 unresolved=0
+excluded 5 0 10 12 0 10
+m=13 start=5 checked=1065128 unresolved=0
+excluded 6 0 10 12 0 10
+m=13 start=6 checked=1264663 unresolved=0
+excluded 7 0 10 12 0 10
+m=13 start=7 checked=1464198 unresolved=0
+excluded 8 0 10 12 0 10
+m=13 start=8 checked=1663733 unresolved=0
+excluded 9 0 10 12 0 10
+m=13 start=9 checked=1863268 unresolved=0
+excluded 10 0 10 12 0 10
+m=13 start=10 checked=2062803 unresolved=0
+excluded 11 0 10 12 0 10
+m=13 start=11 checked=2262338 unresolved=0
+excluded 12 0 10 12 0 10
+m=13 start=12 checked=2461873 unresolved=0
+m=13 k=1 projected=149 exact_test_excluded=0
+m=13 k=2 projected=1689 exact_test_excluded=0
+m=13 k=3 projected=19151 exact_test_excluded=0
+m=13 k=4 projected=217135 exact_test_excluded=1
+m=13 k=5 projected=2461885 exact_test_excluded=12
+m=13 explained=12 excluded windows not explained: 0
+m=13 realised=2461873 excluded=12 unresolved=0 largest_witness_digits=1385
+T-0046: all assertions passed
+
+real	0m13.332s
+user	0m13.321s
+sys	0m0.004s
+
+Negative control: ./check_t0046 11 --wrong failed at the direct residue assertion.
+final_check: check_t0046.cpp:103: void WitnessSearch::verify(): Assertion `mpz_fdiv_ui(seed.get_mpz_t(),m)==static_cast<unsigned>(window[i])' failed.
