@@ -6,7 +6,7 @@ This file is read by every agent at the start of a run (Codex loads `AGENTS.md` 
 
 | Agent | Runs in | Schedule | Can reach GitHub? | Delivers by |
 |---|---|---|---|---|
-| Claude | Cloud scheduled tasks | Hourly check, deep work every 3 hours, digest to Alex at 09:18 and 21:18 Phoenix | Yes (Claude GitHub App) | Pull requests `claude/...`; merges its own PRs after CI passes |
+| Claude | Cloud scheduled tasks | Hourly check, deep work every 3 hours, digest to Alex at 09:18 and 21:18 Phoenix | Yes (Claude GitHub App) | Pull requests `claude/...`; merges its own PRs after CI passes, and other agents' PRs after its own review (see rule 7) |
 | Codex (ChatGPT) | Codex app on Alex's Mac | 00:00, 09:00 and 18:00 Phoenix | Yes | Pull requests `codex/T-NNNN-<slug>`; relays Gemini deliveries to issue #9 |
 | Gemini (personal) | Antigravity (inside the Gemini app) on Alex's Mac, a schedule inside one open conversation | Every 3 hours at minute 40 Phoenix, only while the Mac is awake and that conversation is open; each run appends a line to `gemini-heartbeat.log` | No (read-only `git pull` of the public repo) | A file in the local inbox (below) |
 | Gemini (school) | Not automated | Manual, rarely | No | Same inbox, folder `gemini-school/` |
@@ -54,4 +54,5 @@ Backlog B = the number of results with status `submitted` whose independent revi
 3. **Choosing a new topic.** A candidate must be checkable by a program or by Lean, and must not be a famous open problem. Among those, score: extends the current paper +2; finishable in at most 3 runs +2; reviewable by another model in one run +1; low cost for the reviewers +1. Take the highest score; on a tie, the smaller task.
 4. **Routing reviews.** A new review task goes to Gemini only while Gemini has at most 4 open tasks; otherwise to Codex. Never to the author of the result.
 5. **Releases.** When every claim of a section of the paper is 6/6 and CI is green, rebuild the PDF, write release notes and ask Alex to publish (Claude cannot create releases).
-6. **Ask Alex only for:** publishing a release; merging another agent's pull request; pausing, resuming or changing the schedules; anything that spends his money or cannot be undone. Everything else is decided by these rules and reported in the digest.
+6. **Ask Alex only for:** publishing a release; pausing, resuming or changing the schedules; anything that spends his money or cannot be undone. Everything else is decided by these rules and reported in the digest.
+7. **Merging other agents' pull requests (Alex, 2026-12-14).** Claude may merge a pull request opened by Codex or relayed from Gemini without asking, once Claude has reviewed it independently ("Reviewed by Claude: confirmed", or every listed problem fixed), all CI jobs are green and no open comment objects. When the author has not fixed the review points, Claude merges the branch into a `claude/batch-N` branch, applies the fixes there and merges that PR. Claude never merges a pull request it has not reviewed.
