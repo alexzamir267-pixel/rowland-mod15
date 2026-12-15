@@ -12,6 +12,8 @@ Starting at 5, add one less than the least prime factor at each step: 5, 9, 11, 
 | v2.0.0 (4 December 2026) | [Residue windows of the Rowland shortcut orbit for small moduli](https://github.com/alexzamir267-pixel/rowland-mod15/releases/download/v2.0.0/residue-windows.pdf) | One-step transitions mod m are exactly an explicit graph E(m); 13 window sets determined exactly with their first-coverage states; 63 triples mod 5 by a projection from mod 15; a family of excluded length-4 windows |
 | v1.0.0 (30 November 2026) | [Two-step residue patterns modulo 15](Rowland-Mod15.pdf) | Exactly 157 triples of consecutive residues mod 15 occur; the last, (14, 2, 5), first ends at state 2,866 |
 
+**Separate preprint.** [Separated Repeated Prime Blocks in Rowland's Recurrence](paper/separated-blocks.pdf) ([LaTeX source](paper/separated-blocks.tex)) constructs, for every length L, a word of L distinct odd primes repeated with one prime in between, for suitable starting values; it bears on the question in the remark following Corollary 3.4 of Chamizo, Raboso and Ruiz-Cabello (no priority claim).
+
 Each claim in the papers carries a label: `proved-lean` (checked by the Lean 4 kernel), `proved-informal` (a written proof), `computed(N=...)` (an exact finite computation), or `conjecture`. Results whose independent review is still pending are marked in the text.
 
 ## Reproduce
