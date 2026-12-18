@@ -97,6 +97,11 @@ jobs:
           python3 reviews/check_t0045.py > "$RUNNER_TEMP/t0045-actual"
           sed -n '/^```text$/,/^```$/p' reviews/T-0045.md | sed '1d;$d' > "$RUNNER_TEMP/t0045-first-run"
           diff -u "$RUNNER_TEMP/t0045-first-run" "$RUNNER_TEMP/t0045-actual"
+      - name: Blind review of NOTE claim 18 by Gemini (T-0048)
+        run: |
+          python3 -X dev reviews/check_t0048.py > "$RUNNER_TEMP/t0048-actual"
+          sed -n '/^```text$/,/^```$/p' reviews/T-0048.md | sed '1d;$d' > "$RUNNER_TEMP/t0048-first-run"
+          diff -u "$RUNNER_TEMP/t0048-first-run" "$RUNNER_TEMP/t0048-actual"
       - name: Check every length-five witness mod 11 and 13 (T-0046)
         run: |
           if ! test -f /usr/include/gmpxx.h; then
