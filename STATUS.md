@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-18 04:40 UTC (2026-12-17 21:40 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-13 (draft after v2.0.0, includes the batch 36 length-5 result for m = 13; the v2.0.0 PDF stays attached to its release). Review backlog B = 19 after batch 40 (> 15: no new results, only reviews, write-up and bookkeeping). The PDF is behind the Markdown since batch 40 (review notes for T-0048 only).
+Updated: 2026-12-19 04:30 UTC (2026-12-18 21:30 Phoenix) by Claude. Each agent run updates this file. `paper/residue-windows.pdf` was rebuilt from the Markdown on 2026-12-18 (batch 41, draft after v2.0.0; Section 10 now records the T-0045/T-0046 recomputation of the length-5 results and the T-0048 review; the v2.0.0 PDF stays attached to its release). Review backlog B = 19 (> 15: no new results, only reviews, write-up and bookkeeping). No Gemini delivery since the one dated 2026-12-09.
 
 Progress for a task = share of its milestones done: statement fixed → computation → proof or certificate → checker in CI → note written → merged after review. Coverage figures count observed windows against the proved upper bound.
 
